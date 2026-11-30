@@ -6,9 +6,14 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
+  Globe,
+  LayoutDashboard,
   Mail,
   Search,
   ShieldCheck,
+  Smartphone,
+  Trash2,
+  Wrench,
 } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { TopBar, type NavSectionId } from './components/TopBar';
@@ -16,6 +21,7 @@ import { AppImage } from './components/AppImage';
 import { AppDetailPage } from './components/AppDetailPage';
 import { AppIconBadge, AppPreviewMedia } from './components/AppPreviewMedia';
 import { PrivacyIndexPage, PrivacyPolicyPage } from './components/PrivacyPolicyPage';
+import { DataDeletionIndexPage, DataDeletionPage } from './components/DataDeletionPage';
 import { WebProjectDetailPage } from './components/WebProjectDetailPage';
 import {
   DEVELOPER_SERVICES,
@@ -44,6 +50,12 @@ import {
   getPrivacyPolicyByPackageId,
   getPrivacyPolicyBySlug,
 } from './data/privacyPolicies';
+import {
+  APP_DATA_DELETION_GUIDES,
+  getDataDeletionGuideBySlug,
+} from './data/dataDeletion';
+
+const SERVICE_ICONS = [Globe, LayoutDashboard, Smartphone, Wrench] as const;
 
 const ENGINEERING_PRINCIPLES = [
   {
@@ -76,6 +88,8 @@ type RouteState =
   | { mode: 'public' }
   | { mode: 'privacy-index' }
   | { mode: 'privacy-app'; slug: string }
+  | { mode: 'delete-index' }
+  | { mode: 'delete-app'; slug: string }
   | { mode: 'app'; slug: string }
   | { mode: 'web'; slug: string };
 
@@ -106,6 +120,17 @@ function parseRoute(pathname: string, hashValue: string): RouteState {
     const slug = cleanPath.slice('privacy/'.length);
     return { mode: 'privacy-app', slug: getPrivacyPolicyBySlug(slug).slug };
   }
+  if (cleanPath === 'delete-data' || cleanPath === 'hapus-data') {
+    return { mode: 'delete-index' };
+  }
+  if (cleanPath.startsWith('delete-data/')) {
+    const slug = cleanPath.slice('delete-data/'.length);
+    return { mode: 'delete-app', slug: getDataDeletionGuideBySlug(slug).slug };
+  }
+  if (cleanPath.startsWith('hapus-data/')) {
+    const slug = cleanPath.slice('hapus-data/'.length);
+    return { mode: 'delete-app', slug: getDataDeletionGuideBySlug(slug).slug };
+  }
   if (cleanPath === 'apps' || cleanPath === 'app') {
     return { mode: 'app', slug: OFFICIAL_APPS[0].slug };
   }
@@ -129,6 +154,17 @@ function parseRoute(pathname: string, hashValue: string): RouteState {
   if (normalizedHash.startsWith('privacy/')) {
     const slug = normalizedHash.slice('privacy/'.length);
     return { mode: 'privacy-app', slug: getPrivacyPolicyBySlug(slug).slug };
+  }
+  if (normalizedHash === 'delete-data' || normalizedHash === 'hapus-data') {
+    return { mode: 'delete-index' };
+  }
+  if (normalizedHash.startsWith('delete-data/')) {
+    const slug = normalizedHash.slice('delete-data/'.length);
+    return { mode: 'delete-app', slug: getDataDeletionGuideBySlug(slug).slug };
+  }
+  if (normalizedHash.startsWith('hapus-data/')) {
+    const slug = normalizedHash.slice('hapus-data/'.length);
+    return { mode: 'delete-app', slug: getDataDeletionGuideBySlug(slug).slug };
   }
   if (normalizedHash === 'apps' || normalizedHash === 'app') {
     return { mode: 'app', slug: OFFICIAL_APPS[0].slug };
@@ -173,10 +209,13 @@ function StudioWebsiteContent() {
       : { mode: 'public' };
 
   const [viewMode, setViewMode] = useState<
-    'public' | 'app' | 'web' | 'privacy-index' | 'privacy-app'
+    'public' | 'app' | 'web' | 'privacy-index' | 'privacy-app' | 'delete-index' | 'delete-app'
   >(initialRoute.mode);
   const [activePrivacySlug, setActivePrivacySlug] = useState<string>(
     initialRoute.mode === 'privacy-app' ? initialRoute.slug : APP_PRIVACY_POLICIES[0].slug
+  );
+  const [activeDeletionSlug, setActiveDeletionSlug] = useState<string>(
+    initialRoute.mode === 'delete-app' ? initialRoute.slug : APP_DATA_DELETION_GUIDES[0].slug
   );
   const [activeAppSlug, setActiveAppSlug] = useState<string>(
     initialRoute.mode === 'app' ? initialRoute.slug : OFFICIAL_APPS[0].slug
@@ -201,12 +240,17 @@ function StudioWebsiteContent() {
     } else if (viewMode === 'privacy-app') {
       const policy = getPrivacyPolicyBySlug(activePrivacySlug);
       document.title = `Kebijakan Privasi ${policy.appTitle} — Siuplug Dev`;
+    } else if (viewMode === 'delete-index') {
+      document.title = 'Penghapusan Data Aplikasi — Siuplug Dev';
+    } else if (viewMode === 'delete-app') {
+      const guide = getDataDeletionGuideBySlug(activeDeletionSlug);
+      document.title = `Penghapusan Data ${guide.appTitle} — Siuplug Dev`;
     } else {
       document.title = 'Siuplug Dev — Developer Aplikasi Android & Website';
     }
-  }, [viewMode, activeAppSlug, activeWebSlug, activePrivacySlug]);
+  }, [viewMode, activeAppSlug, activeWebSlug, activePrivacySlug, activeDeletionSlug]);
 
-  // Sync URL routes (/apps/<slug>, /web/<slug>, /privacy/<slug>, /privacy, and hash equivalents)
+  // Sync URL routes (/apps/<slug>, /web/<slug>, /privacy/<slug>, /delete-data/<slug>, and hash equivalents)
   useEffect(() => {
     const syncFromLocation = () => {
       const parsed = parseRoute(window.location.pathname, window.location.hash);
@@ -216,6 +260,13 @@ function StudioWebsiteContent() {
       } else if (parsed.mode === 'privacy-app') {
         setViewMode('privacy-app');
         setActivePrivacySlug(parsed.slug);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (parsed.mode === 'delete-index') {
+        setViewMode('delete-index');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (parsed.mode === 'delete-app') {
+        setViewMode('delete-app');
+        setActiveDeletionSlug(parsed.slug);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (parsed.mode === 'app') {
         setViewMode('app');
@@ -280,6 +331,10 @@ function StudioWebsiteContent() {
   const activeApp = useMemo(() => getAppBySlug(activeAppSlug), [activeAppSlug]);
   const activeWebProject = useMemo(() => getWebProjectBySlug(activeWebSlug), [activeWebSlug]);
   const activePolicy = useMemo(() => getPrivacyPolicyBySlug(activePrivacySlug), [activePrivacySlug]);
+  const activeDeletionGuide = useMemo(
+    () => getDataDeletionGuideBySlug(activeDeletionSlug),
+    [activeDeletionSlug]
+  );
 
   const openAppPage = useCallback((slug?: string) => {
     const target = getAppBySlug(slug);
@@ -368,6 +423,47 @@ function StudioWebsiteContent() {
     }
   }, []);
 
+  const openDataDeletion = useCallback((slug?: string) => {
+    if (!slug) {
+      setViewMode('delete-index');
+      if (typeof window !== 'undefined') {
+        const isOfficialHost =
+          window.location.hostname === 'siuplug-dev.web.app' ||
+          window.location.hostname === 'siuplug-dev.firebaseapp.com';
+        if (isOfficialHost) {
+          if (window.location.pathname !== '/delete-data') {
+            window.history.pushState(null, '', '/delete-data');
+          }
+        } else if (window.location.hash !== '#delete-data') {
+          window.history.pushState(null, '', '#delete-data');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    const target = getDataDeletionGuideBySlug(slug);
+    setActiveDeletionSlug(target.slug);
+    setViewMode('delete-app');
+    if (typeof window !== 'undefined') {
+      const isOfficialHost =
+        window.location.hostname === 'siuplug-dev.web.app' ||
+        window.location.hostname === 'siuplug-dev.firebaseapp.com';
+      if (isOfficialHost) {
+        const nextPath = `/delete-data/${target.slug}`;
+        if (window.location.pathname !== nextPath) {
+          window.history.pushState(null, '', nextPath);
+        }
+      } else {
+        const nextHash = `#delete-data/${target.slug}`;
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, '', nextHash);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   const navigateSection = useCallback(
     (sectionId: NavSectionId) => {
       if (sectionId === 'privasi') {
@@ -379,11 +475,15 @@ function StudioWebsiteContent() {
         const isSubPath =
           window.location.pathname.startsWith('/privacy') ||
           window.location.pathname.startsWith('/privasi') ||
+          window.location.pathname.startsWith('/delete-data') ||
+          window.location.pathname.startsWith('/hapus-data') ||
           window.location.pathname.startsWith('/apps') ||
           window.location.pathname.startsWith('/app') ||
           window.location.pathname.startsWith('/web');
         const isSubHash =
           window.location.hash.startsWith('#privacy') ||
+          window.location.hash.startsWith('#delete-data') ||
+          window.location.hash.startsWith('#hapus-data') ||
           window.location.hash.startsWith('#apps') ||
           window.location.hash.startsWith('#app') ||
           window.location.hash.startsWith('#web');
@@ -435,18 +535,6 @@ function StudioWebsiteContent() {
       topic: project.inquiryTopic,
       appName: '',
       message: `Halo Siuplug Dev, saya tertarik membuat website dengan pendekatan seperti portofolio ${project.clientName}.`,
-    }));
-    navigateSection('kontak');
-  };
-
-  const handlePrivacyRequestForApp = (appTitle: string) => {
-    setInquiryForm((prev) => ({
-      ...prev,
-      topic: 'Lainnya',
-      appName: appTitle,
-      message:
-        prev.message ||
-        `Halo Siuplug Dev, saya ingin mengajukan pertanyaan atau permintaan penghapusan data terkait aplikasi ${appTitle}.`,
     }));
     navigateSection('kontak');
   };
@@ -506,7 +594,10 @@ function StudioWebsiteContent() {
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B]">
       <TopBar
         activeView={
-          viewMode === 'privacy-index' || viewMode === 'privacy-app'
+          viewMode === 'privacy-index' ||
+          viewMode === 'privacy-app' ||
+          viewMode === 'delete-index' ||
+          viewMode === 'delete-app'
             ? 'privacy'
             : viewMode === 'web'
               ? 'app'
@@ -523,6 +614,7 @@ function StudioWebsiteContent() {
             onSelectApp={(slug) => openAppPage(slug)}
             onSendFeedbackForApp={handleFeedbackForApp}
             onOpenPrivacyPolicy={(slug) => openPrivacyPolicy(slug)}
+            onOpenDataDeletion={(slug) => openDataDeletion(slug)}
           />
         ) : viewMode === 'web' ? (
           <WebProjectDetailPage
@@ -534,6 +626,7 @@ function StudioWebsiteContent() {
         ) : viewMode === 'privacy-index' ? (
           <PrivacyIndexPage
             onSelectPolicy={(slug) => openPrivacyPolicy(slug)}
+            onOpenDataDeletionIndex={() => openDataDeletion()}
             onBackHome={() => navigateSection('beranda')}
           />
         ) : viewMode === 'privacy-app' ? (
@@ -541,17 +634,36 @@ function StudioWebsiteContent() {
             policy={activePolicy}
             onBackHome={() => navigateSection('beranda')}
             onOpenAppPage={(slug) => openAppPage(slug)}
-            onOpenContactForPrivacy={handlePrivacyRequestForApp}
+            onOpenDataDeletion={(slug) => openDataDeletion(slug)}
+          />
+        ) : viewMode === 'delete-index' ? (
+          <DataDeletionIndexPage
+            onSelectAppDeletion={(slug) => openDataDeletion(slug)}
+            onBackHome={() => navigateSection('beranda')}
+          />
+        ) : viewMode === 'delete-app' ? (
+          <DataDeletionPage
+            guide={activeDeletionGuide}
+            onBackHome={() => navigateSection('beranda')}
+            onOpenAppPage={(slug) => openAppPage(slug)}
+            onOpenPrivacyPage={(slug) => openPrivacyPolicy(slug)}
           />
         ) : (
           <>
-            {/* Section 1: Developer Portfolio & Storefront Hero */}
-            <section id="beranda" className="bg-white border-b border-gray-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+            {/* Section 1: Architectural Developer Portfolio & Storefront Hero */}
+            <section
+              id="beranda"
+              className="relative overflow-hidden bg-white border-b border-zinc-200"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-arch-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+              />
+              <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-22">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                   <div className="lg:col-span-6 flex flex-col justify-center">
-                    <div className="flex items-center gap-3 mb-5">
-                      <div className="w-9 h-9 rounded-full overflow-hidden border border-gray-200 shrink-0">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-9 h-9 rounded-full overflow-hidden border border-zinc-200 bg-white shrink-0 shadow-xs">
                         <AppImage
                           src={DEV_LOGO_PATH}
                           alt="Logo resmi Siuplug Dev"
@@ -559,17 +671,17 @@ function StudioWebsiteContent() {
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <p className="text-xs font-medium text-gray-500">
-                        Siuplug Dev · Developer Aplikasi Android & Website
+                      <p className="text-xs font-medium text-zinc-600">
+                        Siuplug Dev · Developer Website & Aplikasi Android
                       </p>
                     </div>
 
-                    <h1 className="font-display text-[clamp(2.25rem,3.9vw,3.4rem)] font-extrabold tracking-tight text-gray-950 leading-[1.08] text-balance">
-                      Membangun website modern dan aplikasi Android yang siap dipakai nyata.
+                    <h1 className="font-display text-[clamp(2.3rem,4.1vw,3.6rem)] font-extrabold tracking-[-0.03em] text-zinc-950 leading-[1.06] text-balance">
+                      Merancang website modern dan aplikasi Android yang bekerja nyata.
                     </h1>
 
-                    <p className="mt-6 text-[16px] text-gray-600 leading-relaxed max-w-xl">
-                      Halo, saya pengembang di balik Siuplug Dev—seorang developer independen yang merancang website profil, sistem web kustom, hingga aplikasi Android. Halaman ini adalah etalase karya resmi sekaligus tempat Anda memesan jasa pengembangan produk digital untuk bisnis maupun komunitas.
+                    <p className="mt-6 text-[16px] text-zinc-600 leading-relaxed max-w-xl">
+                      Halo, saya pengembang independen di balik Siuplug Dev. Saya membangun website perusahaan, sistem web kustom, dan aplikasi Android di Google Play—sekaligus membuka layanan pembuatan produk digital untuk bisnis maupun komunitas Anda.
                     </p>
 
                     <div className="mt-9 flex flex-wrap items-center gap-5">
@@ -579,7 +691,7 @@ function StudioWebsiteContent() {
                           e.preventDefault();
                           navigateSection('kontak');
                         }}
-                        className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#01875F] rounded-lg shadow-[0_6px_18px_-4px_rgba(1,135,95,0.4)] hover:bg-[#016E4D] transition-all whitespace-nowrap"
                       >
                         <span>Diskusikan Proyek Anda</span>
                         <ArrowRight className="w-4 h-4" />
@@ -590,16 +702,15 @@ function StudioWebsiteContent() {
                           e.preventDefault();
                           navigateSection('layanan');
                         }}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-800 hover:text-[#01875F] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-zinc-900 bg-white border border-zinc-300 rounded-lg hover:bg-zinc-50 hover:border-zinc-400 transition-colors whitespace-nowrap"
                       >
                         <span>Lihat Layanan & Karya</span>
-                        <ArrowRight className="w-4 h-4" />
                       </a>
                       <a
                         href={PLAY_STORE_DEVELOPER_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-950 transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-zinc-500 hover:text-zinc-950 transition-colors whitespace-nowrap"
                       >
                         <span>Google Play</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -607,57 +718,75 @@ function StudioWebsiteContent() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-6 flex items-center">
-                    <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-sm">
-                      <AppImage
-                        src={EDITORIAL_HERO_PATH}
-                        alt="Suasana ruang kerja pengembangan website dan aplikasi mobile Siuplug Dev"
-                        title="Siuplug Dev Workspace"
-                        className="w-full h-full object-cover"
-                      />
+                  {/* Minimalist Browser-Framed Studio Showcase */}
+                  <div className="lg:col-span-6">
+                    <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50 shadow-[0_24px_60px_-24px_rgba(9,9,11,0.18)] overflow-hidden">
+                      <div className="h-9 px-4 bg-white border-b border-zinc-200/80 flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-1.5" aria-hidden="true">
+                          <span className="w-2.5 h-2.5 rounded-full bg-zinc-200" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-zinc-200" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-zinc-200" />
+                        </div>
+                        <span className="font-mono text-[11px] text-zinc-400 truncate">
+                          siuplug-dev.web.app
+                        </span>
+                        <span className="text-[11px] font-medium text-[#01875F]">
+                          Web · Android
+                        </span>
+                      </div>
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-100">
+                        <AppImage
+                          src={EDITORIAL_HERO_PATH}
+                          alt="Suasana ruang kerja pengembangan website dan aplikasi mobile Siuplug Dev"
+                          title="Siuplug Dev Workspace"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Full-Width 4-Column Developer Facts Strip */}
-                <div className="mt-14 pt-8 border-t border-gray-200 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-gray-200">
+                {/* Full-Width 4-Column Architectural Facts Strip */}
+                <div className="mt-14 pt-8 border-t border-zinc-200 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-zinc-200">
                   <div className="lg:pr-6">
-                    <div className="font-display text-2xl font-bold text-gray-950">
+                    <div className="font-display text-2xl font-bold text-zinc-950 tracking-tight">
                       Web & Android
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">Layanan Pengembangan Penuh</div>
+                    <div className="text-xs text-zinc-500 mt-1">Layanan Pengembangan Penuh</div>
                   </div>
                   <div className="lg:px-6">
-                    <div className="font-display text-2xl font-bold text-gray-950 tabular-nums">
+                    <div className="font-display text-2xl font-bold text-zinc-950 tracking-tight tabular-nums">
                       {OFFICIAL_APPS.length} Aplikasi
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">Rilis Aktif di Google Play</div>
+                    <div className="text-xs text-zinc-500 mt-1">Rilis Aktif di Google Play</div>
                   </div>
                   <div className="lg:px-6">
-                    <div className="font-display text-2xl font-bold text-gray-950 tabular-nums">
+                    <div className="font-display text-2xl font-bold text-zinc-950 tracking-tight tabular-nums">
                       {WEB_PORTFOLIO_PROJECTS.length} Karya Web
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">Arsip Desain & Studi Kasus</div>
+                    <div className="text-xs text-zinc-500 mt-1">Arsip Desain & Studi Kasus</div>
                   </div>
                   <div className="lg:pl-6">
-                    <div className="font-display text-2xl font-bold text-gray-950">
+                    <div className="font-display text-2xl font-bold text-zinc-950 tracking-tight">
                       Siap Kolaborasi
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">Untuk UMKM, Bisnis & Komunitas</div>
+                    <div className="text-xs text-zinc-500 mt-1">Untuk UMKM, Bisnis & Komunitas</div>
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* Section 2: Developer Services & Capabilities Storefront (#layanan) */}
-            <section id="layanan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            {/* Section 2: Developer Services & Capabilities Bento Grid (#layanan) */}
+            <section id="layanan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-22">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
                 <div className="max-w-2xl">
-                  <p className="text-xs font-medium text-[#01875F] mb-2">Layanan & Keahlian</p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-950 tracking-tight text-balance">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2.5">
+                    Layanan & Keahlian
+                  </p>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-zinc-950 tracking-[-0.02em] text-balance">
                     Jasa pembuatan website, sistem web, dan aplikasi Android.
                   </h2>
-                  <p className="mt-3 text-[15px] text-gray-600 leading-relaxed">
+                  <p className="mt-3 text-[15px] text-zinc-600 leading-relaxed">
                     Pilih layanan yang paling sesuai dengan kebutuhan usaha, instansi, atau ide produk Anda—dikerjakan langsung dari perencanaan hingga siap rilis.
                   </p>
                 </div>
@@ -676,49 +805,57 @@ function StudioWebsiteContent() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {DEVELOPER_SERVICES.map((service) => (
-                  <article
-                    key={service.index}
-                    className="bg-white border border-gray-200 rounded-2xl p-7 flex flex-col justify-between gap-6"
-                  >
-                    <div>
-                      <div className="text-xs font-mono font-semibold text-[#01875F] tabular-nums mb-3">
-                        {service.index}
+                {DEVELOPER_SERVICES.map((service, idx) => {
+                  const ServiceIcon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
+                  return (
+                    <article
+                      key={service.index}
+                      className="group bg-white border border-zinc-200/90 rounded-2xl p-7 flex flex-col justify-between gap-6 transition-all duration-200 hover:border-zinc-300 hover:shadow-[0_14px_30px_-14px_rgba(9,9,11,0.12)]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-4 mb-5">
+                          <div className="w-10 h-10 rounded-xl bg-[#E6F4EF] border border-[#01875F]/15 flex items-center justify-center text-[#01875F]">
+                            <ServiceIcon className="w-5 h-5" />
+                          </div>
+                          <span className="text-xs font-mono font-semibold text-zinc-400 tabular-nums">
+                            {service.index}
+                          </span>
+                        </div>
+                        <h3 className="font-display text-xl font-bold text-zinc-950 tracking-tight">
+                          {service.title}
+                        </h3>
+                        <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
+                          {service.summary}
+                        </p>
                       </div>
-                      <h3 className="font-display text-xl font-bold text-gray-950 tracking-tight">
-                        {service.title}
-                      </h3>
-                      <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                        {service.summary}
-                      </p>
-                    </div>
 
-                    <div className="pt-5 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <p className="text-xs text-gray-500">{service.deliverables}</p>
-                      <button
-                        type="button"
-                        onClick={() => handleRequestService(service)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors whitespace-nowrap cursor-pointer shrink-0"
-                      >
-                        <span>Pesan Layanan</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </article>
-                ))}
+                      <div className="pt-5 border-t border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p className="text-xs text-zinc-500">{service.deliverables}</p>
+                        <button
+                          type="button"
+                          onClick={() => handleRequestService(service)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors whitespace-nowrap cursor-pointer shrink-0"
+                        >
+                          <span>Pesan Layanan</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
 
               {/* Clean Architectural Tech Stack Line */}
-              <div className="mt-10 pt-7 border-t border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
-                <span className="font-semibold text-gray-500 uppercase tracking-wider">
+              <div className="mt-10 pt-7 border-t border-zinc-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                <span className="font-mono font-semibold text-zinc-500 uppercase tracking-wider">
                   Teknologi yang Digunakan
                 </span>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-gray-700 font-medium">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-zinc-700 font-medium">
                   {TECH_STACK_ITEMS.map((tech, idx) => (
                     <span key={tech} className="inline-flex items-center gap-2.5">
                       <span>{tech}</span>
                       {idx < TECH_STACK_ITEMS.length - 1 && (
-                        <span className="text-gray-300" aria-hidden="true">
+                        <span className="text-zinc-300" aria-hidden="true">
                           ·
                         </span>
                       )}
@@ -729,17 +866,17 @@ function StudioWebsiteContent() {
             </section>
 
             {/* Section 3: App Portfolio Showcase (#karya) */}
-            <section id="karya" className="bg-white border-t border-gray-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <section id="karya" className="bg-white border-t border-zinc-200">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-22">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                 <div className="max-w-2xl">
-                  <p className="text-xs font-medium text-[#01875F] mb-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2.5">
                     Bukti Karya & Portofolio Google Play
                   </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-950 tracking-tight text-balance">
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-zinc-950 tracking-[-0.02em] text-balance">
                     {OFFICIAL_APPS.length} aplikasi aktif yang saya bangun dari nol.
                   </h2>
-                  <p className="mt-3 text-[15px] text-gray-600 leading-relaxed">
+                  <p className="mt-3 text-[15px] text-zinc-600 leading-relaxed">
                     Setiap aplikasi berikut dirancang, dikembangkan, dan dirilis ke Google Play Store—menjadi standar kualitas kode serta antarmuka untuk proyek website maupun aplikasi Anda.
                   </p>
                 </div>
@@ -1192,8 +1329,12 @@ function StudioWebsiteContent() {
             </section>
 
             {/* Section 4: Developer Profile & Engineering Principles */}
-            <section id="tentang" className="bg-[#111315] text-white">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <section id="tentang" className="relative overflow-hidden bg-[#0B0E11] text-white">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#34D399]/35 to-transparent"
+              />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-18 lg:py-24">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                   <div className="lg:col-span-5 space-y-6">
                     <div className="flex items-center gap-3">
@@ -1365,6 +1506,27 @@ function StudioWebsiteContent() {
                             >
                               <ShieldCheck className="w-3.5 h-3.5 text-[#01875F] shrink-0" />
                               <span>{policy.appTitle}</span>
+                            </a>
+                          ))}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-gray-500">
+                          Penghapusan Data Aplikasi ({APP_DATA_DELETION_GUIDES.length} Halaman)
+                        </dt>
+                        <dd className="mt-2 flex flex-col gap-1.5">
+                          {APP_DATA_DELETION_GUIDES.map((guide) => (
+                            <a
+                              key={guide.slug}
+                              href={`/delete-data/${guide.slug}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                openDataDeletion(guide.slug);
+                              }}
+                              className="inline-flex items-center gap-2 text-left text-xs font-medium text-gray-700 hover:text-[#01875F] transition-colors"
+                            >
+                              <Trash2 className="w-3.5 h-3.5 text-gray-500 shrink-0" />
+                              <span>{guide.appTitle}</span>
                             </a>
                           ))}
                         </dd>
@@ -1606,6 +1768,16 @@ function StudioWebsiteContent() {
               className="hover:text-gray-950 transition-colors"
             >
               Kebijakan Privasi
+            </a>
+            <a
+              href="/delete-data"
+              onClick={(e) => {
+                e.preventDefault();
+                openDataDeletion();
+              }}
+              className="hover:text-gray-950 transition-colors"
+            >
+              Penghapusan Data
             </a>
             <a
               href="#kontak"

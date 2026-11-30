@@ -13,6 +13,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -35,4 +37,9 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+.bg-arch-grid {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }

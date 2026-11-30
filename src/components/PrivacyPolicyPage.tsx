@@ -20,10 +20,15 @@ import { AppImage } from './AppImage';
 
 interface PrivacyIndexPageProps {
   onSelectPolicy: (slug: string) => void;
+  onOpenDataDeletionIndex: () => void;
   onBackHome: () => void;
 }
 
-export function PrivacyIndexPage({ onSelectPolicy, onBackHome }: PrivacyIndexPageProps) {
+export function PrivacyIndexPage({
+  onSelectPolicy,
+  onOpenDataDeletionIndex,
+  onBackHome,
+}: PrivacyIndexPageProps) {
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
   const handleCopyUrl = async (slug: string) => {
@@ -73,6 +78,19 @@ export function PrivacyIndexPage({ onSelectPolicy, onBackHome }: PrivacyIndexPag
           <p className="mt-3 text-[15px] text-gray-600 leading-relaxed max-w-2xl">
             Setiap aplikasi memiliki halaman Kebijakan Privasi terpisah dengan tautan permanennya sendiri untuk keperluan transparansi pengguna dan verifikasi Google Play Console.
           </p>
+          <div className="mt-4">
+            <a
+              href="/delete-data"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenDataDeletionIndex();
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] hover:underline"
+            >
+              <span>Lihat Pusat Halaman Penghapusan Data per Aplikasi</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -161,14 +179,14 @@ interface PrivacyPolicyPageProps {
   policy: AppPrivacyPolicy;
   onBackHome: () => void;
   onOpenAppPage: (slug: string) => void;
-  onOpenContactForPrivacy: (appTitle: string) => void;
+  onOpenDataDeletion: (slug: string) => void;
 }
 
 export function PrivacyPolicyPage({
   policy,
   onBackHome,
   onOpenAppPage,
-  onOpenContactForPrivacy,
+  onOpenDataDeletion,
 }: PrivacyPolicyPageProps) {
   const [copied, setCopied] = useState(false);
 
@@ -385,13 +403,17 @@ export function PrivacyPolicyPage({
                   <span>{STUDIO_CONTACT_EMAIL}</span>
                 </a>
               </div>
-              <button
-                type="button"
-                onClick={() => onOpenContactForPrivacy(policy.appTitle)}
-                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer whitespace-nowrap print:hidden"
+              <a
+                href={`/delete-data/${policy.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenDataDeletion(policy.slug);
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors whitespace-nowrap print:hidden"
               >
-                Kirim Permintaan Penghapusan Data
-              </button>
+                <span>Buka Halaman Penghapusan Data</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>

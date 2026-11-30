@@ -36,7 +36,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-200 print:hidden">
+    <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-zinc-200/80 print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-element developer wordmark */}
         <a
@@ -45,15 +45,15 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
             e.preventDefault();
             handleNavClick('beranda');
           }}
-          className="font-display text-lg font-extrabold tracking-tight text-gray-950 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] rounded"
+          className="font-display text-lg font-extrabold tracking-tight text-zinc-950 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] rounded"
         >
-          Siuplug Dev
+          Siuplug Dev<span className="text-[#01875F]">.</span>
         </a>
 
         {/* Zone 2: 5 clean single-line navigation links */}
         <nav
           aria-label="Navigasi utama"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600"
         >
           {NAV_ITEMS.map((item) => {
             const isPrivacyActive = item.id === 'privasi' && activeView === 'privacy';
@@ -65,8 +65,10 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`py-1 whitespace-nowrap shrink-0 transition-colors hover:text-gray-950 hover:underline underline-offset-4 ${
-                  isPrivacyActive ? 'text-[#01875F] font-semibold underline' : ''
+                className={`py-1 whitespace-nowrap shrink-0 transition-colors hover:text-zinc-950 underline-offset-4 ${
+                  isPrivacyActive
+                    ? 'text-[#01875F] font-semibold underline'
+                    : 'hover:underline'
                 }`}
               >
                 {item.label}
@@ -83,7 +85,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
               e.preventDefault();
               handleNavClick('kontak');
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#01875F] rounded-lg shadow-xs hover:bg-[#016E4D] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] focus-visible:ring-offset-2"
           >
             <span>Mulai Proyek</span>
             <ArrowRight className="w-3.5 h-3.5" />

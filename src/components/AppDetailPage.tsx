@@ -7,6 +7,7 @@ import {
   ExternalLink,
   MessageSquare,
   ShieldCheck,
+  Trash2,
 } from 'lucide-react';
 import {
   getPlayStoreMedia,
@@ -24,6 +25,7 @@ interface AppDetailPageProps {
   onSelectApp: (slug: string) => void;
   onSendFeedbackForApp: (appTitle: string) => void;
   onOpenPrivacyPolicy: (slug: string) => void;
+  onOpenDataDeletion: (slug: string) => void;
 }
 
 export function AppDetailPage({
@@ -32,6 +34,7 @@ export function AppDetailPage({
   onSelectApp,
   onSendFeedbackForApp,
   onOpenPrivacyPolicy,
+  onOpenDataDeletion,
 }: AppDetailPageProps) {
   const matchedPolicy = getPrivacyPolicyByPackageId(app.packageId);
   const media = getPlayStoreMedia(app.packageId, app.bannerUrl);
@@ -255,6 +258,17 @@ export function AppDetailPage({
                 >
                   <ShieldCheck className="w-4 h-4 text-[#01875F]" />
                   <span>Kebijakan Privasi Aplikasi</span>
+                </a>
+                <a
+                  href={`/delete-data/${matchedPolicy?.slug || app.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenDataDeletion(matchedPolicy?.slug || app.slug);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  <Trash2 className="w-4 h-4 text-gray-500" />
+                  <span>Penghapusan Data Aplikasi</span>
                 </a>
                 <button
                   type="button"
