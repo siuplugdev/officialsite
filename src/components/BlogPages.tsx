@@ -15,6 +15,7 @@ import {
   type BlogTag,
 } from '../data/blogPosts';
 import { AppImage } from './AppImage';
+import { AdSenseSlot } from './AdSenseSlot';
 
 interface BlogIndexPageProps {
   initialTag?: 'Semua' | BlogTag;
@@ -217,6 +218,9 @@ export function BlogIndexPage({
             ))}
           </div>
         )}
+
+        {/* Responsive Display Ad Unit below Blog Archive */}
+        <AdSenseSlot variant="display" slotKey={`blog-index-${selectedTag}`} className="mt-10" />
       </div>
     </section>
   );
@@ -336,30 +340,36 @@ export function BlogPostDetailPage({
             ))}
           </div>
 
-          {/* Subsections */}
-          {post.sections.map((section) => (
-            <section key={section.heading} className="space-y-4 pt-2">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-zinc-950 tracking-tight leading-snug">
-                {section.heading}
-              </h2>
-              {section.paragraphs.map((paragraph, idx) => (
-                <p key={idx} className="text-[16px] text-zinc-700 leading-[1.8]">
-                  {paragraph}
-                </p>
-              ))}
-              {section.bullets && section.bullets.length > 0 && (
-                <ul className="space-y-2.5 pl-5 list-disc text-[15px] text-zinc-700 leading-relaxed">
-                  {section.bullets.map((bullet, idx) => (
-                    <li key={idx}>{bullet}</li>
-                  ))}
-                </ul>
+          {/* Subsections + Mid-Article Ad Unit */}
+          {post.sections.map((section, sectionIdx) => (
+            <div key={section.heading} className="space-y-8">
+              <section className="space-y-4 pt-2">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-zinc-950 tracking-tight leading-snug">
+                  {section.heading}
+                </h2>
+                {section.paragraphs.map((paragraph, idx) => (
+                  <p key={idx} className="text-[16px] text-zinc-700 leading-[1.8]">
+                    {paragraph}
+                  </p>
+                ))}
+                {section.bullets && section.bullets.length > 0 && (
+                  <ul className="space-y-2.5 pl-5 list-disc text-[15px] text-zinc-700 leading-relaxed">
+                    {section.bullets.map((bullet, idx) => (
+                      <li key={idx}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+                {section.highlight && (
+                  <blockquote className="rounded-xl bg-[#E6F4EF]/70 border-l-4 border-[#01875F] px-5 py-4 text-sm sm:text-[15px] font-medium text-[#016E4D] leading-relaxed">
+                    “{section.highlight}”
+                  </blockquote>
+                )}
+              </section>
+
+              {sectionIdx === 0 && post.sections.length >= 2 && (
+                <AdSenseSlot variant="in-article" slotKey={post.slug} className="py-2" />
               )}
-              {section.highlight && (
-                <blockquote className="rounded-xl bg-[#E6F4EF]/70 border-l-4 border-[#01875F] px-5 py-4 text-sm sm:text-[15px] font-medium text-[#016E4D] leading-relaxed">
-                  “{section.highlight}”
-                </blockquote>
-              )}
-            </section>
+            </div>
           ))}
 
           {/* Closing */}
@@ -405,8 +415,11 @@ export function BlogPostDetailPage({
           </div>
         </div>
 
+        {/* Display Ad Unit below Article Body */}
+        <AdSenseSlot variant="display" slotKey={`post-${post.slug}`} className="mt-8" />
+
         {/* Related Articles */}
-        <section className="mt-12 pt-10 border-t border-zinc-200">
+        <section className="mt-10 pt-10 border-t border-zinc-200">
           <div className="flex items-center justify-between gap-4 mb-6">
             <h2 className="font-display text-xl font-bold text-zinc-950">
               Artikel Lainnya untuk Dibaca
