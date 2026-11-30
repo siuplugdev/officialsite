@@ -16,6 +16,7 @@ import { AppImage } from './components/AppImage';
 import { AppDetailPage } from './components/AppDetailPage';
 import { AppIconBadge, AppPreviewMedia } from './components/AppPreviewMedia';
 import { PrivacyIndexPage, PrivacyPolicyPage } from './components/PrivacyPolicyPage';
+import { WebProjectDetailPage } from './components/WebProjectDetailPage';
 import {
   DEVELOPER_SERVICES,
   DEV_LOGO_PATH,
@@ -23,17 +24,20 @@ import {
   EDITORIAL_HERO_PATH,
   EDITORIAL_HOME_HEALTH_PATH,
   INQUIRY_TOPICS,
+  INSTAGRAM_PORTFOLIO_URL,
   OFFICIAL_APPS,
   OFFICIAL_SITE_URL,
   PLAY_STORE_DEVELOPER_URL,
   STUDIO_CONTACT_EMAIL,
   TECH_STACK_ITEMS,
+  WEB_PORTFOLIO_PROJECTS,
   validateInquiryForm,
   type AppCategory,
   type AppListing,
   type DeveloperService,
   type InquiryFormValues,
   type InquiryTopic,
+  type WebPortfolioProject,
 } from './data/apps';
 import {
   APP_PRIVACY_POLICIES,
@@ -72,7 +76,8 @@ type RouteState =
   | { mode: 'public' }
   | { mode: 'privacy-index' }
   | { mode: 'privacy-app'; slug: string }
-  | { mode: 'app'; slug: string };
+  | { mode: 'app'; slug: string }
+  | { mode: 'web'; slug: string };
 
 function getAppBySlug(slug: string | null | undefined): AppListing {
   if (slug) {
@@ -81,6 +86,15 @@ function getAppBySlug(slug: string | null | undefined): AppListing {
     if (found) return found;
   }
   return OFFICIAL_APPS[0];
+}
+
+function getWebProjectBySlug(slug: string | null | undefined): WebPortfolioProject {
+  if (slug) {
+    const normalized = slug.trim().toLowerCase();
+    const found = WEB_PORTFOLIO_PROJECTS.find((p) => p.slug.toLowerCase() === normalized);
+    if (found) return found;
+  }
+  return WEB_PORTFOLIO_PROJECTS[0];
 }
 
 function parseRoute(pathname: string, hashValue: string): RouteState {
@@ -101,6 +115,12 @@ function parseRoute(pathname: string, hashValue: string): RouteState {
   if (cleanPath.startsWith('app/')) {
     return { mode: 'app', slug: getAppBySlug(cleanPath.slice('app/'.length)).slug };
   }
+  if (cleanPath === 'web') {
+    return { mode: 'web', slug: WEB_PORTFOLIO_PROJECTS[0].slug };
+  }
+  if (cleanPath.startsWith('web/')) {
+    return { mode: 'web', slug: getWebProjectBySlug(cleanPath.slice('web/'.length)).slug };
+  }
 
   const normalizedHash = hashValue.replace(/^#/, '').trim();
   if (normalizedHash === 'privacy' || normalizedHash === 'privasi') {
@@ -118,6 +138,12 @@ function parseRoute(pathname: string, hashValue: string): RouteState {
   }
   if (normalizedHash.startsWith('app/')) {
     return { mode: 'app', slug: getAppBySlug(normalizedHash.slice('app/'.length)).slug };
+  }
+  if (normalizedHash === 'web') {
+    return { mode: 'web', slug: WEB_PORTFOLIO_PROJECTS[0].slug };
+  }
+  if (normalizedHash.startsWith('web/')) {
+    return { mode: 'web', slug: getWebProjectBySlug(normalizedHash.slice('web/'.length)).slug };
   }
 
   return { mode: 'public' };
@@ -146,14 +172,17 @@ function StudioWebsiteContent() {
       ? parseRoute(window.location.pathname, window.location.hash)
       : { mode: 'public' };
 
-  const [viewMode, setViewMode] = useState<'public' | 'app' | 'privacy-index' | 'privacy-app'>(
-    initialRoute.mode
-  );
+  const [viewMode, setViewMode] = useState<
+    'public' | 'app' | 'web' | 'privacy-index' | 'privacy-app'
+  >(initialRoute.mode);
   const [activePrivacySlug, setActivePrivacySlug] = useState<string>(
     initialRoute.mode === 'privacy-app' ? initialRoute.slug : APP_PRIVACY_POLICIES[0].slug
   );
   const [activeAppSlug, setActiveAppSlug] = useState<string>(
     initialRoute.mode === 'app' ? initialRoute.slug : OFFICIAL_APPS[0].slug
+  );
+  const [activeWebSlug, setActiveWebSlug] = useState<string>(
+    initialRoute.mode === 'web' ? initialRoute.slug : WEB_PORTFOLIO_PROJECTS[0].slug
   );
   const [selectedCategory, setSelectedCategory] = useState<'Semua' | AppCategory>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
@@ -164,6 +193,9 @@ function StudioWebsiteContent() {
     if (viewMode === 'app') {
       const app = getAppBySlug(activeAppSlug);
       document.title = `${app.title} — Siuplug Dev`;
+    } else if (viewMode === 'web') {
+      const webProject = getWebProjectBySlug(activeWebSlug);
+      document.title = `${webProject.title} — Siuplug Dev`;
     } else if (viewMode === 'privacy-index') {
       document.title = 'Kebijakan Privasi Aplikasi — Siuplug Dev';
     } else if (viewMode === 'privacy-app') {
@@ -172,9 +204,9 @@ function StudioWebsiteContent() {
     } else {
       document.title = 'Siuplug Dev — Developer Aplikasi Android & Website';
     }
-  }, [viewMode, activeAppSlug, activePrivacySlug]);
+  }, [viewMode, activeAppSlug, activeWebSlug, activePrivacySlug]);
 
-  // Sync URL routes (/apps/<slug>, /privacy/<slug>, /privacy, and hash equivalents)
+  // Sync URL routes (/apps/<slug>, /web/<slug>, /privacy/<slug>, /privacy, and hash equivalents)
   useEffect(() => {
     const syncFromLocation = () => {
       const parsed = parseRoute(window.location.pathname, window.location.hash);
@@ -188,6 +220,10 @@ function StudioWebsiteContent() {
       } else if (parsed.mode === 'app') {
         setViewMode('app');
         setActiveAppSlug(parsed.slug);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (parsed.mode === 'web') {
+        setViewMode('web');
+        setActiveWebSlug(parsed.slug);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         setViewMode('public');
@@ -242,6 +278,7 @@ function StudioWebsiteContent() {
   const gridApps = showSpotlight ? filteredApps.slice(1) : filteredApps;
 
   const activeApp = useMemo(() => getAppBySlug(activeAppSlug), [activeAppSlug]);
+  const activeWebProject = useMemo(() => getWebProjectBySlug(activeWebSlug), [activeWebSlug]);
   const activePolicy = useMemo(() => getPrivacyPolicyBySlug(activePrivacySlug), [activePrivacySlug]);
 
   const openAppPage = useCallback((slug?: string) => {
@@ -259,6 +296,29 @@ function StudioWebsiteContent() {
         }
       } else {
         const nextHash = `#apps/${target.slug}`;
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, '', nextHash);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const openWebPage = useCallback((slug?: string) => {
+    const target = getWebProjectBySlug(slug);
+    setActiveWebSlug(target.slug);
+    setViewMode('web');
+    if (typeof window !== 'undefined') {
+      const isOfficialHost =
+        window.location.hostname === 'siuplug-dev.web.app' ||
+        window.location.hostname === 'siuplug-dev.firebaseapp.com';
+      if (isOfficialHost) {
+        const nextPath = `/web/${target.slug}`;
+        if (window.location.pathname !== nextPath) {
+          window.history.pushState(null, '', nextPath);
+        }
+      } else {
+        const nextHash = `#web/${target.slug}`;
         if (window.location.hash !== nextHash) {
           window.history.pushState(null, '', nextHash);
         }
@@ -320,11 +380,13 @@ function StudioWebsiteContent() {
           window.location.pathname.startsWith('/privacy') ||
           window.location.pathname.startsWith('/privasi') ||
           window.location.pathname.startsWith('/apps') ||
-          window.location.pathname.startsWith('/app');
+          window.location.pathname.startsWith('/app') ||
+          window.location.pathname.startsWith('/web');
         const isSubHash =
           window.location.hash.startsWith('#privacy') ||
           window.location.hash.startsWith('#apps') ||
-          window.location.hash.startsWith('#app');
+          window.location.hash.startsWith('#app') ||
+          window.location.hash.startsWith('#web');
 
         if (isSubPath) {
           const nextUrl = sectionId === 'beranda' ? '/' : `/#${sectionId}`;
@@ -363,6 +425,16 @@ function StudioWebsiteContent() {
         !prev.message.trim() || prev.message.startsWith('Halo Siuplug Dev, saya tertarik')
           ? `Halo Siuplug Dev, saya tertarik berdiskusi mengenai layanan ${service.title}.`
           : prev.message,
+    }));
+    navigateSection('kontak');
+  };
+
+  const handleRequestSimilarWeb = (project: WebPortfolioProject) => {
+    setInquiryForm((prev) => ({
+      ...prev,
+      topic: project.inquiryTopic,
+      appName: '',
+      message: `Halo Siuplug Dev, saya tertarik membuat website dengan pendekatan seperti portofolio ${project.clientName}.`,
     }));
     navigateSection('kontak');
   };
@@ -434,7 +506,11 @@ function StudioWebsiteContent() {
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B]">
       <TopBar
         activeView={
-          viewMode === 'privacy-index' || viewMode === 'privacy-app' ? 'privacy' : viewMode
+          viewMode === 'privacy-index' || viewMode === 'privacy-app'
+            ? 'privacy'
+            : viewMode === 'web'
+              ? 'app'
+              : viewMode
         }
         onNavigateSection={navigateSection}
       />
@@ -447,6 +523,13 @@ function StudioWebsiteContent() {
             onSelectApp={(slug) => openAppPage(slug)}
             onSendFeedbackForApp={handleFeedbackForApp}
             onOpenPrivacyPolicy={(slug) => openPrivacyPolicy(slug)}
+          />
+        ) : viewMode === 'web' ? (
+          <WebProjectDetailPage
+            project={activeWebProject}
+            onBackHome={() => navigateSection('karya')}
+            onSelectProject={(slug) => openWebPage(slug)}
+            onRequestSimilarProject={handleRequestSimilarWeb}
           />
         ) : viewMode === 'privacy-index' ? (
           <PrivacyIndexPage
@@ -551,10 +634,10 @@ function StudioWebsiteContent() {
                     <div className="text-xs text-gray-500 mt-1">Rilis Aktif di Google Play</div>
                   </div>
                   <div className="lg:px-6">
-                    <div className="font-display text-2xl font-bold text-gray-950">
-                      Kustom & Cepat
+                    <div className="font-display text-2xl font-bold text-gray-950 tabular-nums">
+                      {WEB_PORTFOLIO_PROJECTS.length} Karya Web
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">Website, Dasbor & Mobile</div>
+                    <div className="text-xs text-gray-500 mt-1">Arsip Desain & Studi Kasus</div>
                   </div>
                   <div className="lg:pl-6">
                     <div className="font-display text-2xl font-bold text-gray-950">
@@ -910,6 +993,97 @@ function StudioWebsiteContent() {
                   </div>
                 </div>
               )}
+
+              {/* Subsection 3B: Web Design Portfolio Showcase (Archived Works) */}
+              <div id="portofolio-web" className="mt-16 pt-14 border-t border-gray-200">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                  <div className="max-w-2xl">
+                    <p className="text-xs font-medium text-[#01875F] mb-2">
+                      Portofolio Desain Website
+                    </p>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-gray-950 tracking-tight text-balance">
+                      {WEB_PORTFOLIO_PROJECTS.length} rancangan website untuk sektor konsultan, kecantikan, dan lingkungan.
+                    </h3>
+                    <p className="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                      Domain lama proyek-proyek ini sudah tidak aktif; seluruh desain didokumentasikan sebagai studi kasus arsip yang bisa Anda buka detailnya.
+                    </p>
+                  </div>
+
+                  <a
+                    href={INSTAGRAM_PORTFOLIO_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-700 hover:text-[#01875F] transition-colors whitespace-nowrap"
+                  >
+                    <span>Arsip di Instagram (@plugtheair)</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {WEB_PORTFOLIO_PROJECTS.map((project) => (
+                    <article
+                      key={project.id}
+                      className="group bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                    >
+                      <a
+                        href={`/web/${project.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openWebPage(project.slug);
+                        }}
+                        className="flex-1 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01875F]"
+                      >
+                        <div className="aspect-square w-full overflow-hidden bg-gray-100 border-b border-gray-100">
+                          <AppImage
+                            src={project.screenshots[0]}
+                            alt={`Pratinjau desain website ${project.title}`}
+                            title={project.title}
+                            className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        </div>
+
+                        <div className="p-6 flex-1 flex flex-col">
+                          <div className="flex items-center gap-2 text-xs text-gray-500 mb-2.5">
+                            <span>{project.category}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>Arsip Web</span>
+                          </div>
+
+                          <h4 className="font-display text-base font-bold text-gray-950 group-hover:text-[#01875F] transition-colors leading-snug mb-2">
+                            {project.title}
+                          </h4>
+
+                          <p className="text-sm text-gray-600 leading-relaxed flex-1">
+                            {project.tagline}
+                          </p>
+                        </div>
+                      </a>
+
+                      <div className="px-6 py-4 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-between gap-4">
+                        <a
+                          href={`/web/${project.slug}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            openWebPage(project.slug);
+                          }}
+                          className="text-xs font-semibold text-gray-700 hover:text-gray-950 transition-colors"
+                        >
+                          Lihat Studi Kasus
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleRequestSimilarWeb(project)}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors cursor-pointer"
+                        >
+                          <span>Pesan Serupa</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
               </div>
             </section>
 
@@ -1155,7 +1329,21 @@ function StudioWebsiteContent() {
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 font-medium text-gray-950 hover:text-[#01875F] transition-colors"
                           >
-                            <span>Siuplug Dev. di Google Play</span>
+                            <span>Siuplug Dev di Google Play</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-gray-500">Arsip Desain Web di Instagram</dt>
+                        <dd className="mt-1">
+                          <a
+                            href={INSTAGRAM_PORTFOLIO_URL}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 font-medium text-gray-950 hover:text-[#01875F] transition-colors"
+                          >
+                            <span>instagram.com/plugtheair</span>
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         </dd>

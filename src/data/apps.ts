@@ -4,6 +4,7 @@ export const PLAY_STORE_DEVELOPER_URL =
   'https://play.google.com/store/apps/dev?id=5992317723655773135';
 
 export const STUDIO_CONTACT_EMAIL = 'siuplug.dev@gmail.com';
+export const INSTAGRAM_PORTFOLIO_URL = 'https://www.instagram.com/plugtheair/';
 
 export const DEV_BANNER_PATH = '/src/assets/images/ps_dev_banner.jpg';
 export const DEV_LOGO_PATH = '/src/assets/images/ps_dev_logo.png';
@@ -275,6 +276,93 @@ export const DEVELOPER_SERVICES: DeveloperService[] = [
       'Merapikan situs atau aplikasi yang sudah berjalan: perbaikan bug, peningkatan tampilan mobile, audit keamanan aturan database, hingga setup CI/CD GitHub ke Firebase.',
     deliverables: 'Audit Kode · Perbaikan UI/UX · Optimasi Kecepatan · Dukungan Berkelanjutan',
     inquiryTopic: 'Sistem Web & Dasbor Kustom',
+  },
+];
+
+export interface WebPortfolioProject {
+  id: string;
+  slug: string;
+  title: string;
+  clientName: string;
+  category: string;
+  statusLabel: string;
+  tagline: string;
+  description: string;
+  deliverables: string;
+  highlights: string[];
+  screenshots: string[];
+  inquiryTopic: InquiryTopic;
+}
+
+export const WEB_PORTFOLIO_PROJECTS: WebPortfolioProject[] = [
+  {
+    id: 'antara-co-consulting',
+    slug: 'antara-co-consulting',
+    title: 'Antara Co. — Corporate & Consulting Website',
+    clientName: 'Antara Co.',
+    category: 'Konsultan Bisnis',
+    statusLabel: 'Arsip Portofolio · Domain Nonaktif',
+    tagline:
+      'Website profil firma konsultan bisnis lintas negara (Indonesia, Vietnam, Taiwan) dengan struktur layanan korporat, personal, dan formulir konsultasi.',
+    description:
+      'Antara Co. dirancang sebagai website profil perusahaan konsultan bisnis dan pendirian usaha lintas negara untuk pasar Indonesia, Vietnam, dan Taiwan. Fokus utamanya adalah merangkum layanan yang kompleks—mulai dari Corporate Service, Personal Service, Incorporation, Law and Regulations, hingga Accounting & Taxation—ke dalam navigasi yang jelas dan meyakinkan.\n\nPada halaman kontak, situs dilengkapi formulir konsultasi terstruktur dengan pemilih negara tujuan serta layanan yang dibutuhkan agar calon klien dapat langsung menyampaikan keperluannya. Domain klien ini kini sudah tidak aktif dan tampilannya didokumentasikan sebagai arsip portofolio desain web Siuplug Dev.',
+    deliverables: 'Desain UI/UX · Profil Perusahaan · Formulir Konsultasi Multi-Negara',
+    highlights: [
+      'Navigasi layanan korporat & personal yang terstruktur',
+      'Cakupan regional Indonesia, Vietnam, dan Taiwan',
+      'Formulir konsultasi dengan pemilihan negara dan layanan',
+    ],
+    screenshots: [
+      '/assets/aistudio/655990209_18215049910317223_1380898262860602222_n_2c8e9264.webp',
+      '/assets/aistudio/649229115_17992747889762683_7129958740682425451_n_bebf51f4.webp',
+    ],
+    inquiryTopic: 'Pembuatan Website',
+  },
+  {
+    id: 'overb-skincare-brand',
+    slug: 'overb-skincare-brand',
+    title: "Over'B — Premium Skincare Brand Website",
+    clientName: "Over'B Skincare",
+    category: 'Kecantikan & Produk',
+    statusLabel: 'Arsip Portofolio · Domain Nonaktif',
+    tagline:
+      'Website brand skincare dengan narasi produk unggulan, etalase Beauty Center, testimoni pelanggan, dan galeri visual produk.',
+    description:
+      "Over'B adalah website merek skincare dengan pendekatan editorial yang hangat dan elegan untuk menonjolkan lini produk unggulan. Tata letaknya disusun mengalir dari hero kampanye utama, pengenalan merek, tiga pilar keunggulan produk, hingga blok eksplorasi Produk Kami dan Beauty Center.\n\nDi bagian bawah, situs menampilkan karusel testimoni pelanggan serta galeri visual produk untuk membangun kepercayaan calon pembeli. Domain lama situs ini sudah tidak aktif dan didokumentasikan sebagai arsip portofolio desain web Siuplug Dev.",
+    deliverables: 'Desain UI/UX · Halaman Brand & Katalog · Galeri & Testimoni',
+    highlights: [
+      'Hero kampanye dan narasi keunggulan produk yang bersih',
+      'Blok eksplorasi Produk Kami dan Beauty Center',
+      'Karusel testimoni serta grid galeri produk',
+    ],
+    screenshots: [
+      '/assets/aistudio/651429423_18019877918813064_6137052963844016993_n_cf0457c1.webp',
+      '/assets/aistudio/656275400_18196770508353888_7828461607540205254_n_891b72b8.webp',
+    ],
+    inquiryTopic: 'Pembuatan Website',
+  },
+  {
+    id: 'gcn-carbon-net-zero',
+    slug: 'gcn-carbon-net-zero',
+    title: 'GCN — Carbon Net Zero & Sustainability Website',
+    clientName: 'GCN (Global Carbon Network)',
+    category: 'Lingkungan & B2B',
+    statusLabel: 'Arsip Portofolio · Domain Nonaktif',
+    tagline:
+      'Website platform pengelolaan emisi karbon dengan alur konsultasi 5 tahap, Managed Service, serta layanan sertifikasi dan pelatihan.',
+    description:
+      'GCN (Global Carbon Network) dibangun untuk menyajikan solusi pengurangan emisi gas rumah kaca, Carbon Net Zero, serta Carbon Offset & Credit Trading secara jernih bagi pengambil keputusan perusahaan.\n\nDesainnya menonjolkan diagram alur 5 tahap layanan konsultasi (Define, Measure, Reduce, Report, Communication) diikuti blok layanan selang-seling untuk Managed Service, Certification & Training, dan Solution & Service. Website ini terdokumentasi sebagai arsip portofolio karena domain lamanya sudah nonaktif.',
+    deliverables: 'Desain UI/UX · Diagram Alur 5 Tahap · Halaman Layanan B2B',
+    highlights: [
+      'Visualisasi proses konsultasi 5 langkah yang mudah dipahami',
+      'Presentasi layanan Carbon Net Zero, Offset & Managed Service',
+      'Layout editorial B2B bernuansa alam dan aksen hijau bersih',
+    ],
+    screenshots: [
+      '/assets/aistudio/652767259_17990315267775903_4025258627114057112_n_1872dedf.webp',
+      '/assets/aistudio/662260414_18324887857251405_7782774677630958168_n_c00a5c85.webp',
+    ],
+    inquiryTopic: 'Pembuatan Website',
   },
 ];
 
