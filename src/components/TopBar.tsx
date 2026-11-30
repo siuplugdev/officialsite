@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 
-export type NavSectionId = 'beranda' | 'layanan' | 'karya' | 'tentang' | 'privasi' | 'kontak';
+export type NavSectionId = 'beranda' | 'layanan' | 'karya' | 'blog' | 'tentang' | 'privasi' | 'kontak';
 
 interface TopBarProps {
-  activeView?: 'public' | 'app' | 'privacy';
+  activeView?: 'public' | 'app' | 'blog' | 'privacy';
   onNavigateSection: (sectionId: NavSectionId) => void;
 }
 
 const NAV_ITEMS: Array<{ id: Exclude<NavSectionId, 'beranda'>; href: string; label: string }> = [
   { id: 'layanan', href: '/#layanan', label: 'Layanan' },
   { id: 'karya', href: '/#karya', label: 'Karya' },
+  { id: 'blog', href: '/blog', label: 'Blog' },
   { id: 'tentang', href: '/#tentang', label: 'Tentang' },
   { id: 'privasi', href: '/privacy', label: 'Privasi' },
   { id: 'kontak', href: '/#kontak', label: 'Kontak' },
@@ -56,7 +57,9 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
           className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600"
         >
           {NAV_ITEMS.map((item) => {
-            const isPrivacyActive = item.id === 'privasi' && activeView === 'privacy';
+            const isItemActive =
+              (item.id === 'privasi' && activeView === 'privacy') ||
+              (item.id === 'blog' && activeView === 'blog');
             return (
               <a
                 key={item.id}
@@ -66,7 +69,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
                   handleNavClick(item.id);
                 }}
                 className={`py-1 whitespace-nowrap shrink-0 transition-colors hover:text-zinc-950 underline-offset-4 ${
-                  isPrivacyActive
+                  isItemActive
                     ? 'text-[#01875F] font-semibold underline'
                     : 'hover:underline'
                 }`}
@@ -112,7 +115,9 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
           className="md:hidden bg-white border-t border-gray-200 px-4 py-3 space-y-1 shadow-sm"
         >
           {NAV_ITEMS.map((item) => {
-            const isPrivacyActive = item.id === 'privasi' && activeView === 'privacy';
+            const isItemActive =
+              (item.id === 'privasi' && activeView === 'privacy') ||
+              (item.id === 'blog' && activeView === 'blog');
             return (
               <a
                 key={item.id}
@@ -122,7 +127,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
                   handleNavClick(item.id);
                 }}
                 className={`flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium transition-colors ${
-                  isPrivacyActive
+                  isItemActive
                     ? 'bg-[#E6F4EF] text-[#016E4D] font-semibold'
                     : 'text-gray-700 hover:bg-gray-100 hover:text-gray-950'
                 }`}

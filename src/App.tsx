@@ -10,9 +10,7 @@ import {
   LayoutDashboard,
   Mail,
   Search,
-  ShieldCheck,
   Smartphone,
-  Trash2,
   Wrench,
 } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -22,13 +20,12 @@ import { AppDetailPage } from './components/AppDetailPage';
 import { AppIconBadge, AppPreviewMedia } from './components/AppPreviewMedia';
 import { PrivacyIndexPage, PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { DataDeletionIndexPage, DataDeletionPage } from './components/DataDeletionPage';
+import { BlogIndexPage, BlogPostDetailPage } from './components/BlogPages';
 import { WebProjectDetailPage } from './components/WebProjectDetailPage';
 import {
   DEVELOPER_SERVICES,
   DEV_LOGO_PATH,
-  EDITORIAL_COMMUNITY_PATH,
   EDITORIAL_HERO_PATH,
-  EDITORIAL_HOME_HEALTH_PATH,
   INQUIRY_TOPICS,
   INSTAGRAM_PORTFOLIO_URL,
   OFFICIAL_APPS,
@@ -45,6 +42,12 @@ import {
   type InquiryTopic,
   type WebPortfolioProject,
 } from './data/apps';
+import {
+  BLOG_POSTS,
+  BLOG_TAGS,
+  getBlogPostBySlug,
+  type BlogTag,
+} from './data/blogPosts';
 import {
   APP_PRIVACY_POLICIES,
   getPrivacyPolicyByPackageId,
@@ -86,6 +89,8 @@ const ENGINEERING_PRINCIPLES = [
 
 type RouteState =
   | { mode: 'public' }
+  | { mode: 'blog-index' }
+  | { mode: 'blog-post'; slug: string }
   | { mode: 'privacy-index' }
   | { mode: 'privacy-app'; slug: string }
   | { mode: 'delete-index' }
@@ -140,6 +145,12 @@ function parseRoute(pathname: string, hashValue: string): RouteState {
   if (cleanPath.startsWith('app/')) {
     return { mode: 'app', slug: getAppBySlug(cleanPath.slice('app/'.length)).slug };
   }
+  if (cleanPath === 'blog' || cleanPath === 'artikel') {
+    return { mode: 'blog-index' };
+  }
+  if (cleanPath.startsWith('blog/')) {
+    return { mode: 'blog-post', slug: getBlogPostBySlug(cleanPath.slice('blog/'.length)).slug };
+  }
   if (cleanPath === 'web') {
     return { mode: 'web', slug: WEB_PORTFOLIO_PROJECTS[0].slug };
   }
@@ -175,6 +186,12 @@ function parseRoute(pathname: string, hashValue: string): RouteState {
   if (normalizedHash.startsWith('app/')) {
     return { mode: 'app', slug: getAppBySlug(normalizedHash.slice('app/'.length)).slug };
   }
+  if (normalizedHash === 'blog-all' || normalizedHash === 'artikel') {
+    return { mode: 'blog-index' };
+  }
+  if (normalizedHash.startsWith('blog/')) {
+    return { mode: 'blog-post', slug: getBlogPostBySlug(normalizedHash.slice('blog/'.length)).slug };
+  }
   if (normalizedHash === 'web') {
     return { mode: 'web', slug: WEB_PORTFOLIO_PROJECTS[0].slug };
   }
@@ -209,7 +226,15 @@ function StudioWebsiteContent() {
       : { mode: 'public' };
 
   const [viewMode, setViewMode] = useState<
-    'public' | 'app' | 'web' | 'privacy-index' | 'privacy-app' | 'delete-index' | 'delete-app'
+    | 'public'
+    | 'app'
+    | 'web'
+    | 'blog-index'
+    | 'blog-post'
+    | 'privacy-index'
+    | 'privacy-app'
+    | 'delete-index'
+    | 'delete-app'
   >(initialRoute.mode);
   const [activePrivacySlug, setActivePrivacySlug] = useState<string>(
     initialRoute.mode === 'privacy-app' ? initialRoute.slug : APP_PRIVACY_POLICIES[0].slug
@@ -223,16 +248,22 @@ function StudioWebsiteContent() {
   const [activeWebSlug, setActiveWebSlug] = useState<string>(
     initialRoute.mode === 'web' ? initialRoute.slug : WEB_PORTFOLIO_PROJECTS[0].slug
   );
+  const [activeBlogSlug, setActiveBlogSlug] = useState<string>(
+    initialRoute.mode === 'blog-post' ? initialRoute.slug : BLOG_POSTS[0].slug
+  );
+  const [blogFilterTag, setBlogFilterTag] = useState<'Semua' | BlogTag>('Semua');
+  const [homeBlogTag, setHomeBlogTag] = useState<'Semua' | BlogTag>('Semua');
   const [selectedCategory, setSelectedCategory] = useState<'Semua' | AppCategory>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [emailCopied, setEmailCopied] = useState(false);
 
-  // Sync document title, canonical URL, and meta description per active page
+  // Sync document title, canonical URL, meta description, OpenGraph, and BlogPosting JSON-LD per active page
   useEffect(() => {
     let pageTitle = 'Siuplug Dev — Developer Website & Aplikasi Android';
     let pageDescription =
       'Portofolio resmi Siuplug Dev: jasa pembuatan website modern, sistem web kustom, dan 5 aplikasi Android aktif di Google Play Store.';
     let canonicalPath = '/';
+    let ogType = 'website';
 
     if (viewMode === 'app') {
       const app = getAppBySlug(activeAppSlug);
@@ -244,6 +275,17 @@ function StudioWebsiteContent() {
       pageTitle = `${webProject.title} — Siuplug Dev`;
       pageDescription = webProject.tagline;
       canonicalPath = `/web/${webProject.slug}`;
+    } else if (viewMode === 'blog-index') {
+      pageTitle = 'Blog & Artikel Teknologi, Bisnis & Keseharian — Siuplug Dev';
+      pageDescription =
+        'Kumpulan artikel santai dan informatif seputar pengembangan web, aplikasi Android, keuangan komunitas, kesehatan, dan produktivitas harian.';
+      canonicalPath = '/blog';
+    } else if (viewMode === 'blog-post') {
+      const post = getBlogPostBySlug(activeBlogSlug);
+      pageTitle = post.seoTitle;
+      pageDescription = post.metaDescription;
+      canonicalPath = `/blog/${post.slug}`;
+      ogType = 'article';
     } else if (viewMode === 'privacy-index') {
       pageTitle = 'Kebijakan Privasi Aplikasi — Siuplug Dev';
       pageDescription =
@@ -275,6 +317,9 @@ function StudioWebsiteContent() {
     const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (metaDesc) metaDesc.content = pageDescription;
 
+    const ogTypeEl = document.querySelector<HTMLMetaElement>('meta[property="og:type"]');
+    if (ogTypeEl) ogTypeEl.content = ogType;
+
     const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
     if (ogTitle) ogTitle.content = pageTitle;
 
@@ -283,9 +328,56 @@ function StudioWebsiteContent() {
 
     const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
     if (ogUrl) ogUrl.content = canonicalUrl;
-  }, [viewMode, activeAppSlug, activeWebSlug, activePrivacySlug, activeDeletionSlug]);
 
-  // Sync URL routes (/apps/<slug>, /web/<slug>, /privacy/<slug>, /delete-data/<slug>, and hash equivalents)
+    const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
+    if (twitterTitle) twitterTitle.content = pageTitle;
+
+    const twitterDesc = document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]');
+    if (twitterDesc) twitterDesc.content = pageDescription;
+
+    // Manage dynamic BlogPosting JSON-LD for individual blog pages
+    const existingLd = document.getElementById('dynamic-blog-jsonld');
+    if (viewMode === 'blog-post') {
+      const post = getBlogPostBySlug(activeBlogSlug);
+      const ldPayload = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.metaDescription,
+        datePublished: post.publishedIso,
+        dateModified: post.publishedIso,
+        inLanguage: 'id',
+        keywords: [...post.tags, ...post.keywords].join(', '),
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        author: {
+          '@type': 'Organization',
+          name: 'Siuplug Dev',
+          url: OFFICIAL_SITE_URL,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Siuplug Dev',
+          url: OFFICIAL_SITE_URL,
+        },
+      };
+      if (existingLd) {
+        existingLd.textContent = JSON.stringify(ldPayload);
+      } else {
+        const script = document.createElement('script');
+        script.id = 'dynamic-blog-jsonld';
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(ldPayload);
+        document.head.appendChild(script);
+      }
+    } else if (existingLd) {
+      existingLd.remove();
+    }
+  }, [viewMode, activeAppSlug, activeWebSlug, activeBlogSlug, activePrivacySlug, activeDeletionSlug]);
+
+  // Sync URL routes (/apps/<slug>, /web/<slug>, /blog, /blog/<slug>, /privacy/<slug>, /delete-data/<slug>, and hash equivalents)
   useEffect(() => {
     const syncFromLocation = () => {
       const parsed = parseRoute(window.location.pathname, window.location.hash);
@@ -302,6 +394,13 @@ function StudioWebsiteContent() {
       } else if (parsed.mode === 'delete-app') {
         setViewMode('delete-app');
         setActiveDeletionSlug(parsed.slug);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (parsed.mode === 'blog-index') {
+        setViewMode('blog-index');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (parsed.mode === 'blog-post') {
+        setViewMode('blog-post');
+        setActiveBlogSlug(parsed.slug);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (parsed.mode === 'app') {
         setViewMode('app');
@@ -365,11 +464,20 @@ function StudioWebsiteContent() {
 
   const activeApp = useMemo(() => getAppBySlug(activeAppSlug), [activeAppSlug]);
   const activeWebProject = useMemo(() => getWebProjectBySlug(activeWebSlug), [activeWebSlug]);
+  const activeBlogPost = useMemo(() => getBlogPostBySlug(activeBlogSlug), [activeBlogSlug]);
   const activePolicy = useMemo(() => getPrivacyPolicyBySlug(activePrivacySlug), [activePrivacySlug]);
   const activeDeletionGuide = useMemo(
     () => getDataDeletionGuideBySlug(activeDeletionSlug),
     [activeDeletionSlug]
   );
+
+  const homeBlogPosts = useMemo(() => {
+    const list =
+      homeBlogTag === 'Semua'
+        ? BLOG_POSTS
+        : BLOG_POSTS.filter((post) => post.tags.includes(homeBlogTag));
+    return list.slice(0, 6);
+  }, [homeBlogTag]);
 
   const openAppPage = useCallback((slug?: string) => {
     const target = getAppBySlug(slug);
@@ -499,10 +607,56 @@ function StudioWebsiteContent() {
     }
   }, []);
 
+  const openBlogPage = useCallback((slug?: string, filterTag?: BlogTag) => {
+    if (!slug) {
+      setBlogFilterTag(filterTag || 'Semua');
+      setViewMode('blog-index');
+      if (typeof window !== 'undefined') {
+        const isOfficialHost =
+          window.location.hostname === 'siuplug-dev.web.app' ||
+          window.location.hostname === 'siuplug-dev.firebaseapp.com';
+        if (isOfficialHost) {
+          if (window.location.pathname !== '/blog') {
+            window.history.pushState(null, '', '/blog');
+          }
+        } else if (window.location.hash !== '#blog-all') {
+          window.history.pushState(null, '', '#blog-all');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    const target = getBlogPostBySlug(slug);
+    setActiveBlogSlug(target.slug);
+    setViewMode('blog-post');
+    if (typeof window !== 'undefined') {
+      const isOfficialHost =
+        window.location.hostname === 'siuplug-dev.web.app' ||
+        window.location.hostname === 'siuplug-dev.firebaseapp.com';
+      if (isOfficialHost) {
+        const nextPath = `/blog/${target.slug}`;
+        if (window.location.pathname !== nextPath) {
+          window.history.pushState(null, '', nextPath);
+        }
+      } else {
+        const nextHash = `#blog/${target.slug}`;
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, '', nextHash);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   const navigateSection = useCallback(
     (sectionId: NavSectionId) => {
       if (sectionId === 'privasi') {
         openPrivacyPolicy();
+        return;
+      }
+      if (sectionId === 'blog') {
+        openBlogPage();
         return;
       }
       setViewMode('public');
@@ -512,6 +666,8 @@ function StudioWebsiteContent() {
           window.location.pathname.startsWith('/privasi') ||
           window.location.pathname.startsWith('/delete-data') ||
           window.location.pathname.startsWith('/hapus-data') ||
+          window.location.pathname.startsWith('/blog') ||
+          window.location.pathname.startsWith('/artikel') ||
           window.location.pathname.startsWith('/apps') ||
           window.location.pathname.startsWith('/app') ||
           window.location.pathname.startsWith('/web');
@@ -519,6 +675,8 @@ function StudioWebsiteContent() {
           window.location.hash.startsWith('#privacy') ||
           window.location.hash.startsWith('#delete-data') ||
           window.location.hash.startsWith('#hapus-data') ||
+          window.location.hash.startsWith('#blog') ||
+          window.location.hash.startsWith('#artikel') ||
           window.location.hash.startsWith('#apps') ||
           window.location.hash.startsWith('#app') ||
           window.location.hash.startsWith('#web');
@@ -539,7 +697,7 @@ function StudioWebsiteContent() {
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       });
     },
-    [openPrivacyPolicy]
+    [openPrivacyPolicy, openBlogPage]
   );
 
   const handleFeedbackForApp = (appTitle: string) => {
@@ -572,11 +730,6 @@ function StudioWebsiteContent() {
       message: `Halo Siuplug Dev, saya tertarik membuat website dengan pendekatan seperti portofolio ${project.clientName}.`,
     }));
     navigateSection('kontak');
-  };
-
-  const openAppByPackageId = (packageId: string) => {
-    const found = OFFICIAL_APPS.find((item) => item.packageId === packageId);
-    if (found) openAppPage(found.slug);
   };
 
   const handleCopyEmail = async () => {
@@ -634,9 +787,11 @@ function StudioWebsiteContent() {
           viewMode === 'delete-index' ||
           viewMode === 'delete-app'
             ? 'privacy'
-            : viewMode === 'web'
-              ? 'app'
-              : viewMode
+            : viewMode === 'blog-index' || viewMode === 'blog-post'
+              ? 'blog'
+              : viewMode === 'web'
+                ? 'app'
+                : viewMode
         }
         onNavigateSection={navigateSection}
       />
@@ -657,6 +812,22 @@ function StudioWebsiteContent() {
             onBackHome={() => navigateSection('karya')}
             onSelectProject={(slug) => openWebPage(slug)}
             onRequestSimilarProject={handleRequestSimilarWeb}
+          />
+        ) : viewMode === 'blog-index' ? (
+          <BlogIndexPage
+            key={blogFilterTag}
+            initialTag={blogFilterTag}
+            onSelectPost={(slug) => openBlogPage(slug)}
+            onBackHome={() => navigateSection('beranda')}
+          />
+        ) : viewMode === 'blog-post' ? (
+          <BlogPostDetailPage
+            post={activeBlogPost}
+            onBackHome={() => navigateSection('beranda')}
+            onOpenBlogIndex={(tag) => openBlogPage(undefined, tag)}
+            onSelectPost={(slug) => openBlogPage(slug)}
+            onOpenAppPage={(slug) => openAppPage(slug)}
+            onContactForProject={() => navigateSection('kontak')}
           />
         ) : viewMode === 'privacy-index' ? (
           <PrivacyIndexPage
@@ -1259,106 +1430,150 @@ function StudioWebsiteContent() {
               </div>
             </section>
 
-            {/* Section 3B: Editorial Lifestyle Showcase */}
-            <section className="bg-[#FAFAFA] border-t border-gray-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-                <div className="max-w-2xl mb-12">
-                  <p className="text-xs font-medium text-[#01875F] mb-2">
-                    Dampak Nyata Sehari-hari
-                  </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-950 tracking-tight text-balance">
-                    Dirancang dekat dengan ritme komunitas dan keluarga Indonesia.
-                  </h2>
+            {/* Section 3B: Blog & Artikel Santai (SEO Editorial Showcase) */}
+            <section id="blog" className="bg-[#FAFAFA] border-t border-zinc-200">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-22">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                  <div className="max-w-2xl">
+                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
+                      Blog & Cerita
+                    </p>
+                    <h2 className="font-display text-3xl sm:text-4xl font-bold text-zinc-950 tracking-[-0.02em] text-balance">
+                      Catatan santai soal teknologi, keseharian, dan tips ringan.
+                    </h2>
+                    <p className="mt-3 text-[15px] text-zinc-600 leading-relaxed">
+                      Dari cerita di balik aplikasi dan desain website hingga obrolan soal kas warga, arisan, merawat barang rumah, sampai kebiasaan sehat keluarga.
+                    </p>
+                  </div>
+
+                  <a
+                    href="/blog"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openBlogPage();
+                    }}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors whitespace-nowrap"
+                  >
+                    <span>Lihat Semua {BLOG_POSTS.length} Artikel</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                  <figure className="space-y-4">
-                    <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-100">
-                      <AppImage
-                        src={EDITORIAL_COMMUNITY_PATH}
-                        alt="Warga lingkungan bertetangga berdiskusi santai menggunakan aplikasi Kelola dan Arisan"
-                        title="Komunitas & Arisan"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <figcaption className="space-y-2.5 pt-1">
-                      <p className="text-xs font-medium text-gray-500">
-                        Komunitas & Keuangan Bersama · Kelola · Arisan
-                      </p>
-                      <h3 className="font-display text-xl font-bold text-gray-950">
-                        Transparansi kas RT/RW dan arisan tanpa catatan kertas tercecer
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed">
-                        Mulai dari laporan iuran warga dan surat-menyurat RT di Kelola hingga pengocokan arisan adil yang bisa langsung dibagikan ke grup WhatsApp melalui Arisan.
-                      </p>
-                      <div className="pt-1 flex flex-wrap items-center gap-5 text-xs font-semibold">
-                        <a
-                          href="/apps/kelola-kas-iuran-warga"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            openAppByPackageId('com.siuplug.kelolart');
-                          }}
-                          className="text-[#01875F] hover:text-[#016E4D] hover:underline"
-                        >
-                          Lihat Kelola →
-                        </a>
-                        <a
-                          href="/apps/arisan-catat-kocok-arisan"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            openAppByPackageId('com.siuplug.arisan');
-                          }}
-                          className="text-[#01875F] hover:text-[#016E4D] hover:underline"
-                        >
-                          Lihat Arisan →
-                        </a>
-                      </div>
-                    </figcaption>
-                  </figure>
+                {/* Tag Filter Bar */}
+                <div
+                  className="flex flex-wrap items-center gap-2 mb-9"
+                  role="tablist"
+                  aria-label="Filter topik blog"
+                >
+                  {(['Semua', ...BLOG_TAGS] as const).map((tag) => {
+                    const isSelected = homeBlogTag === tag;
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        onClick={() => setHomeBlogTag(tag)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                          isSelected
+                            ? 'bg-[#01875F] text-white'
+                            : 'bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950'
+                        }`}
+                      >
+                        {tag === 'Semua' ? `Semua (${BLOG_POSTS.length})` : `#${tag}`}
+                      </button>
+                    );
+                  })}
+                </div>
 
-                  <figure className="space-y-4">
-                    <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-100">
-                      <AppImage
-                        src={EDITORIAL_HOME_HEALTH_PATH}
-                        alt="Keluarga modern menata dapur dan memindai label gizi makanan dengan IniApa dan Tory"
-                        title="Rumah Rapi & Keluarga Sehat"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <figcaption className="space-y-2.5 pt-1">
-                      <p className="text-xs font-medium text-gray-500">
-                        Rumah Tangga & Gaya Hidup Sehat · Tory · IniApa
-                      </p>
-                      <h3 className="font-display text-xl font-bold text-gray-950">
-                        Aset rumah terdata rapi, pilihan makanan keluarga lebih cermat
-                      </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed">
-                        Pantau lokasi barang, garansi, dan jadwal servis rumah di Tory, serta cek cepat kandungan gula, zat aditif, dan Nutri-Grade produk kemasan lewat IniApa.
-                      </p>
-                      <div className="pt-1 flex flex-wrap items-center gap-5 text-xs font-semibold">
+                {/* Curated 6-Card Grid on Homepage */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {homeBlogPosts.map((post) => (
+                    <article
+                      key={post.id}
+                      className="group bg-white border border-zinc-200/90 rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_14px_30px_-14px_rgba(9,9,11,0.12)]"
+                    >
+                      <a
+                        href={`/blog/${post.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openBlogPage(post.slug);
+                        }}
+                        className="flex-1 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01875F]"
+                      >
+                        <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-100 border-b border-zinc-100">
+                          <AppImage
+                            src={post.coverImage}
+                            alt={post.coverAlt}
+                            title={post.title}
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          />
+                        </div>
+
+                        <div className="p-6 flex-1 flex flex-col">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-zinc-500 mb-2.5">
+                            <span className="font-semibold text-[#01875F]">{post.tags[0]}</span>
+                            <span aria-hidden="true">·</span>
+                            <time dateTime={post.publishedIso}>{post.publishedAt}</time>
+                            <span aria-hidden="true">·</span>
+                            <span>{post.readingMinutes} mnt baca</span>
+                          </div>
+
+                          <h3 className="font-display text-lg font-bold text-zinc-950 group-hover:text-[#01875F] transition-colors leading-snug mb-2">
+                            {post.title}
+                          </h3>
+
+                          <p className="text-sm text-zinc-600 leading-relaxed flex-1 line-clamp-3">
+                            {post.excerpt}
+                          </p>
+                        </div>
+                      </a>
+
+                      <div className="px-6 py-3.5 bg-[#FAFAFA] border-t border-zinc-100 flex items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {post.tags.slice(0, 2).map((tag) => (
+                            <button
+                              key={tag}
+                              type="button"
+                              onClick={() => openBlogPage(undefined, tag)}
+                              className="text-[11px] font-medium text-zinc-600 bg-white border border-zinc-200 px-2 py-0.5 rounded hover:border-[#01875F]/40 hover:text-[#01875F] transition-colors cursor-pointer"
+                            >
+                              #{tag}
+                            </button>
+                          ))}
+                        </div>
                         <a
-                          href="/apps/tory-inventaris-rumah"
+                          href={`/blog/${post.slug}`}
                           onClick={(e) => {
                             e.preventDefault();
-                            openAppByPackageId('com.tory.inventory');
+                            openBlogPage(post.slug);
                           }}
-                          className="text-[#01875F] hover:text-[#016E4D] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] whitespace-nowrap"
                         >
-                          Lihat Tory →
-                        </a>
-                        <a
-                          href="/apps/iniapa-cari-tahu-biar-sehat"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            openAppByPackageId('com.iniapa.app');
-                          }}
-                          className="text-[#01875F] hover:text-[#016E4D] hover:underline"
-                        >
-                          Lihat IniApa →
+                          <span>Baca</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
                         </a>
                       </div>
-                    </figcaption>
-                  </figure>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="mt-10 flex justify-center">
+                  <a
+                    href="/blog"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openBlogPage(undefined, homeBlogTag === 'Semua' ? undefined : homeBlogTag);
+                    }}
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-zinc-900 bg-white border border-zinc-300 rounded-lg hover:bg-zinc-50 hover:border-zinc-400 transition-colors"
+                  >
+                    <span>
+                      {homeBlogTag === 'Semua'
+                        ? `Jelajahi Semua ${BLOG_POSTS.length} Artikel Blog`
+                        : `Lihat Semua Artikel Bertag #${homeBlogTag}`}
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-[#01875F]" />
+                  </a>
                 </div>
               </div>
             </section>
@@ -1483,20 +1698,6 @@ function StudioWebsiteContent() {
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-gray-500">Situs Web Resmi</dt>
-                        <dd className="mt-1">
-                          <a
-                            href={OFFICIAL_SITE_URL}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 font-medium text-gray-950 hover:text-[#01875F] transition-colors"
-                          >
-                            <span>siuplug-dev.web.app</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        </dd>
-                      </div>
-                      <div>
                         <dt className="text-xs text-gray-500">Halaman Google Play Developer</dt>
                         <dd className="mt-1">
                           <a
@@ -1522,48 +1723,6 @@ function StudioWebsiteContent() {
                             <span>instagram.com/plugtheair</span>
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs text-gray-500">
-                          Kebijakan Privasi Resmi ({APP_PRIVACY_POLICIES.length} Aplikasi)
-                        </dt>
-                        <dd className="mt-2 flex flex-col gap-1.5">
-                          {APP_PRIVACY_POLICIES.map((policy) => (
-                            <a
-                              key={policy.slug}
-                              href={`/privacy/${policy.slug}`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                openPrivacyPolicy(policy.slug);
-                              }}
-                              className="inline-flex items-center gap-2 text-left text-xs font-medium text-gray-700 hover:text-[#01875F] transition-colors"
-                            >
-                              <ShieldCheck className="w-3.5 h-3.5 text-[#01875F] shrink-0" />
-                              <span>{policy.appTitle}</span>
-                            </a>
-                          ))}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs text-gray-500">
-                          Penghapusan Data Aplikasi ({APP_DATA_DELETION_GUIDES.length} Halaman)
-                        </dt>
-                        <dd className="mt-2 flex flex-col gap-1.5">
-                          {APP_DATA_DELETION_GUIDES.map((guide) => (
-                            <a
-                              key={guide.slug}
-                              href={`/delete-data/${guide.slug}`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                openDataDeletion(guide.slug);
-                              }}
-                              className="inline-flex items-center gap-2 text-left text-xs font-medium text-gray-700 hover:text-[#01875F] transition-colors"
-                            >
-                              <Trash2 className="w-3.5 h-3.5 text-gray-500 shrink-0" />
-                              <span>{guide.appTitle}</span>
-                            </a>
-                          ))}
                         </dd>
                       </div>
                     </dl>
@@ -1783,6 +1942,16 @@ function StudioWebsiteContent() {
               className="hover:text-gray-950 transition-colors"
             >
               Karya
+            </a>
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
+                openBlogPage();
+              }}
+              className="hover:text-gray-950 transition-colors"
+            >
+              Blog
             </a>
             <a
               href="#tentang"

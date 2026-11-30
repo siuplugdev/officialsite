@@ -1,12 +1,8 @@
-import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
-  Copy,
   ExternalLink,
   Mail,
-  Printer,
   ShieldCheck,
 } from 'lucide-react';
 import {
@@ -15,7 +11,7 @@ import {
   STUDIO_NAME,
   type AppPrivacyPolicy,
 } from '../data/privacyPolicies';
-import { OFFICIAL_SITE_URL, PLAYSTORE_MEDIA_BY_PACKAGE } from '../data/apps';
+import { PLAYSTORE_MEDIA_BY_PACKAGE } from '../data/apps';
 import { AppImage } from './AppImage';
 
 interface PrivacyIndexPageProps {
@@ -29,29 +25,6 @@ export function PrivacyIndexPage({
   onOpenDataDeletionIndex,
   onBackHome,
 }: PrivacyIndexPageProps) {
-  const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
-
-  const handleCopyUrl = async (slug: string) => {
-    const url = `${OFFICIAL_SITE_URL}/privacy/${slug}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopiedSlug(slug);
-      window.setTimeout(() => {
-        setCopiedSlug((prev) => (prev === slug ? null : prev));
-      }, 2400);
-    } catch {
-      const input = document.createElement('input');
-      input.value = url;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-      setCopiedSlug(slug);
-      window.setTimeout(() => {
-        setCopiedSlug((prev) => (prev === slug ? null : prev));
-      }, 2400);
-    }
-  };
 
   return (
     <section className="bg-[#FAFAFA] min-h-[calc(100vh-4rem)]">
@@ -70,13 +43,13 @@ export function PrivacyIndexPage({
           </a>
 
           <p className="text-xs font-medium text-[#01875F] mb-2">
-            Dokumen Resmi & Kepatuhan Google Play
+            Privasi & Keamanan Data
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-950 tracking-tight text-balance">
             Kebijakan Privasi Aplikasi {STUDIO_NAME}
           </h1>
           <p className="mt-3 text-[15px] text-gray-600 leading-relaxed max-w-2xl">
-            Setiap aplikasi memiliki halaman Kebijakan Privasi terpisah dengan tautan permanennya sendiri untuk keperluan transparansi pengguna dan verifikasi Google Play Console.
+            Pilih aplikasi di bawah ini untuk membaca kebijakan privasi, pengelolaan data, serta ringkasan izin perangkat pada masing-masing aplikasi.
           </p>
           <div className="mt-4">
             <a
@@ -97,8 +70,6 @@ export function PrivacyIndexPage({
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 space-y-4">
         {APP_PRIVACY_POLICIES.map((policy) => {
           const media = PLAYSTORE_MEDIA_BY_PACKAGE[policy.packageId];
-          const url = `${OFFICIAL_SITE_URL}/privacy/${policy.slug}`;
-          const isCopied = copiedSlug === policy.slug;
 
           return (
             <article
@@ -133,28 +104,10 @@ export function PrivacyIndexPage({
                     <span>Diperbarui {policy.lastUpdated}</span>
                   </div>
                   <p className="text-sm text-gray-600 mt-2">{policy.dataModelSummary}</p>
-                  <div className="font-mono text-xs text-gray-500 mt-2 break-all">{url}</div>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleCopyUrl(policy.slug)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  {isCopied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-[#01875F]" />
-                      <span className="text-[#01875F]">Tersalin</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Salin URL</span>
-                    </>
-                  )}
-                </button>
                 <a
                   href={`/privacy/${policy.slug}`}
                   onClick={(e) => {
@@ -188,34 +141,14 @@ export function PrivacyPolicyPage({
   onOpenAppPage,
   onOpenDataDeletion,
 }: PrivacyPolicyPageProps) {
-  const [copied, setCopied] = useState(false);
-
   const media = PLAYSTORE_MEDIA_BY_PACKAGE[policy.packageId];
-  const shareableUrl = `${OFFICIAL_SITE_URL}/privacy/${policy.slug}`;
-
-  const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(shareableUrl);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
-    } catch {
-      const input = document.createElement('input');
-      input.value = shareableUrl;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
-    }
-  };
 
   return (
     <article className="bg-[#FAFAFA] min-h-[calc(100vh-4rem)]">
       {/* Standalone Single-App Legal Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
-          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-gray-600 mb-6 print:hidden">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-gray-600 mb-6">
             <a
               href="/"
               onClick={(e) => {
@@ -269,32 +202,16 @@ export function PrivacyPolicyPage({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0 print:hidden">
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors cursor-pointer whitespace-nowrap"
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href={policy.playStoreUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors whitespace-nowrap"
               >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5" />
-                    <span>URL Tersalin</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Salin URL</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>Cetak / PDF</span>
-              </button>
+                <span>Buka di Google Play</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>
@@ -303,27 +220,9 @@ export function PrivacyPolicyPage({
       {/* Standalone Single-Column Legal Document */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
         <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
-          {/* Document Summary & Play Console URL */}
+          {/* Document Summary */}
           <div className="p-6 sm:p-8 lg:p-10 border-b border-gray-200 space-y-6">
-            <div className="bg-[#FAFAFA] border border-gray-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold text-gray-500 mb-1">
-                  Tautan Resmi Kebijakan Privasi (Google Play Console)
-                </div>
-                <div className="font-mono text-xs text-gray-800 break-all">{shareableUrl}</div>
-              </div>
-              <a
-                href={policy.playStoreUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] shrink-0 whitespace-nowrap"
-              >
-                <span>Buka di Google Play</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
-            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1 text-xs">
+            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div>
                 <dt className="text-gray-500">Pengembang Resmi</dt>
                 <dd className="font-semibold text-gray-950 mt-0.5">{STUDIO_NAME}</dd>
@@ -340,7 +239,7 @@ export function PrivacyPolicyPage({
 
             <div className="pt-4 border-t border-gray-100">
               <p className="text-xs font-semibold text-gray-500 mb-1">
-                English Summary (for Google Play Review)
+                English Summary
               </p>
               <p className="text-sm text-gray-700 leading-relaxed">{policy.englishSummary}</p>
             </div>
@@ -409,7 +308,7 @@ export function PrivacyPolicyPage({
                   e.preventDefault();
                   onOpenDataDeletion(policy.slug);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors whitespace-nowrap print:hidden"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors whitespace-nowrap"
               >
                 <span>Buka Halaman Penghapusan Data</span>
                 <ArrowRight className="w-3.5 h-3.5" />

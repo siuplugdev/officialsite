@@ -15,7 +15,7 @@ import {
   type AppDataDeletionGuide,
 } from '../data/dataDeletion';
 import { STUDIO_CONTACT_EMAIL, STUDIO_NAME } from '../data/privacyPolicies';
-import { OFFICIAL_SITE_URL, PLAYSTORE_MEDIA_BY_PACKAGE } from '../data/apps';
+import { PLAYSTORE_MEDIA_BY_PACKAGE } from '../data/apps';
 import { AppImage } from './AppImage';
 
 interface DataDeletionIndexPageProps {
@@ -27,29 +27,6 @@ export function DataDeletionIndexPage({
   onSelectAppDeletion,
   onBackHome,
 }: DataDeletionIndexPageProps) {
-  const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
-
-  const handleCopyUrl = async (slug: string) => {
-    const url = `${OFFICIAL_SITE_URL}/delete-data/${slug}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopiedSlug(slug);
-      window.setTimeout(() => {
-        setCopiedSlug((prev) => (prev === slug ? null : prev));
-      }, 2400);
-    } catch {
-      const input = document.createElement('input');
-      input.value = url;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-      setCopiedSlug(slug);
-      window.setTimeout(() => {
-        setCopiedSlug((prev) => (prev === slug ? null : prev));
-      }, 2400);
-    }
-  };
 
   return (
     <section className="bg-[#FAFAFA] min-h-[calc(100vh-4rem)]">
@@ -68,13 +45,13 @@ export function DataDeletionIndexPage({
           </a>
 
           <p className="text-xs font-medium text-[#01875F] mb-2">
-            Keamanan Data Google Play & Kendali Pengguna
+            Keamanan & Kendali Data Pengguna
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-950 tracking-tight text-balance">
             Penghapusan Data & Akun per Aplikasi
           </h1>
           <p className="mt-3 text-[15px] text-gray-600 leading-relaxed max-w-2xl">
-            Setiap aplikasi {STUDIO_NAME} memiliki halaman panduan serta formulir permintaan penghapusan data tersendiri dengan tautan permanen untuk kepatuhan Data Safety Google Play Console.
+            Pilih aplikasi {STUDIO_NAME} di bawah ini untuk melihat panduan penghapusan data mandiri serta formulir permohonan penghapusan data akun Anda.
           </p>
         </div>
       </div>
@@ -82,8 +59,6 @@ export function DataDeletionIndexPage({
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 space-y-4">
         {APP_DATA_DELETION_GUIDES.map((guide) => {
           const media = PLAYSTORE_MEDIA_BY_PACKAGE[guide.packageId];
-          const url = `${OFFICIAL_SITE_URL}/delete-data/${guide.slug}`;
-          const isCopied = copiedSlug === guide.slug;
 
           return (
             <article
@@ -117,28 +92,10 @@ export function DataDeletionIndexPage({
                     <span aria-hidden="true">·</span>
                     <span>{guide.processingTime}</span>
                   </div>
-                  <div className="font-mono text-xs text-gray-500 mt-2 break-all">{url}</div>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleCopyUrl(guide.slug)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  {isCopied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-[#01875F]" />
-                      <span className="text-[#01875F]">Tersalin</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Salin URL</span>
-                    </>
-                  )}
-                </button>
                 <a
                   href={`/delete-data/${guide.slug}`}
                   onClick={(e) => {
@@ -174,7 +131,6 @@ export function DataDeletionPage({
   onOpenAppPage,
   onOpenPrivacyPage,
 }: DataDeletionPageProps) {
-  const [copiedUrl, setCopiedUrl] = useState(false);
   const [requesterName, setRequesterName] = useState('');
   const [accountIdentifier, setAccountIdentifier] = useState('');
   const [notes, setNotes] = useState('');
@@ -186,31 +142,12 @@ export function DataDeletionPage({
   const [draftCopied, setDraftCopied] = useState(false);
 
   useEffect(() => {
-    setCopiedUrl(false);
     setFormError(null);
     setComposedRequest(null);
     setDraftCopied(false);
   }, [guide.slug]);
 
   const media = PLAYSTORE_MEDIA_BY_PACKAGE[guide.packageId];
-  const shareableUrl = `${OFFICIAL_SITE_URL}/delete-data/${guide.slug}`;
-
-  const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(shareableUrl);
-      setCopiedUrl(true);
-      window.setTimeout(() => setCopiedUrl(false), 2400);
-    } catch {
-      const input = document.createElement('input');
-      input.value = shareableUrl;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-      setCopiedUrl(true);
-      window.setTimeout(() => setCopiedUrl(false), 2400);
-    }
-  };
 
   const handleCopyDraft = async () => {
     if (!composedRequest) return;
@@ -344,49 +281,23 @@ export function DataDeletionPage({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            <a
+              href={guide.playStoreUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors whitespace-nowrap shrink-0"
             >
-              {copiedUrl ? (
-                <>
-                  <Check className="w-3.5 h-3.5" />
-                  <span>URL Tersalin</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>Salin URL Halaman</span>
-                </>
-              )}
-            </button>
+              <span>Buka di Google Play</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 space-y-8">
-        {/* Console URL + English Summary Card */}
+        {/* Overview + English Summary Card */}
         <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-6">
-          <div className="bg-[#FAFAFA] border border-gray-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="text-[11px] font-semibold text-gray-500 mb-1">
-                Tautan Resmi Penghapusan Data (Google Play Data Safety URL)
-              </div>
-              <div className="font-mono text-xs text-gray-800 break-all">{shareableUrl}</div>
-            </div>
-            <a
-              href={guide.playStoreUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] shrink-0 whitespace-nowrap"
-            >
-              <span>Buka di Google Play</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
           <p className="text-[15px] text-gray-700 leading-relaxed">{guide.overview}</p>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-gray-100 text-xs">
@@ -404,7 +315,7 @@ export function DataDeletionPage({
 
           <div className="pt-4 border-t border-gray-100">
             <p className="text-xs font-semibold text-gray-500 mb-1">
-              English Summary (Google Play Data Safety)
+              English Summary
             </p>
             <p className="text-sm text-gray-700 leading-relaxed">{guide.englishSummary}</p>
           </div>
@@ -471,7 +382,7 @@ export function DataDeletionPage({
         <section className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
           <div className="mb-6">
             <p className="text-xs font-medium text-[#01875F] mb-1.5">
-              Formulir Resmi Pengembang
+              Formulir Permohonan
             </p>
             <h2 className="font-display text-2xl font-bold text-gray-950 tracking-tight">
               Ajukan Permintaan Hapus Data untuk {guide.appTitle}
