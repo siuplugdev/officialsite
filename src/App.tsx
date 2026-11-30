@@ -13,10 +13,11 @@ import {
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { TopBar, type NavSectionId } from './components/TopBar';
 import { AppImage } from './components/AppImage';
-import { AppDetailModal } from './components/AppDetailModal';
+import { AppDetailPage } from './components/AppDetailPage';
 import { AppIconBadge, AppPreviewMedia } from './components/AppPreviewMedia';
-import { PrivacyPolicyCenter } from './components/PrivacyPolicyCenter';
+import { PrivacyIndexPage, PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import {
+  DEVELOPER_SERVICES,
   DEV_LOGO_PATH,
   EDITORIAL_COMMUNITY_PATH,
   EDITORIAL_HERO_PATH,
@@ -26,9 +27,11 @@ import {
   OFFICIAL_SITE_URL,
   PLAY_STORE_DEVELOPER_URL,
   STUDIO_CONTACT_EMAIL,
+  TECH_STACK_ITEMS,
   validateInquiryForm,
   type AppCategory,
   type AppListing,
+  type DeveloperService,
   type InquiryFormValues,
   type InquiryTopic,
 } from './data/apps';
@@ -41,52 +44,83 @@ import {
 const ENGINEERING_PRINCIPLES = [
   {
     index: '01.',
-    title: 'Ringkas dan Tepat Guna',
+    title: 'Berangkat dari Masalah Nyata',
     detail:
-      'Setiap produk berangkat dari kebutuhan nyata sehari-hari—mulai dari transparansi kas RT/RW, inventaris barang rumah, literasi gizi kemasan, hingga browser layar penuh untuk kios dan dasbor.',
+      'Baik saat merancang produk sendiri maupun mengerjakan proyek website dan aplikasi klien, setiap fitur dibuat untuk langsung menjawab kebutuhan pengguna tanpa kerumitan yang tidak perlu.',
   },
   {
     index: '02.',
-    title: 'Ringan di Semua Perangkat Android',
+    title: 'Antarmuka Bersih & Responsif',
     detail:
-      'Ukuran unduhan dan konsumsi daya dijaga tetap efisien agar lancar digunakan di berbagai spesifikasi ponsel Android, termasuk dukungan offline-first saat koneksi terbatas.',
+      'Setiap website dan aplikasi Android dibangun dengan perhatian penuh pada keterbacaan, navigasi yang mudah dipahami, serta tampilan yang rapi dari layar ponsel hingga desktop.',
   },
   {
     index: '03.',
-    title: 'Antarmuka Bersih Tanpa Distraksi',
+    title: 'Kode Terstruktur & Mudah Dirawat',
     detail:
-      'Fokus pada keterbacaan, navigasi yang langsung dipahami sejak pertama dibuka, serta pengalaman harian yang tenang bagi seluruh anggota keluarga maupun pengurus komunitas.',
+      'Mengandalkan stack modern seperti React, TypeScript, Vite, Android/Kotlin, dan Firebase dengan arsitektur yang stabil, ringan, serta mudah dikembangkan di masa depan.',
   },
   {
     index: '04.',
-    title: 'Pembaruan Berbasis Masukan Pengguna',
+    title: 'Komunikasi Langsung dengan Developer',
     detail:
-      'Setiap saran dan laporan bug yang masuk melalui halaman ini maupun Google Play menjadi dasar penyempurnaan stabilitas pada rilis berikutnya.',
+      'Anda berdiskusi langsung dengan pengembang yang membangun produknya—mulai dari pemetaan kebutuhan, pembuatan desain, pengujian, hingga peluncuran dan pemeliharaan.',
   },
 ] as const;
 
-function parsePrivacyRoute(
-  pathname: string,
-  hashValue: string
-): { isPrivacy: boolean; slug: string } {
+type RouteState =
+  | { mode: 'public' }
+  | { mode: 'privacy-index' }
+  | { mode: 'privacy-app'; slug: string }
+  | { mode: 'app'; slug: string };
+
+function getAppBySlug(slug: string | null | undefined): AppListing {
+  if (slug) {
+    const normalized = slug.trim().toLowerCase();
+    const found = OFFICIAL_APPS.find((a) => a.slug.toLowerCase() === normalized);
+    if (found) return found;
+  }
+  return OFFICIAL_APPS[0];
+}
+
+function parseRoute(pathname: string, hashValue: string): RouteState {
   const cleanPath = pathname.replace(/\/+$/, '').replace(/^\/+/, '');
   if (cleanPath === 'privacy' || cleanPath === 'privasi') {
-    return { isPrivacy: true, slug: APP_PRIVACY_POLICIES[0].slug };
+    return { mode: 'privacy-index' };
   }
   if (cleanPath.startsWith('privacy/')) {
     const slug = cleanPath.slice('privacy/'.length);
-    return { isPrivacy: true, slug: getPrivacyPolicyBySlug(slug).slug };
+    return { mode: 'privacy-app', slug: getPrivacyPolicyBySlug(slug).slug };
+  }
+  if (cleanPath === 'apps' || cleanPath === 'app') {
+    return { mode: 'app', slug: OFFICIAL_APPS[0].slug };
+  }
+  if (cleanPath.startsWith('apps/')) {
+    return { mode: 'app', slug: getAppBySlug(cleanPath.slice('apps/'.length)).slug };
+  }
+  if (cleanPath.startsWith('app/')) {
+    return { mode: 'app', slug: getAppBySlug(cleanPath.slice('app/'.length)).slug };
   }
 
   const normalizedHash = hashValue.replace(/^#/, '').trim();
   if (normalizedHash === 'privacy' || normalizedHash === 'privasi') {
-    return { isPrivacy: true, slug: APP_PRIVACY_POLICIES[0].slug };
+    return { mode: 'privacy-index' };
   }
   if (normalizedHash.startsWith('privacy/')) {
     const slug = normalizedHash.slice('privacy/'.length);
-    return { isPrivacy: true, slug: getPrivacyPolicyBySlug(slug).slug };
+    return { mode: 'privacy-app', slug: getPrivacyPolicyBySlug(slug).slug };
   }
-  return { isPrivacy: false, slug: APP_PRIVACY_POLICIES[0].slug };
+  if (normalizedHash === 'apps' || normalizedHash === 'app') {
+    return { mode: 'app', slug: OFFICIAL_APPS[0].slug };
+  }
+  if (normalizedHash.startsWith('apps/')) {
+    return { mode: 'app', slug: getAppBySlug(normalizedHash.slice('apps/'.length)).slug };
+  }
+  if (normalizedHash.startsWith('app/')) {
+    return { mode: 'app', slug: getAppBySlug(normalizedHash.slice('app/'.length)).slug };
+  }
+
+  return { mode: 'public' };
 }
 
 function buildMailtoHref(values: InquiryFormValues): string {
@@ -97,7 +131,7 @@ function buildMailtoHref(values: InquiryFormValues): string {
     `Nama: ${values.senderName}`,
     `Email: ${values.senderEmail}`,
     `Topik: ${values.topic}`,
-    `Aplikasi: ${values.appName || 'Umum / Seluruh Studio'}`,
+    `Proyek / Aplikasi: ${values.appName || 'Proyek Baru / Umum'}`,
     '',
     'Pesan:',
     values.message,
@@ -107,27 +141,53 @@ function buildMailtoHref(values: InquiryFormValues): string {
 }
 
 function StudioWebsiteContent() {
-  const initialRoute =
+  const initialRoute: RouteState =
     typeof window !== 'undefined'
-      ? parsePrivacyRoute(window.location.pathname, window.location.hash)
-      : { isPrivacy: false, slug: APP_PRIVACY_POLICIES[0].slug };
+      ? parseRoute(window.location.pathname, window.location.hash)
+      : { mode: 'public' };
 
-  const [viewMode, setViewMode] = useState<'public' | 'privacy'>(
-    initialRoute.isPrivacy ? 'privacy' : 'public'
+  const [viewMode, setViewMode] = useState<'public' | 'app' | 'privacy-index' | 'privacy-app'>(
+    initialRoute.mode
   );
-  const [activePrivacySlug, setActivePrivacySlug] = useState<string>(initialRoute.slug);
+  const [activePrivacySlug, setActivePrivacySlug] = useState<string>(
+    initialRoute.mode === 'privacy-app' ? initialRoute.slug : APP_PRIVACY_POLICIES[0].slug
+  );
+  const [activeAppSlug, setActiveAppSlug] = useState<string>(
+    initialRoute.mode === 'app' ? initialRoute.slug : OFFICIAL_APPS[0].slug
+  );
   const [selectedCategory, setSelectedCategory] = useState<'Semua' | AppCategory>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedApp, setSelectedApp] = useState<AppListing | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
 
-  // Sync URL route (/privacy/<slug> and #privacy/<slug>) with browser back/forward
+  // Sync document title per active page
+  useEffect(() => {
+    if (viewMode === 'app') {
+      const app = getAppBySlug(activeAppSlug);
+      document.title = `${app.title} — Siuplug Dev`;
+    } else if (viewMode === 'privacy-index') {
+      document.title = 'Kebijakan Privasi Aplikasi — Siuplug Dev';
+    } else if (viewMode === 'privacy-app') {
+      const policy = getPrivacyPolicyBySlug(activePrivacySlug);
+      document.title = `Kebijakan Privasi ${policy.appTitle} — Siuplug Dev`;
+    } else {
+      document.title = 'Siuplug Dev — Developer Aplikasi Android & Website';
+    }
+  }, [viewMode, activeAppSlug, activePrivacySlug]);
+
+  // Sync URL routes (/apps/<slug>, /privacy/<slug>, /privacy, and hash equivalents)
   useEffect(() => {
     const syncFromLocation = () => {
-      const parsed = parsePrivacyRoute(window.location.pathname, window.location.hash);
-      if (parsed.isPrivacy) {
-        setViewMode('privacy');
+      const parsed = parseRoute(window.location.pathname, window.location.hash);
+      if (parsed.mode === 'privacy-index') {
+        setViewMode('privacy-index');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (parsed.mode === 'privacy-app') {
+        setViewMode('privacy-app');
         setActivePrivacySlug(parsed.slug);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (parsed.mode === 'app') {
+        setViewMode('app');
+        setActiveAppSlug(parsed.slug);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         setViewMode('public');
@@ -145,7 +205,7 @@ function StudioWebsiteContent() {
   const [inquiryForm, setInquiryForm] = useState<InquiryFormValues>({
     senderName: '',
     senderEmail: '',
-    topic: 'Masukan Aplikasi',
+    topic: 'Pembuatan Website',
     appName: '',
     message: '',
   });
@@ -181,11 +241,54 @@ function StudioWebsiteContent() {
   const flagshipApp = showSpotlight ? filteredApps[0] : null;
   const gridApps = showSpotlight ? filteredApps.slice(1) : filteredApps;
 
+  const activeApp = useMemo(() => getAppBySlug(activeAppSlug), [activeAppSlug]);
+  const activePolicy = useMemo(() => getPrivacyPolicyBySlug(activePrivacySlug), [activePrivacySlug]);
+
+  const openAppPage = useCallback((slug?: string) => {
+    const target = getAppBySlug(slug);
+    setActiveAppSlug(target.slug);
+    setViewMode('app');
+    if (typeof window !== 'undefined') {
+      const isOfficialHost =
+        window.location.hostname === 'siuplug-dev.web.app' ||
+        window.location.hostname === 'siuplug-dev.firebaseapp.com';
+      if (isOfficialHost) {
+        const nextPath = `/apps/${target.slug}`;
+        if (window.location.pathname !== nextPath) {
+          window.history.pushState(null, '', nextPath);
+        }
+      } else {
+        const nextHash = `#apps/${target.slug}`;
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, '', nextHash);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   const openPrivacyPolicy = useCallback((slug?: string) => {
+    if (!slug) {
+      setViewMode('privacy-index');
+      if (typeof window !== 'undefined') {
+        const isOfficialHost =
+          window.location.hostname === 'siuplug-dev.web.app' ||
+          window.location.hostname === 'siuplug-dev.firebaseapp.com';
+        if (isOfficialHost) {
+          if (window.location.pathname !== '/privacy') {
+            window.history.pushState(null, '', '/privacy');
+          }
+        } else if (window.location.hash !== '#privacy') {
+          window.history.pushState(null, '', '#privacy');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
     const target = getPrivacyPolicyBySlug(slug);
-    setSelectedApp(null);
     setActivePrivacySlug(target.slug);
-    setViewMode('privacy');
+    setViewMode('privacy-app');
     if (typeof window !== 'undefined') {
       const isOfficialHost =
         window.location.hostname === 'siuplug-dev.web.app' ||
@@ -208,18 +311,25 @@ function StudioWebsiteContent() {
   const navigateSection = useCallback(
     (sectionId: NavSectionId) => {
       if (sectionId === 'privasi') {
-        openPrivacyPolicy(activePrivacySlug);
+        openPrivacyPolicy();
         return;
       }
       setViewMode('public');
       if (typeof window !== 'undefined') {
-        const isPrivacyPath =
+        const isSubPath =
           window.location.pathname.startsWith('/privacy') ||
-          window.location.pathname.startsWith('/privasi');
-        if (isPrivacyPath) {
+          window.location.pathname.startsWith('/privasi') ||
+          window.location.pathname.startsWith('/apps') ||
+          window.location.pathname.startsWith('/app');
+        const isSubHash =
+          window.location.hash.startsWith('#privacy') ||
+          window.location.hash.startsWith('#apps') ||
+          window.location.hash.startsWith('#app');
+
+        if (isSubPath) {
           const nextUrl = sectionId === 'beranda' ? '/' : `/#${sectionId}`;
           window.history.pushState(null, '', nextUrl);
-        } else if (window.location.hash.startsWith('#privacy')) {
+        } else if (isSubHash) {
           window.history.pushState(null, '', `#${sectionId}`);
         }
       }
@@ -232,15 +342,27 @@ function StudioWebsiteContent() {
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       });
     },
-    [activePrivacySlug, openPrivacyPolicy]
+    [openPrivacyPolicy]
   );
 
   const handleFeedbackForApp = (appTitle: string) => {
-    setSelectedApp(null);
     setInquiryForm((prev) => ({
       ...prev,
       topic: 'Masukan Aplikasi',
       appName: appTitle,
+    }));
+    navigateSection('kontak');
+  };
+
+  const handleRequestService = (service: DeveloperService) => {
+    setInquiryForm((prev) => ({
+      ...prev,
+      topic: service.inquiryTopic,
+      appName: '',
+      message:
+        !prev.message.trim() || prev.message.startsWith('Halo Siuplug Dev, saya tertarik')
+          ? `Halo Siuplug Dev, saya tertarik berdiskusi mengenai layanan ${service.title}.`
+          : prev.message,
     }));
     navigateSection('kontak');
   };
@@ -252,14 +374,14 @@ function StudioWebsiteContent() {
       appName: appTitle,
       message:
         prev.message ||
-        `Halo Siuplug Dev., saya ingin mengajukan pertanyaan atau permintaan penghapusan data terkait aplikasi ${appTitle}.`,
+        `Halo Siuplug Dev, saya ingin mengajukan pertanyaan atau permintaan penghapusan data terkait aplikasi ${appTitle}.`,
     }));
     navigateSection('kontak');
   };
 
   const openAppByPackageId = (packageId: string) => {
     const found = OFFICIAL_APPS.find((item) => item.packageId === packageId);
-    if (found) setSelectedApp(found);
+    if (found) openAppPage(found.slug);
   };
 
   const handleCopyEmail = async () => {
@@ -310,19 +432,37 @@ function StudioWebsiteContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B]">
-      <TopBar activeView={viewMode} onNavigateSection={navigateSection} />
+      <TopBar
+        activeView={
+          viewMode === 'privacy-index' || viewMode === 'privacy-app' ? 'privacy' : viewMode
+        }
+        onNavigateSection={navigateSection}
+      />
 
       <main className="flex-1">
-        {viewMode === 'privacy' ? (
-          <PrivacyPolicyCenter
-            activeSlug={activePrivacySlug}
+        {viewMode === 'app' ? (
+          <AppDetailPage
+            app={activeApp}
+            onBackHome={() => navigateSection('karya')}
+            onSelectApp={(slug) => openAppPage(slug)}
+            onSendFeedbackForApp={handleFeedbackForApp}
+            onOpenPrivacyPolicy={(slug) => openPrivacyPolicy(slug)}
+          />
+        ) : viewMode === 'privacy-index' ? (
+          <PrivacyIndexPage
             onSelectPolicy={(slug) => openPrivacyPolicy(slug)}
             onBackHome={() => navigateSection('beranda')}
+          />
+        ) : viewMode === 'privacy-app' ? (
+          <PrivacyPolicyPage
+            policy={activePolicy}
+            onBackHome={() => navigateSection('beranda')}
+            onOpenAppPage={(slug) => openAppPage(slug)}
             onOpenContactForPrivacy={handlePrivacyRequestForApp}
           />
         ) : (
           <>
-            {/* Section 1: Editorial Studio Hero */}
+            {/* Section 1: Developer Portfolio & Storefront Hero */}
             <section id="beranda" className="bg-white border-b border-gray-200">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
@@ -331,44 +471,55 @@ function StudioWebsiteContent() {
                       <div className="w-9 h-9 rounded-full overflow-hidden border border-gray-200 shrink-0">
                         <AppImage
                           src={DEV_LOGO_PATH}
-                          alt="Logo resmi Siuplug Dev."
-                          title="Siuplug Dev."
+                          alt="Logo resmi Siuplug Dev"
+                          title="Siuplug Dev"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <p className="text-xs font-medium text-gray-500">
-                        Siuplug Dev. · Studio Aplikasi Android · Google Play Resmi
+                        Siuplug Dev · Developer Aplikasi Android & Website
                       </p>
                     </div>
 
-                    <h1 className="font-display text-[clamp(2.35rem,4vw,3.5rem)] font-extrabold tracking-tight text-gray-950 leading-[1.08] text-balance">
-                      Merancang aplikasi Android yang ringkas, jujur, dan berguna setiap hari.
+                    <h1 className="font-display text-[clamp(2.25rem,3.9vw,3.4rem)] font-extrabold tracking-tight text-gray-950 leading-[1.08] text-balance">
+                      Membangun website modern dan aplikasi Android yang siap dipakai nyata.
                     </h1>
 
                     <p className="mt-6 text-[16px] text-gray-600 leading-relaxed max-w-xl">
-                      Siuplug Dev. adalah studio pengembang independen yang membangun aplikasi Android untuk manajemen komunitas RT/RW, pengelolaan arisan transparan, inventaris rumah tangga, literasi gizi keluarga, dan utilitas layar penuh di Google Play Store.
+                      Halo, saya pengembang di balik Siuplug Dev—seorang developer independen yang merancang website profil, sistem web kustom, hingga aplikasi Android. Halaman ini adalah etalase karya resmi sekaligus tempat Anda memesan jasa pengembangan produk digital untuk bisnis maupun komunitas.
                     </p>
 
                     <div className="mt-9 flex flex-wrap items-center gap-5">
                       <a
-                        href="#karya"
+                        href="#kontak"
                         onClick={(e) => {
                           e.preventDefault();
-                          navigateSection('karya');
+                          navigateSection('kontak');
                         }}
                         className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors whitespace-nowrap"
                       >
-                        <span>Lihat Portofolio Aplikasi</span>
+                        <span>Diskusikan Proyek Anda</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
+                      <a
+                        href="#layanan"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateSection('layanan');
+                        }}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-800 hover:text-[#01875F] transition-colors whitespace-nowrap"
+                      >
+                        <span>Lihat Layanan & Karya</span>
                         <ArrowRight className="w-4 h-4" />
                       </a>
                       <a
                         href={PLAY_STORE_DEVELOPER_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-800 hover:text-[#01875F] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-950 transition-colors whitespace-nowrap"
                       >
-                        <span>Buka Halaman Google Play</span>
-                        <ArrowUpRight className="w-4 h-4" />
+                        <span>Google Play</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     </div>
                   </div>
@@ -377,48 +528,137 @@ function StudioWebsiteContent() {
                     <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-sm">
                       <AppImage
                         src={EDITORIAL_HERO_PATH}
-                        alt="Suasana meja kerja studio pengembang aplikasi mobile Siuplug Dev."
-                        title="Siuplug Dev. Studio"
+                        alt="Suasana ruang kerja pengembangan website dan aplikasi mobile Siuplug Dev"
+                        title="Siuplug Dev Workspace"
                         className="w-full h-full object-cover"
                       />
                     </div>
                   </div>
                 </div>
 
-                {/* Full-Width 4-Column Studio Facts Strip */}
+                {/* Full-Width 4-Column Developer Facts Strip */}
                 <div className="mt-14 pt-8 border-t border-gray-200 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-gray-200">
                   <div className="lg:pr-6">
+                    <div className="font-display text-2xl font-bold text-gray-950">
+                      Web & Android
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">Layanan Pengembangan Penuh</div>
+                  </div>
+                  <div className="lg:px-6">
                     <div className="font-display text-2xl font-bold text-gray-950 tabular-nums">
                       {OFFICIAL_APPS.length} Aplikasi
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">Aktif di Google Play Store</div>
+                    <div className="text-xs text-gray-500 mt-1">Rilis Aktif di Google Play</div>
                   </div>
                   <div className="lg:px-6">
-                    <div className="font-display text-2xl font-bold text-gray-950">Android</div>
-                    <div className="text-xs text-gray-500 mt-1">Fokus Ekosistem Mobile</div>
-                  </div>
-                  <div className="lg:px-6">
-                    <div className="font-display text-2xl font-bold text-gray-950">Gratis</div>
-                    <div className="text-xs text-gray-500 mt-1">Siap Diunduh Langsung</div>
+                    <div className="font-display text-2xl font-bold text-gray-950">
+                      Kustom & Cepat
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">Website, Dasbor & Mobile</div>
                   </div>
                   <div className="lg:pl-6">
-                    <div className="font-display text-2xl font-bold text-gray-950">Independen</div>
-                    <div className="text-xs text-gray-500 mt-1">Dikembangkan Siuplug Dev.</div>
+                    <div className="font-display text-2xl font-bold text-gray-950">
+                      Siap Kolaborasi
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">Untuk UMKM, Bisnis & Komunitas</div>
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* Section 2: App Portfolio Showcase (#karya) */}
-            <section id="karya" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            {/* Section 2: Developer Services & Capabilities Storefront (#layanan) */}
+            <section id="layanan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium text-[#01875F] mb-2">Layanan & Keahlian</p>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-950 tracking-tight text-balance">
+                    Jasa pembuatan website, sistem web, dan aplikasi Android.
+                  </h2>
+                  <p className="mt-3 text-[15px] text-gray-600 leading-relaxed">
+                    Pilih layanan yang paling sesuai dengan kebutuhan usaha, instansi, atau ide produk Anda—dikerjakan langsung dari perencanaan hingga siap rilis.
+                  </p>
+                </div>
+
+                <a
+                  href="#kontak"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateSection('kontak');
+                  }}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors whitespace-nowrap"
+                >
+                  <span>Konsultasi Kebutuhan Proyek</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {DEVELOPER_SERVICES.map((service) => (
+                  <article
+                    key={service.index}
+                    className="bg-white border border-gray-200 rounded-2xl p-7 flex flex-col justify-between gap-6"
+                  >
+                    <div>
+                      <div className="text-xs font-mono font-semibold text-[#01875F] tabular-nums mb-3">
+                        {service.index}
+                      </div>
+                      <h3 className="font-display text-xl font-bold text-gray-950 tracking-tight">
+                        {service.title}
+                      </h3>
+                      <p className="mt-3 text-sm text-gray-600 leading-relaxed">
+                        {service.summary}
+                      </p>
+                    </div>
+
+                    <div className="pt-5 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <p className="text-xs text-gray-500">{service.deliverables}</p>
+                      <button
+                        type="button"
+                        onClick={() => handleRequestService(service)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors whitespace-nowrap cursor-pointer shrink-0"
+                      >
+                        <span>Pesan Layanan</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              {/* Clean Architectural Tech Stack Line */}
+              <div className="mt-10 pt-7 border-t border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                <span className="font-semibold text-gray-500 uppercase tracking-wider">
+                  Teknologi yang Digunakan
+                </span>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-gray-700 font-medium">
+                  {TECH_STACK_ITEMS.map((tech, idx) => (
+                    <span key={tech} className="inline-flex items-center gap-2.5">
+                      <span>{tech}</span>
+                      {idx < TECH_STACK_ITEMS.length - 1 && (
+                        <span className="text-gray-300" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Section 3: App Portfolio Showcase (#karya) */}
+            <section id="karya" className="bg-white border-t border-gray-200">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                 <div className="max-w-2xl">
                   <p className="text-xs font-medium text-[#01875F] mb-2">
-                    Portofolio Google Play Resmi
+                    Bukti Karya & Portofolio Google Play
                   </p>
                   <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-950 tracking-tight text-balance">
-                    {OFFICIAL_APPS.length} aplikasi aktif buatan Siuplug Dev.
+                    {OFFICIAL_APPS.length} aplikasi aktif yang saya bangun dari nol.
                   </h2>
+                  <p className="mt-3 text-[15px] text-gray-600 leading-relaxed">
+                    Setiap aplikasi berikut dirancang, dikembangkan, dan dirilis ke Google Play Store—menjadi standar kualitas kode serta antarmuka untuk proyek website maupun aplikasi Anda.
+                  </p>
                 </div>
 
                 <div className="relative w-full lg:w-72">
@@ -479,10 +719,13 @@ function StudioWebsiteContent() {
                   {/* Asymmetric Flagship Feature Card */}
                   {flagshipApp && (
                     <article className="bg-white border border-gray-200 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedApp(flagshipApp)}
-                        className="lg:col-span-7 bg-gray-100 text-left cursor-pointer group overflow-hidden"
+                      <a
+                        href={`/apps/${flagshipApp.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openAppPage(flagshipApp.slug);
+                        }}
+                        className="lg:col-span-7 bg-gray-100 text-left cursor-pointer group overflow-hidden block"
                       >
                         <div className="aspect-[16/9] lg:aspect-auto lg:h-full w-full overflow-hidden">
                           <AppPreviewMedia
@@ -490,7 +733,7 @@ function StudioWebsiteContent() {
                             className="transition-transform duration-300 group-hover:scale-[1.02]"
                           />
                         </div>
-                      </button>
+                      </a>
 
                       <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between gap-6">
                         <div>
@@ -505,7 +748,16 @@ function StudioWebsiteContent() {
                           <div className="flex items-center gap-3.5 mb-3">
                             <AppIconBadge app={flagshipApp} size="lg" />
                             <h3 className="font-display text-2xl font-bold text-gray-950 leading-snug">
-                              {flagshipApp.title}
+                              <a
+                                href={`/apps/${flagshipApp.slug}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  openAppPage(flagshipApp.slug);
+                                }}
+                                className="hover:text-[#01875F] transition-colors"
+                              >
+                                {flagshipApp.title}
+                              </a>
                             </h3>
                           </div>
 
@@ -536,25 +788,32 @@ function StudioWebsiteContent() {
                               <span>Unduh di Play Store</span>
                               <ExternalLink className="w-4 h-4" />
                             </a>
-                            <button
-                              type="button"
-                              onClick={() => setSelectedApp(flagshipApp)}
-                              className="px-4 py-2.5 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer whitespace-nowrap"
+                            <a
+                              href={`/apps/${flagshipApp.slug}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                openAppPage(flagshipApp.slug);
+                              }}
+                              className="px-4 py-2.5 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors whitespace-nowrap"
                             >
-                              Galeri & Detail
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
+                              Lihat Halaman
+                            </a>
+                            <a
+                              href={`/privacy/${
+                                getPrivacyPolicyByPackageId(flagshipApp.packageId)?.slug ||
+                                flagshipApp.slug
+                              }`}
+                              onClick={(e) => {
+                                e.preventDefault();
                                 openPrivacyPolicy(
                                   getPrivacyPolicyByPackageId(flagshipApp.packageId)?.slug ||
                                     flagshipApp.slug
-                                )
-                              }
-                              className="text-xs font-semibold text-gray-500 hover:text-[#01875F] transition-colors cursor-pointer whitespace-nowrap"
+                                );
+                              }}
+                              className="text-xs font-semibold text-gray-500 hover:text-[#01875F] transition-colors whitespace-nowrap"
                             >
                               Kebijakan Privasi
-                            </button>
+                            </a>
                           </div>
                         </div>
                       </div>
@@ -572,10 +831,13 @@ function StudioWebsiteContent() {
                         key={item.id}
                         className="group bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md"
                       >
-                        <button
-                          type="button"
-                          onClick={() => setSelectedApp(item)}
-                          className="text-left flex-1 flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01875F]"
+                        <a
+                          href={`/apps/${item.slug}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            openAppPage(item.slug);
+                          }}
+                          className="text-left flex-1 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01875F]"
                         >
                           <div className="aspect-[16/9] w-full overflow-hidden bg-gray-100 border-b border-gray-100">
                             <AppPreviewMedia
@@ -604,28 +866,34 @@ function StudioWebsiteContent() {
                               {item.tagline}
                             </p>
                           </div>
-                        </button>
+                        </a>
 
                         <div className="px-6 py-4 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-between gap-4">
                           <div className="flex items-center gap-4">
-                            <button
-                              type="button"
-                              onClick={() => setSelectedApp(item)}
-                              className="text-xs font-semibold text-gray-700 hover:text-gray-950 transition-colors cursor-pointer"
+                            <a
+                              href={`/apps/${item.slug}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                openAppPage(item.slug);
+                              }}
+                              className="text-xs font-semibold text-gray-700 hover:text-gray-950 transition-colors"
                             >
-                              Galeri & Detail
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
+                              Lihat Halaman
+                            </a>
+                            <a
+                              href={`/privacy/${
+                                getPrivacyPolicyByPackageId(item.packageId)?.slug || item.slug
+                              }`}
+                              onClick={(e) => {
+                                e.preventDefault();
                                 openPrivacyPolicy(
                                   getPrivacyPolicyByPackageId(item.packageId)?.slug || item.slug
-                                )
-                              }
-                              className="text-xs font-medium text-gray-500 hover:text-[#01875F] transition-colors cursor-pointer"
+                                );
+                              }}
+                              className="text-xs font-medium text-gray-500 hover:text-[#01875F] transition-colors"
                             >
                               Privasi
-                            </button>
+                            </a>
                           </div>
                           <a
                             href={item.playStoreUrl}
@@ -642,10 +910,11 @@ function StudioWebsiteContent() {
                   </div>
                 </div>
               )}
+              </div>
             </section>
 
-            {/* Section 2B: Editorial Lifestyle Showcase */}
-            <section className="bg-white border-t border-gray-200">
+            {/* Section 3B: Editorial Lifestyle Showcase */}
+            <section className="bg-[#FAFAFA] border-t border-gray-200">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
                 <div className="max-w-2xl mb-12">
                   <p className="text-xs font-medium text-[#01875F] mb-2">
@@ -677,20 +946,26 @@ function StudioWebsiteContent() {
                         Mulai dari laporan iuran warga dan surat-menyurat RT di Kelola hingga pengocokan arisan adil yang bisa langsung dibagikan ke grup WhatsApp melalui Arisan.
                       </p>
                       <div className="pt-1 flex flex-wrap items-center gap-5 text-xs font-semibold">
-                        <button
-                          type="button"
-                          onClick={() => openAppByPackageId('com.siuplug.kelolart')}
-                          className="text-[#01875F] hover:text-[#016E4D] hover:underline cursor-pointer"
+                        <a
+                          href="/apps/kelola-kas-iuran-warga"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            openAppByPackageId('com.siuplug.kelolart');
+                          }}
+                          className="text-[#01875F] hover:text-[#016E4D] hover:underline"
                         >
                           Lihat Kelola →
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openAppByPackageId('com.siuplug.arisan')}
-                          className="text-[#01875F] hover:text-[#016E4D] hover:underline cursor-pointer"
+                        </a>
+                        <a
+                          href="/apps/arisan-catat-kocok-arisan"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            openAppByPackageId('com.siuplug.arisan');
+                          }}
+                          className="text-[#01875F] hover:text-[#016E4D] hover:underline"
                         >
                           Lihat Arisan →
-                        </button>
+                        </a>
                       </div>
                     </figcaption>
                   </figure>
@@ -715,20 +990,26 @@ function StudioWebsiteContent() {
                         Pantau lokasi barang, garansi, dan jadwal servis rumah di Tory, serta cek cepat kandungan gula, zat aditif, dan Nutri-Grade produk kemasan lewat IniApa.
                       </p>
                       <div className="pt-1 flex flex-wrap items-center gap-5 text-xs font-semibold">
-                        <button
-                          type="button"
-                          onClick={() => openAppByPackageId('com.tory.inventory')}
-                          className="text-[#01875F] hover:text-[#016E4D] hover:underline cursor-pointer"
+                        <a
+                          href="/apps/tory-inventaris-rumah"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            openAppByPackageId('com.tory.inventory');
+                          }}
+                          className="text-[#01875F] hover:text-[#016E4D] hover:underline"
                         >
                           Lihat Tory →
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openAppByPackageId('com.iniapa.app')}
-                          className="text-[#01875F] hover:text-[#016E4D] hover:underline cursor-pointer"
+                        </a>
+                        <a
+                          href="/apps/iniapa-cari-tahu-biar-sehat"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            openAppByPackageId('com.iniapa.app');
+                          }}
+                          className="text-[#01875F] hover:text-[#016E4D] hover:underline"
                         >
                           Lihat IniApa →
-                        </button>
+                        </a>
                       </div>
                     </figcaption>
                   </figure>
@@ -736,7 +1017,7 @@ function StudioWebsiteContent() {
               </div>
             </section>
 
-            {/* Section 3: Studio Story & Engineering Principles */}
+            {/* Section 4: Developer Profile & Engineering Principles */}
             <section id="tentang" className="bg-[#111315] text-white">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
@@ -745,30 +1026,41 @@ function StudioWebsiteContent() {
                       <div className="w-10 h-10 rounded-full overflow-hidden border border-white/15 shrink-0">
                         <AppImage
                           src={DEV_LOGO_PATH}
-                          alt="Logo Siuplug Dev."
-                          title="Siuplug Dev."
+                          alt="Logo Siuplug Dev"
+                          title="Siuplug Dev"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <p className="text-xs font-medium text-[#34D399] tracking-wide">
-                        Tentang Siuplug Dev.
+                        Tentang Saya · Siuplug Dev
                       </p>
                     </div>
                     <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-balance">
-                      Studio kecil dengan perhatian penuh pada setiap detail aplikasi.
+                      Developer independen yang membangun produk sendiri sekaligus solusi digital untuk klien.
                     </h2>
                     <p className="text-[15px] text-gray-300 leading-relaxed tracking-[0.01em]">
-                      Di Siuplug Dev., kami percaya perangkat lunak terbaik tidak perlu rumit. Dari membantu pengurus lingkungan mengelola kas dan surat warga di Kelola, mencatat setoran dan mengocok arisan secara transparan di Arisan, merapikan aset keluarga lewat Tory, membaca nutrisi kemasan di IniApa, hingga menghadirkan tampilan kios tanpa gangguan lewat Fullscreen Browser—setiap aplikasi dirancang agar langsung bekerja nyata.
+                      Di balik Siuplug Dev, saya mengerjakan perancangan, pengembangan, hingga perilisan berbagai produk digital—mulai dari aplikasi komunitas Kelola, kocokan arisan di Arisan, inventaris keluarga Tory, pemindai nutrisi IniApa, hingga Fullscreen Browser. Pengalaman membangun produk nyata itulah yang kini saya tawarkan untuk membantu Anda membuat website, sistem web, dan aplikasi Android yang andal.
                     </p>
 
-                    <div className="pt-4">
+                    <div className="pt-4 flex flex-wrap items-center gap-6">
+                      <a
+                        href="#kontak"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateSection('kontak');
+                        }}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#34D399] hover:text-white transition-colors"
+                      >
+                        <span>Ajukan Diskusi Proyek</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
                       <a
                         href={PLAY_STORE_DEVELOPER_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#34D399] transition-colors"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 hover:text-white transition-colors"
                       >
-                        <span>Lihat seluruh aplikasi di Google Play Store</span>
+                        <span>Portofolio Google Play</span>
                         <ArrowUpRight className="w-4 h-4" />
                       </a>
                     </div>
@@ -793,18 +1085,20 @@ function StudioWebsiteContent() {
               </div>
             </section>
 
-            {/* Section 4: Static Official Contact & Support Section */}
+            {/* Section 5: Static Project Inquiry & Support Section */}
             <section id="kontak" className="bg-white border-t border-gray-200">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                   <div className="lg:col-span-5 space-y-6">
                     <div>
-                      <p className="text-xs font-medium text-[#01875F] mb-2">Hubungi Studio</p>
+                      <p className="text-xs font-medium text-[#01875F] mb-2">
+                        Mulai Proyek & Kontak
+                      </p>
                       <h2 className="font-display text-3xl font-bold text-gray-950 tracking-tight text-balance">
-                        Punya saran fitur, laporan bug, atau ide kerja sama?
+                        Ingin membuat website, aplikasi Android, atau kirim masukan produk?
                       </h2>
                       <p className="mt-4 text-[15px] text-gray-600 leading-relaxed">
-                        Kirim pesan langsung melalui aplikasi email Anda ke tim Siuplug Dev., atau salin alamat email resmi kami di bawah ini.
+                        Ceritakan kebutuhan website, dasbor kustom, aplikasi Android Anda, maupun saran terkait produk Siuplug Dev. Pesan akan langsung disiapkan ke email developer resmi di bawah ini.
                       </p>
                     </div>
 
@@ -872,15 +1166,18 @@ function StudioWebsiteContent() {
                         </dt>
                         <dd className="mt-2 flex flex-col gap-1.5">
                           {APP_PRIVACY_POLICIES.map((policy) => (
-                            <button
+                            <a
                               key={policy.slug}
-                              type="button"
-                              onClick={() => openPrivacyPolicy(policy.slug)}
-                              className="inline-flex items-center gap-2 text-left text-xs font-medium text-gray-700 hover:text-[#01875F] transition-colors cursor-pointer"
+                              href={`/privacy/${policy.slug}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                openPrivacyPolicy(policy.slug);
+                              }}
+                              className="inline-flex items-center gap-2 text-left text-xs font-medium text-gray-700 hover:text-[#01875F] transition-colors"
                             >
                               <ShieldCheck className="w-3.5 h-3.5 text-[#01875F] shrink-0" />
                               <span>{policy.appTitle}</span>
-                            </button>
+                            </a>
                           ))}
                         </dd>
                       </div>
@@ -968,7 +1265,7 @@ function StudioWebsiteContent() {
                             htmlFor="inquiryApp"
                             className="block text-xs font-semibold text-gray-700 mb-1.5"
                           >
-                            Aplikasi Terkait (Opsional)
+                            Produk / Referensi Terkait (Opsional)
                           </label>
                           <select
                             id="inquiryApp"
@@ -978,7 +1275,7 @@ function StudioWebsiteContent() {
                             }
                             className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-950 focus:border-[#01875F] focus:outline-none focus:ring-2 focus:ring-[#01875F]/20"
                           >
-                            <option value="">Umum / Seluruh Studio</option>
+                            <option value="">Proyek Baru / Umum</option>
                             {OFFICIAL_APPS.map((app) => (
                               <option key={app.id} value={app.title}>
                                 {app.title}
@@ -993,7 +1290,7 @@ function StudioWebsiteContent() {
                           htmlFor="inquiryMessage"
                           className="block text-xs font-semibold text-gray-700 mb-1.5"
                         >
-                          Pesan Anda
+                          Detail Kebutuhan atau Pesan
                         </label>
                         <textarea
                           id="inquiryMessage"
@@ -1003,7 +1300,7 @@ function StudioWebsiteContent() {
                           }
                           maxLength={1500}
                           rows={4}
-                          placeholder="Tuliskan masukan, kendala yang dialami, atau detail kolaborasi yang Anda ajukan..."
+                          placeholder="Ceritakan website atau aplikasi yang ingin dibuat, target kebutuhan Anda, atau masukan terkait aplikasi Siuplug Dev..."
                           className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-950 focus:border-[#01875F] focus:outline-none focus:ring-2 focus:ring-[#01875F]/20"
                           required
                         />
@@ -1079,9 +1376,19 @@ function StudioWebsiteContent() {
       <footer className="bg-white border-t border-gray-200 print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
           <div>
-            © {new Date().getFullYear()} Siuplug Dev. Studio Aplikasi Android Independen.
+            © {new Date().getFullYear()} Siuplug Dev — Developer Aplikasi Android & Website.
           </div>
           <div className="flex flex-wrap items-center gap-6">
+            <a
+              href="#layanan"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateSection('layanan');
+              }}
+              className="hover:text-gray-950 transition-colors"
+            >
+              Layanan
+            </a>
             <a
               href="#karya"
               onClick={(e) => {
@@ -1103,7 +1410,7 @@ function StudioWebsiteContent() {
               Tentang
             </a>
             <a
-              href="#privacy"
+              href="/privacy"
               onClick={(e) => {
                 e.preventDefault();
                 openPrivacyPolicy();
@@ -1133,15 +1440,6 @@ function StudioWebsiteContent() {
           </div>
         </div>
       </footer>
-
-      {selectedApp && (
-        <AppDetailModal
-          app={selectedApp}
-          onClose={() => setSelectedApp(null)}
-          onSendFeedbackForApp={handleFeedbackForApp}
-          onOpenPrivacyPolicy={(slug) => openPrivacyPolicy(slug)}
-        />
-      )}
     </div>
   );
 }

@@ -213,14 +213,70 @@ export const OFFICIAL_APPS: AppListing[] = [
   },
 ];
 
+export interface DeveloperService {
+  index: string;
+  title: string;
+  summary: string;
+  deliverables: string;
+  inquiryTopic: InquiryTopic;
+}
+
+export const TECH_STACK_ITEMS = [
+  'React',
+  'TypeScript',
+  'Tailwind CSS',
+  'Vite',
+  'Android / Kotlin',
+  'Firebase',
+  'Node.js',
+  'GitHub CI/CD',
+] as const;
+
 export const INQUIRY_TOPICS = [
+  'Pembuatan Website',
+  'Pembuatan Aplikasi Android',
+  'Sistem Web & Dasbor Kustom',
   'Masukan Aplikasi',
   'Laporan Bug',
-  'Kolaborasi & Kemitraan',
   'Lainnya',
 ] as const;
 
 export type InquiryTopic = (typeof INQUIRY_TOPICS)[number];
+
+export const DEVELOPER_SERVICES: DeveloperService[] = [
+  {
+    index: '01.',
+    title: 'Pembuatan Website & Landing Page',
+    summary:
+      'Website profil usaha, portofolio profesional, halaman produk, dan situs resmi yang cepat, responsif di semua ukuran layar, serta siap diindeks mesin pencari.',
+    deliverables: 'Desain UI/UX · Frontend React/Vite · SEO & Performa · Hosting & Domain',
+    inquiryTopic: 'Pembuatan Website',
+  },
+  {
+    index: '02.',
+    title: 'Aplikasi Web & Dasbor Manajemen',
+    summary:
+      'Sistem berbasis web seperti dasbor admin, pencatatan kas & iuran, inventaris barang, formulir digital, hingga integrasi database real-time sesuai alur kerja tim Anda.',
+    deliverables: 'Arsitektur Frontend · Database & Auth · Kontrol Akses · Deploy Otomatis',
+    inquiryTopic: 'Sistem Web & Dasbor Kustom',
+  },
+  {
+    index: '03.',
+    title: 'Pengembangan Aplikasi Android',
+    summary:
+      'Membangun aplikasi Android dari nol hingga siap rilis di Google Play Store—mulai dari aplikasi utilitas harian, komunitas, hingga produk yang terhubung ke cloud.',
+    deliverables: 'Antarmuka Mobile · Offline-First / Cloud Sync · Integrasi AdMob · Rilis Play Store',
+    inquiryTopic: 'Pembuatan Aplikasi Android',
+  },
+  {
+    index: '04.',
+    title: 'Perbaikan, Optimasi & Pemeliharaan',
+    summary:
+      'Merapikan situs atau aplikasi yang sudah berjalan: perbaikan bug, peningkatan tampilan mobile, audit keamanan aturan database, hingga setup CI/CD GitHub ke Firebase.',
+    deliverables: 'Audit Kode · Perbaikan UI/UX · Optimasi Kecepatan · Dukungan Berkelanjutan',
+    inquiryTopic: 'Sistem Web & Dasbor Kustom',
+  },
+];
 
 export interface InquiryFormValues {
   senderName: string;

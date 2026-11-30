@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, Menu, X } from 'lucide-react';
-import { PLAY_STORE_DEVELOPER_URL } from '../data/apps';
+import { ArrowRight, Menu, X } from 'lucide-react';
 
-export type NavSectionId = 'beranda' | 'karya' | 'tentang' | 'privasi' | 'kontak';
+export type NavSectionId = 'beranda' | 'layanan' | 'karya' | 'tentang' | 'privasi' | 'kontak';
 
 interface TopBarProps {
-  activeView?: 'public' | 'privacy';
+  activeView?: 'public' | 'app' | 'privacy';
   onNavigateSection: (sectionId: NavSectionId) => void;
 }
 
 const NAV_ITEMS: Array<{ id: Exclude<NavSectionId, 'beranda'>; href: string; label: string }> = [
-  { id: 'karya', href: '#karya', label: 'Karya' },
-  { id: 'tentang', href: '#tentang', label: 'Tentang' },
-  { id: 'privasi', href: '#privacy', label: 'Privasi' },
-  { id: 'kontak', href: '#kontak', label: 'Kontak' },
+  { id: 'layanan', href: '/#layanan', label: 'Layanan' },
+  { id: 'karya', href: '/#karya', label: 'Karya' },
+  { id: 'tentang', href: '/#tentang', label: 'Tentang' },
+  { id: 'privasi', href: '/privacy', label: 'Privasi' },
+  { id: 'kontak', href: '/#kontak', label: 'Kontak' },
 ];
 
 export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps) {
@@ -38,9 +38,9 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-200 print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element studio wordmark */}
+        {/* Zone 1: Single-element developer wordmark */}
         <a
-          href="#beranda"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('beranda');
@@ -50,7 +50,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
           Siuplug Dev
         </a>
 
-        {/* Zone 2: 4 clean single-line navigation links */}
+        {/* Zone 2: 5 clean single-line navigation links */}
         <nav
           aria-label="Navigasi utama"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600"
@@ -75,16 +75,18 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
           })}
         </nav>
 
-        {/* Zone 3: Primary public CTA + mobile menu toggle */}
+        {/* Zone 3: Primary developer CTA + mobile menu toggle */}
         <div className="flex items-center gap-2 shrink-0">
           <a
-            href={PLAY_STORE_DEVELOPER_URL}
-            target="_blank"
-            rel="noreferrer"
+            href="/#kontak"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('kontak');
+            }}
             className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] focus-visible:ring-offset-2"
           >
-            <span>Google Play</span>
-            <ExternalLink className="w-3.5 h-3.5" />
+            <span>Mulai Proyek</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </a>
 
           <button
