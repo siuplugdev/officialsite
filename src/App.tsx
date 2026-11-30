@@ -227,27 +227,62 @@ function StudioWebsiteContent() {
   const [searchQuery, setSearchQuery] = useState('');
   const [emailCopied, setEmailCopied] = useState(false);
 
-  // Sync document title per active page
+  // Sync document title, canonical URL, and meta description per active page
   useEffect(() => {
+    let pageTitle = 'Siuplug Dev — Developer Website & Aplikasi Android';
+    let pageDescription =
+      'Portofolio resmi Siuplug Dev: jasa pembuatan website modern, sistem web kustom, dan 5 aplikasi Android aktif di Google Play Store.';
+    let canonicalPath = '/';
+
     if (viewMode === 'app') {
       const app = getAppBySlug(activeAppSlug);
-      document.title = `${app.title} — Siuplug Dev`;
+      pageTitle = `${app.title} — Siuplug Dev`;
+      pageDescription = app.tagline;
+      canonicalPath = `/apps/${app.slug}`;
     } else if (viewMode === 'web') {
       const webProject = getWebProjectBySlug(activeWebSlug);
-      document.title = `${webProject.title} — Siuplug Dev`;
+      pageTitle = `${webProject.title} — Siuplug Dev`;
+      pageDescription = webProject.tagline;
+      canonicalPath = `/web/${webProject.slug}`;
     } else if (viewMode === 'privacy-index') {
-      document.title = 'Kebijakan Privasi Aplikasi — Siuplug Dev';
+      pageTitle = 'Kebijakan Privasi Aplikasi — Siuplug Dev';
+      pageDescription =
+        'Daftar lengkap Kebijakan Privasi resmi untuk seluruh aplikasi Android Siuplug Dev di Google Play Store.';
+      canonicalPath = '/privacy';
     } else if (viewMode === 'privacy-app') {
       const policy = getPrivacyPolicyBySlug(activePrivacySlug);
-      document.title = `Kebijakan Privasi ${policy.appTitle} — Siuplug Dev`;
+      pageTitle = `Kebijakan Privasi ${policy.appTitle} — Siuplug Dev`;
+      pageDescription = `${policy.appTitle} — ${policy.dataModelSummary}`;
+      canonicalPath = `/privacy/${policy.slug}`;
     } else if (viewMode === 'delete-index') {
-      document.title = 'Penghapusan Data Aplikasi — Siuplug Dev';
+      pageTitle = 'Penghapusan Data Aplikasi — Siuplug Dev';
+      pageDescription =
+        'Panduan dan formulir permintaan penghapusan data pengguna per aplikasi untuk produk Siuplug Dev.';
+      canonicalPath = '/delete-data';
     } else if (viewMode === 'delete-app') {
       const guide = getDataDeletionGuideBySlug(activeDeletionSlug);
-      document.title = `Penghapusan Data ${guide.appTitle} — Siuplug Dev`;
-    } else {
-      document.title = 'Siuplug Dev — Developer Aplikasi Android & Website';
+      pageTitle = `Penghapusan Data ${guide.appTitle} — Siuplug Dev`;
+      pageDescription = guide.overview;
+      canonicalPath = `/delete-data/${guide.slug}`;
     }
+
+    document.title = pageTitle;
+    const canonicalUrl = `${OFFICIAL_SITE_URL}${canonicalPath}`;
+
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.href = canonicalUrl;
+
+    const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (metaDesc) metaDesc.content = pageDescription;
+
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = pageTitle;
+
+    const ogDesc = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
+    if (ogDesc) ogDesc.content = pageDescription;
+
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = canonicalUrl;
   }, [viewMode, activeAppSlug, activeWebSlug, activePrivacySlug, activeDeletionSlug]);
 
   // Sync URL routes (/apps/<slug>, /web/<slug>, /privacy/<slug>, /delete-data/<slug>, and hash equivalents)
