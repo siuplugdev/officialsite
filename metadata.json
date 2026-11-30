@@ -1,0 +1,6 @@
+{
+  "name": "Siuplug Dev",
+  "description": "Situs resmi Siuplug Dev., studio pengembang aplikasi Android independen di Google Play Store: Kelola, Arisan, Tory, IniApa, dan Fullscreen Browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

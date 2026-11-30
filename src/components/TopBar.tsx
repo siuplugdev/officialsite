@@ -1,0 +1,134 @@
+import { useEffect, useState } from 'react';
+import { ExternalLink, Menu, X } from 'lucide-react';
+import { PLAY_STORE_DEVELOPER_URL } from '../data/apps';
+
+export type NavSectionId = 'beranda' | 'karya' | 'tentang' | 'privasi' | 'kontak';
+
+interface TopBarProps {
+  activeView?: 'public' | 'privacy';
+  onNavigateSection: (sectionId: NavSectionId) => void;
+}
+
+const NAV_ITEMS: Array<{ id: Exclude<NavSectionId, 'beranda'>; href: string; label: string }> = [
+  { id: 'karya', href: '#karya', label: 'Karya' },
+  { id: 'tentang', href: '#tentang', label: 'Tentang' },
+  { id: 'privasi', href: '#privacy', label: 'Privasi' },
+  { id: 'kontak', href: '#kontak', label: 'Kontak' },
+];
+
+export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const handleNavClick = (sectionId: NavSectionId) => {
+    setMobileMenuOpen(false);
+    onNavigateSection(sectionId);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-200 print:hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-element studio wordmark */}
+        <a
+          href="#beranda"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick('beranda');
+          }}
+          className="font-display text-lg font-extrabold tracking-tight text-gray-950 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] rounded"
+        >
+          Siuplug Dev
+        </a>
+
+        {/* Zone 2: 4 clean single-line navigation links */}
+        <nav
+          aria-label="Navigasi utama"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isPrivacyActive = item.id === 'privasi' && activeView === 'privacy';
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(item.id);
+                }}
+                className={`py-1 whitespace-nowrap shrink-0 transition-colors hover:text-gray-950 hover:underline underline-offset-4 ${
+                  isPrivacyActive ? 'text-[#01875F] font-semibold underline' : ''
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: Primary public CTA + mobile menu toggle */}
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href={PLAY_STORE_DEVELOPER_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] focus-visible:ring-offset-2"
+          >
+            <span>Google Play</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            className="md:hidden w-11 h-11 rounded-lg inline-flex items-center justify-center text-gray-700 hover:text-gray-950 hover:bg-gray-100 transition-colors cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Expandable Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <nav
+          id="mobile-nav-menu"
+          aria-label="Navigasi seluler"
+          className="md:hidden bg-white border-t border-gray-200 px-4 py-3 space-y-1 shadow-sm"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isPrivacyActive = item.id === 'privasi' && activeView === 'privacy';
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(item.id);
+                }}
+                className={`flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium transition-colors ${
+                  isPrivacyActive
+                    ? 'bg-[#E6F4EF] text-[#016E4D] font-semibold'
+                    : 'text-gray-700 hover:bg-gray-100 hover:text-gray-950'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+      )}
+    </header>
+  );
+}
