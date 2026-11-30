@@ -1,19 +1,29 @@
 import type { BlogPost, BlogTag } from './blogTypes';
 import { BLOG_POSTS_BATCH_1 } from './blogPostsBatch1';
 import { BLOG_POSTS_BATCH_2 } from './blogPostsBatch2';
+import { BLOG_POSTS_BATCH_3 } from './blogPostsBatch3';
+import { BLOG_POSTS_BATCH_4 } from './blogPostsBatch4';
 
 export type { BlogArticleSection, BlogPost, BlogTag } from './blogTypes';
 
-export const BLOG_POSTS: BlogPost[] = [...BLOG_POSTS_BATCH_1, ...BLOG_POSTS_BATCH_2];
+export const BLOG_POSTS: BlogPost[] = [
+  ...BLOG_POSTS_BATCH_1,
+  ...BLOG_POSTS_BATCH_2,
+  ...BLOG_POSTS_BATCH_3,
+  ...BLOG_POSTS_BATCH_4,
+];
 
 export const BLOG_TAGS: BlogTag[] = [
   'Teknologi',
   'Aplikasi',
-  'Komunitas',
+  'UMKM',
   'Keuangan',
+  'Komunitas',
+  'Desain Web',
+  'Pendidikan',
+  'Lingkungan',
   'Kesehatan',
   'Rumah Tangga',
-  'Desain Web',
   'Produktivitas',
   'Tips Harian',
 ];

@@ -20,8 +20,8 @@ export const BLOG_POSTS_BATCH_2: BlogPost[] = [
     publishedIso: '2026-11-08',
     readingMinutes: 4,
     tags: ['Rumah Tangga', 'Produktivitas'],
-    coverImage: '/src/assets/images/ps_tory_shot_2.png',
-    coverAlt: 'Ilustrasi pengelompokan barang rumah tangga berdasarkan ruangan agar mudah ditemukan',
+    coverImage: '/src/assets/images/blog_rumah_inventaris_1796082104683.jpg',
+    coverAlt: 'Rak rumah dan kotak penyimpanan berlabel rapi untuk menjaga kerapian barang keluarga',
     intro: [
       'Menyimpan barang terlalu banyak diam-diam menguras pikiran. Setiap kali mau cari obeng, kabel cadangan, atau kotak penyimpanan tertentu, kita harus membongkar tiga tumpukan kardus dulu.',
       'Decluttering bukan berarti rumah harus kosong melompong. Tujuannya sederhana: menyisakan barang yang benar-benar dipakai atau punya nilai jelas, sehingga ruang gerak keluarga jadi lebih lega.',
@@ -170,8 +170,8 @@ export const BLOG_POSTS_BATCH_2: BlogPost[] = [
     publishedIso: '2026-11-02',
     readingMinutes: 5,
     tags: ['Desain Web', 'Produktivitas'],
-    coverImage: '/assets/aistudio/655990209_18215049910317223_1380898262860602222_n_2c8e9264.webp',
-    coverAlt: 'Tampilan website profil perusahaan profesional dengan layanan dan kontak yang jelas',
+    coverImage: '/src/assets/images/blog_web_seo_1796082103110.jpg',
+    coverAlt: 'Tampilan meja kerja digital dengan rancangan struktur website bisnis yang teratur dan mudah dicari di Google',
     intro: [
       'Sekarang hampir semua orang punya refleks yang sama sebelum memutuskan bekerja sama atau membeli jasa bernilai besar: mengetik nama bisnisnya di kolom pencarian Google.',
       'Lucunya, banyak bisnis yang kualitas kerjanya di lapangan sangat bagus, tapi terlihat ragu-ragu di internet—link website mati, nomor kontak berubah-ubah, atau deskripsi jasanya tidak jelas.',
@@ -464,8 +464,8 @@ export const BLOG_POSTS_BATCH_2: BlogPost[] = [
     publishedIso: '2026-10-21',
     readingMinutes: 5,
     tags: ['Desain Web', 'Teknologi'],
-    coverImage: '/assets/aistudio/656275400_18196770508353888_7828461607540205254_n_891b72b8.webp',
-    coverAlt: 'Contoh rancangan antarmuka web modern dengan hierarki tipografi rapi dan ruang kosong lega',
+    coverImage: '/src/assets/images/siuplug_studio_hero_1796050716022.jpg',
+    coverAlt: 'Ruang kerja desain antarmuka web modern dengan tata letak bersih dan tipografi yang mudah dibaca',
     intro: [
       'Jika memperhatikan website perusahaan teknologi, konsultan, maupun merek modern saat ini, ada satu benang merah yang sangat kentara: tampilannya terasa lega, tipografinya tegas, dan pilihan warnanya sangat terkendali.',
       'Pendekatan ini bukan karena desainer kehabisan ide, melainkan karena kebiasaan pengguna internet sudah jauh lebih kritis dan mudah lelah menghadapi layar yang berisik.',
@@ -479,9 +479,9 @@ export const BLOG_POSTS_BATCH_2: BlogPost[] = [
         ],
       },
       {
-        heading: 'Prinsip yang Kami Terapkan di Proyek Web Siuplug Dev',
+        heading: 'Prinsip yang Kami Terapkan di Setiap Proyek Web',
         paragraphs: [
-          'Baik dalam arsip desain web seperti Antara Co., Over’B, dan GCN maupun sistem web modern yang dikembangkan saat ini, keselarasan antara estetika merek dan kemudahan navigasi selalu menjadi prioritas.',
+          'Dalam setiap rancangan website maupun sistem web modern yang dikembangkan Siuplug Dev, keselarasan antara identitas merek dan kemudahan navigasi selalu menjadi prioritas utama.',
           'Website yang sederhana namun terstruktur rapi bukan hanya enak dilihat oleh manusia, tapi juga jauh lebih mudah dipahami struktur kontennya oleh mesin pencari seperti Google.',
         ],
         bullets: [

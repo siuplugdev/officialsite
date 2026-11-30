@@ -5,7 +5,6 @@ import {
   BookOpen,
   Clock,
   Search,
-  Tag,
 } from 'lucide-react';
 import {
   BLOG_POSTS,
@@ -170,33 +169,33 @@ export function BlogIndexPage({
                     />
                   </div>
 
-                  <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-zinc-500 mb-3">
+                  <div className="p-5 flex-1 flex flex-col">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-500 mb-2.5">
                       <span className="text-[#01875F] font-semibold">{post.tags[0]}</span>
                       <span aria-hidden="true">·</span>
                       <time dateTime={post.publishedIso}>{post.publishedAt}</time>
                       <span aria-hidden="true">·</span>
-                      <span>{post.readingMinutes} mnt baca</span>
+                      <span className="tabular-nums">{post.readingMinutes} mnt baca</span>
                     </div>
 
-                    <h2 className="font-display text-lg font-bold text-zinc-950 group-hover:text-[#01875F] transition-colors leading-snug mb-2.5">
+                    <h2 className="font-display text-[17px] font-bold text-zinc-950 group-hover:text-[#01875F] transition-colors leading-[1.35] mb-2">
                       {post.title}
                     </h2>
 
-                    <p className="text-sm text-zinc-600 leading-relaxed flex-1 line-clamp-3">
+                    <p className="text-sm text-zinc-600 leading-[1.6] flex-1 line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
                 </a>
 
-                <div className="px-6 py-3.5 bg-[#FAFAFA] border-t border-zinc-100 flex items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                <div className="px-5 py-3.5 bg-[#FAFAFA] border-t border-zinc-100 flex items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {post.tags.slice(0, 2).map((tag) => (
                       <button
                         key={tag}
                         type="button"
                         onClick={() => setSelectedTag(tag)}
-                        className="text-[11px] font-medium text-zinc-600 bg-white border border-zinc-200 px-2 py-0.5 rounded hover:border-[#01875F]/40 hover:text-[#01875F] transition-colors cursor-pointer"
+                        className="text-xs font-medium text-zinc-500 hover:text-[#01875F] transition-colors cursor-pointer"
                       >
                         #{tag}
                       </button>
@@ -279,34 +278,39 @@ export function BlogPostDetailPage({
             <span className="text-zinc-900 truncate max-w-[260px] sm:max-w-md">{post.title}</span>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            {post.tags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => onOpenBlogIndex(tag)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-[#E6F4EF] text-[#016E4D] hover:bg-[#01875F] hover:text-white transition-colors cursor-pointer"
-              >
-                <Tag className="w-3 h-3" />
-                <span>{tag}</span>
-              </button>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3 text-xs font-semibold text-[#01875F]">
+            {post.tags.map((tag, idx) => (
+              <span key={tag} className="inline-flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onOpenBlogIndex(tag)}
+                  className="hover:underline transition-colors cursor-pointer"
+                >
+                  #{tag}
+                </button>
+                {idx < post.tags.length - 1 && (
+                  <span aria-hidden="true" className="text-zinc-300">
+                    ·
+                  </span>
+                )}
+              </span>
             ))}
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight leading-[1.15] text-balance">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight leading-[1.15] text-balance">
             {post.title}
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed">
+          <p className="mt-4 text-[15px] sm:text-base text-zinc-600 leading-[1.65]">
             {post.excerpt}
           </p>
 
-          <div className="mt-6 pt-5 border-t border-zinc-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-500">
+          <div className="mt-6 pt-5 border-t border-zinc-100 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-500">
             <span className="font-semibold text-zinc-900">Oleh Tim Siuplug Dev</span>
             <span aria-hidden="true">·</span>
             <time dateTime={post.publishedIso}>{post.publishedAt}</time>
             <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5 tabular-nums">
               <Clock className="w-3.5 h-3.5 text-zinc-400" />
               <span>{post.readingMinutes} menit baca</span>
             </span>
@@ -316,8 +320,8 @@ export function BlogPostDetailPage({
 
       {/* Main Content Column */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
-        <figure className="rounded-2xl overflow-hidden border border-zinc-200 bg-white mb-10">
-          <div className="aspect-[16/9] w-full overflow-hidden bg-zinc-100">
+        <figure className="rounded-2xl overflow-hidden border border-zinc-200 bg-white mb-9">
+          <div className="aspect-[16/9] max-h-[420px] w-full overflow-hidden bg-zinc-100">
             <AppImage
               src={post.coverImage}
               alt={post.coverAlt}
@@ -360,7 +364,7 @@ export function BlogPostDetailPage({
                   </ul>
                 )}
                 {section.highlight && (
-                  <blockquote className="rounded-xl bg-[#E6F4EF]/70 border-l-4 border-[#01875F] px-5 py-4 text-sm sm:text-[15px] font-medium text-[#016E4D] leading-relaxed">
+                  <blockquote className="rounded-xl bg-[#E6F4EF]/60 border border-[#01875F]/20 px-5 py-4 text-sm sm:text-[15px] font-medium text-[#016E4D] leading-relaxed">
                     “{section.highlight}”
                   </blockquote>
                 )}

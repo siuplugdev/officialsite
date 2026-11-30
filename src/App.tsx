@@ -865,11 +865,11 @@ function StudioWebsiteContent() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-arch-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
               />
-              <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-22">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-6 flex flex-col justify-center">
-                    <div className="flex items-center gap-3 mb-6">
-                      <div className="w-9 h-9 rounded-full overflow-hidden border border-zinc-200 bg-white shrink-0 shadow-xs">
+                    <div className="flex items-center gap-2.5 mb-5">
+                      <div className="w-8 h-8 rounded-full overflow-hidden border border-zinc-200 bg-white shrink-0 shadow-xs">
                         <AppImage
                           src={DEV_LOGO_PATH}
                           alt="Logo resmi Siuplug Dev"
@@ -882,22 +882,22 @@ function StudioWebsiteContent() {
                       </p>
                     </div>
 
-                    <h1 className="font-display text-[clamp(2.3rem,4.1vw,3.6rem)] font-extrabold tracking-[-0.03em] text-zinc-950 leading-[1.06] text-balance">
+                    <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-[-0.025em] text-zinc-950 leading-[1.12] text-balance">
                       Merancang website modern dan aplikasi Android yang bekerja nyata.
                     </h1>
 
-                    <p className="mt-6 text-[16px] text-zinc-600 leading-relaxed max-w-xl">
+                    <p className="mt-4 text-[15px] sm:text-base text-zinc-600 leading-[1.65] max-w-lg">
                       Halo, saya pengembang independen di balik Siuplug Dev. Saya membangun website perusahaan, sistem web kustom, dan aplikasi Android di Google Play—sekaligus membuka layanan pembuatan produk digital untuk bisnis maupun komunitas Anda.
                     </p>
 
-                    <div className="mt-9 flex flex-wrap items-center gap-5">
+                    <div className="mt-7 flex flex-wrap items-center gap-4">
                       <a
                         href="#kontak"
                         onClick={(e) => {
                           e.preventDefault();
                           navigateSection('kontak');
                         }}
-                        className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#01875F] rounded-lg shadow-[0_6px_18px_-4px_rgba(1,135,95,0.4)] hover:bg-[#016E4D] transition-all whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#01875F] rounded-lg shadow-[0_6px_18px_-4px_rgba(1,135,95,0.4)] hover:bg-[#016E4D] transition-all whitespace-nowrap"
                       >
                         <span>Diskusikan Proyek Anda</span>
                         <ArrowRight className="w-4 h-4" />
@@ -908,7 +908,7 @@ function StudioWebsiteContent() {
                           e.preventDefault();
                           navigateSection('layanan');
                         }}
-                        className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-zinc-900 bg-white border border-zinc-300 rounded-lg hover:bg-zinc-50 hover:border-zinc-400 transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-zinc-900 bg-white border border-zinc-300 rounded-lg hover:bg-zinc-50 hover:border-zinc-400 transition-colors whitespace-nowrap"
                       >
                         <span>Lihat Layanan & Karya</span>
                       </a>
@@ -926,7 +926,7 @@ function StudioWebsiteContent() {
 
                   {/* Minimalist Browser-Framed Studio Showcase */}
                   <div className="lg:col-span-6">
-                    <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50 shadow-[0_24px_60px_-24px_rgba(9,9,11,0.18)] overflow-hidden">
+                    <div className="max-w-[540px] lg:ml-auto w-full rounded-2xl border border-zinc-200/90 bg-zinc-50 shadow-[0_24px_60px_-24px_rgba(9,9,11,0.16)] overflow-hidden">
                       <div className="h-9 px-4 bg-white border-b border-zinc-200/80 flex items-center justify-between gap-4">
                         <div className="flex items-center gap-1.5" aria-hidden="true">
                           <span className="w-2.5 h-2.5 rounded-full bg-zinc-200" />
@@ -953,27 +953,27 @@ function StudioWebsiteContent() {
                 </div>
 
                 {/* Full-Width 4-Column Architectural Facts Strip */}
-                <div className="mt-14 pt-8 border-t border-zinc-200 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-zinc-200">
+                <div className="mt-10 pt-7 border-t border-zinc-200 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-zinc-200">
                   <div className="lg:pr-6">
-                    <div className="font-display text-2xl font-bold text-zinc-950 tracking-tight">
+                    <div className="font-display text-lg sm:text-xl font-bold text-zinc-950 tracking-tight">
                       Web & Android
                     </div>
                     <div className="text-xs text-zinc-500 mt-1">Layanan Pengembangan Penuh</div>
                   </div>
                   <div className="lg:px-6">
-                    <div className="font-display text-2xl font-bold text-zinc-950 tracking-tight tabular-nums">
+                    <div className="font-display text-lg sm:text-xl font-bold text-zinc-950 tracking-tight tabular-nums">
                       {OFFICIAL_APPS.length} Aplikasi
                     </div>
                     <div className="text-xs text-zinc-500 mt-1">Rilis Aktif di Google Play</div>
                   </div>
                   <div className="lg:px-6">
-                    <div className="font-display text-2xl font-bold text-zinc-950 tracking-tight tabular-nums">
+                    <div className="font-display text-lg sm:text-xl font-bold text-zinc-950 tracking-tight tabular-nums">
                       {WEB_PORTFOLIO_PROJECTS.length} Karya Web
                     </div>
                     <div className="text-xs text-zinc-500 mt-1">Arsip Desain & Studi Kasus</div>
                   </div>
                   <div className="lg:pl-6">
-                    <div className="font-display text-2xl font-bold text-zinc-950 tracking-tight">
+                    <div className="font-display text-lg sm:text-xl font-bold text-zinc-950 tracking-tight">
                       Siap Kolaborasi
                     </div>
                     <div className="text-xs text-zinc-500 mt-1">Untuk UMKM, Bisnis & Komunitas</div>
@@ -983,13 +983,13 @@ function StudioWebsiteContent() {
             </section>
 
             {/* Section 2: Developer Services & Capabilities Bento Grid (#layanan) */}
-            <section id="layanan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-22">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <section id="layanan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                 <div className="max-w-2xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
                     Layanan & Keahlian
                   </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-zinc-950 tracking-[-0.02em] text-balance">
+                  <h2 className="font-display text-2xl sm:text-[2rem] font-bold text-zinc-950 tracking-[-0.02em] leading-[1.2] text-balance">
                     Jasa pembuatan website, sistem web, dan aplikasi Android.
                   </h2>
                   <p className="mt-3 text-[15px] text-zinc-600 leading-relaxed">
@@ -1016,10 +1016,10 @@ function StudioWebsiteContent() {
                   return (
                     <article
                       key={service.index}
-                      className="group bg-white border border-zinc-200/90 rounded-2xl p-7 flex flex-col justify-between gap-6 transition-all duration-200 hover:border-zinc-300 hover:shadow-[0_14px_30px_-14px_rgba(9,9,11,0.12)]"
+                      className="group bg-white border border-zinc-200/90 rounded-2xl p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:border-zinc-300 hover:shadow-[0_14px_30px_-14px_rgba(9,9,11,0.12)]"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-4 mb-5">
+                        <div className="flex items-center justify-between gap-4 mb-4">
                           <div className="w-10 h-10 rounded-xl bg-[#E6F4EF] border border-[#01875F]/15 flex items-center justify-center text-[#01875F]">
                             <ServiceIcon className="w-5 h-5" />
                           </div>
@@ -1027,15 +1027,15 @@ function StudioWebsiteContent() {
                             {service.index}
                           </span>
                         </div>
-                        <h3 className="font-display text-xl font-bold text-zinc-950 tracking-tight">
+                        <h3 className="font-display text-[17px] sm:text-lg font-bold text-zinc-950 tracking-tight leading-[1.35]">
                           {service.title}
                         </h3>
-                        <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
+                        <p className="mt-2.5 text-sm text-zinc-600 leading-[1.6]">
                           {service.summary}
                         </p>
                       </div>
 
-                      <div className="pt-5 border-t border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="pt-4 border-t border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <p className="text-xs text-zinc-500">{service.deliverables}</p>
                         <button
                           type="button"
@@ -1073,13 +1073,13 @@ function StudioWebsiteContent() {
 
             {/* Section 3: App Portfolio Showcase (#karya) */}
             <section id="karya" className="bg-white border-t border-zinc-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-22">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
                 <div className="max-w-2xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
                     Bukti Karya & Portofolio Google Play
                   </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-zinc-950 tracking-[-0.02em] text-balance">
+                  <h2 className="font-display text-2xl sm:text-[2rem] font-bold text-zinc-950 tracking-[-0.02em] leading-[1.2] text-balance">
                     {OFFICIAL_APPS.length} aplikasi aktif yang saya bangun dari nol.
                   </h2>
                   <p className="mt-3 text-[15px] text-zinc-600 leading-relaxed">
@@ -1144,16 +1144,16 @@ function StudioWebsiteContent() {
                 <div className="space-y-8">
                   {/* Asymmetric Flagship Feature Card */}
                   {flagshipApp && (
-                    <article className="bg-white border border-gray-200 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                    <article className="bg-white border border-gray-200 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
                       <a
                         href={`/apps/${flagshipApp.slug}`}
                         onClick={(e) => {
                           e.preventDefault();
                           openAppPage(flagshipApp.slug);
                         }}
-                        className="lg:col-span-7 bg-gray-100 text-left cursor-pointer group overflow-hidden block"
+                        className="lg:col-span-6 h-full bg-gray-100 text-left cursor-pointer group overflow-hidden block"
                       >
-                        <div className="aspect-[16/9] lg:aspect-auto lg:h-full w-full overflow-hidden">
+                        <div className="aspect-[16/10] w-full h-full overflow-hidden">
                           <AppPreviewMedia
                             app={flagshipApp}
                             className="transition-transform duration-300 group-hover:scale-[1.02]"
@@ -1161,9 +1161,9 @@ function StudioWebsiteContent() {
                         </div>
                       </a>
 
-                      <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between gap-6">
+                      <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
                         <div>
-                          <div className="flex items-center gap-2 text-xs text-gray-500 mb-4">
+                          <div className="flex items-center gap-2 text-xs text-gray-500 mb-3.5">
                             <span className="font-semibold text-[#01875F]">Aplikasi Unggulan</span>
                             <span aria-hidden="true">·</span>
                             <span>{flagshipApp.category}</span>
@@ -1171,9 +1171,9 @@ function StudioWebsiteContent() {
                             <span className="tabular-nums">{flagshipApp.downloadsLabel}</span>
                           </div>
 
-                          <div className="flex items-center gap-3.5 mb-3">
-                            <AppIconBadge app={flagshipApp} size="lg" />
-                            <h3 className="font-display text-2xl font-bold text-gray-950 leading-snug">
+                          <div className="flex items-center gap-3 mb-2.5">
+                            <AppIconBadge app={flagshipApp} size="md" />
+                            <h3 className="font-display text-xl sm:text-[22px] font-bold text-gray-950 leading-[1.3]">
                               <a
                                 href={`/apps/${flagshipApp.slug}`}
                                 onClick={(e) => {
@@ -1187,10 +1187,10 @@ function StudioWebsiteContent() {
                             </h3>
                           </div>
 
-                          <p className="text-[15px] text-gray-600 leading-relaxed">
+                          <p className="text-sm sm:text-[15px] text-gray-700 leading-relaxed">
                             {flagshipApp.tagline}
                           </p>
-                          <p className="mt-4 text-sm text-gray-500 leading-relaxed line-clamp-3">
+                          <p className="mt-2.5 text-sm text-gray-500 leading-[1.6] line-clamp-3">
                             {flagshipApp.description}
                           </p>
                         </div>
@@ -1265,14 +1265,14 @@ function StudioWebsiteContent() {
                           }}
                           className="text-left flex-1 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01875F]"
                         >
-                          <div className="aspect-[16/9] w-full overflow-hidden bg-gray-100 border-b border-gray-100">
+                          <div className="aspect-[16/9] max-h-[250px] w-full overflow-hidden bg-gray-100 border-b border-gray-100">
                             <AppPreviewMedia
                               app={item}
                               className="transition-transform duration-300 group-hover:scale-[1.02]"
                             />
                           </div>
 
-                          <div className="p-6 flex-1 flex flex-col">
+                          <div className="p-5 sm:p-6 flex-1 flex flex-col">
                             <div className="flex items-center gap-2 text-xs text-gray-500 mb-3">
                               <span>{item.category}</span>
                               <span aria-hidden="true">·</span>
@@ -1281,20 +1281,20 @@ function StudioWebsiteContent() {
                               <span className="tabular-nums">{item.sizeMb} MB</span>
                             </div>
 
-                            <div className="flex items-center gap-3 mb-2.5">
+                            <div className="flex items-center gap-3 mb-2">
                               <AppIconBadge app={item} size="md" />
-                              <h3 className="font-display text-base font-bold text-gray-950 group-hover:text-[#01875F] transition-colors leading-snug">
+                              <h3 className="font-display text-[17px] sm:text-lg font-bold text-gray-950 group-hover:text-[#01875F] transition-colors leading-[1.35]">
                                 {item.title}
                               </h3>
                             </div>
 
-                            <p className="text-sm text-gray-600 leading-relaxed flex-1">
+                            <p className="text-sm text-gray-600 leading-[1.6] flex-1">
                               {item.tagline}
                             </p>
                           </div>
                         </a>
 
-                        <div className="px-6 py-4 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-between gap-4">
+                        <div className="px-5 sm:px-6 py-3.5 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-between gap-4">
                           <div className="flex items-center gap-4">
                             <a
                               href={`/apps/${item.slug}`}
@@ -1338,13 +1338,13 @@ function StudioWebsiteContent() {
               )}
 
               {/* Subsection 3B: Web Design Portfolio Showcase (Archived Works) */}
-              <div id="portofolio-web" className="mt-16 pt-14 border-t border-gray-200">
+              <div id="portofolio-web" className="mt-14 pt-12 border-t border-gray-200">
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                   <div className="max-w-2xl">
-                    <p className="text-xs font-medium text-[#01875F] mb-2">
+                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
                       Portofolio Desain Website
                     </p>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-gray-950 tracking-tight text-balance">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-gray-950 tracking-[-0.015em] leading-[1.25] text-balance">
                       {WEB_PORTFOLIO_PROJECTS.length} rancangan website untuk sektor konsultan, kecantikan, dan lingkungan.
                     </h3>
                     <p className="mt-2.5 text-sm text-gray-600 leading-relaxed">
@@ -1377,7 +1377,7 @@ function StudioWebsiteContent() {
                         }}
                         className="flex-1 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01875F]"
                       >
-                        <div className="aspect-square w-full overflow-hidden bg-gray-100 border-b border-gray-100">
+                        <div className="aspect-[4/3] w-full overflow-hidden bg-gray-100 border-b border-gray-100">
                           <AppImage
                             src={project.screenshots[0]}
                             alt={`Pratinjau desain website ${project.title}`}
@@ -1386,24 +1386,24 @@ function StudioWebsiteContent() {
                           />
                         </div>
 
-                        <div className="p-6 flex-1 flex flex-col">
-                          <div className="flex items-center gap-2 text-xs text-gray-500 mb-2.5">
+                        <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                          <div className="flex items-center gap-2 text-xs text-gray-500 mb-2">
                             <span>{project.category}</span>
                             <span aria-hidden="true">·</span>
                             <span>Arsip Web</span>
                           </div>
 
-                          <h4 className="font-display text-base font-bold text-gray-950 group-hover:text-[#01875F] transition-colors leading-snug mb-2">
+                          <h4 className="font-display text-[17px] sm:text-lg font-bold text-gray-950 group-hover:text-[#01875F] transition-colors leading-[1.35] mb-2">
                             {project.title}
                           </h4>
 
-                          <p className="text-sm text-gray-600 leading-relaxed flex-1">
+                          <p className="text-sm text-gray-600 leading-[1.6] flex-1">
                             {project.tagline}
                           </p>
                         </div>
                       </a>
 
-                      <div className="px-6 py-4 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-between gap-4">
+                      <div className="px-5 sm:px-6 py-3.5 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-between gap-4">
                         <a
                           href={`/web/${project.slug}`}
                           onClick={(e) => {
@@ -1432,17 +1432,17 @@ function StudioWebsiteContent() {
 
             {/* Section 3B: Blog & Artikel Santai (SEO Editorial Showcase) */}
             <section id="blog" className="bg-[#FAFAFA] border-t border-zinc-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-22">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                   <div className="max-w-2xl">
                     <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
                       Blog & Cerita
                     </p>
-                    <h2 className="font-display text-3xl sm:text-4xl font-bold text-zinc-950 tracking-[-0.02em] text-balance">
+                    <h2 className="font-display text-2xl sm:text-[2rem] font-bold text-zinc-950 tracking-[-0.02em] leading-[1.2] text-balance">
                       Catatan santai soal teknologi, keseharian, dan tips ringan.
                     </h2>
                     <p className="mt-3 text-[15px] text-zinc-600 leading-relaxed">
-                      Dari cerita di balik aplikasi dan desain website hingga obrolan soal kas warga, arisan, merawat barang rumah, sampai kebiasaan sehat keluarga.
+                      Dari cerita di balik aplikasi, ekonomi warga, dan desain website hingga obrolan soal kas lingkungan, pendidikan digital, dan kebiasaan sehat keluarga.
                     </p>
                   </div>
 
@@ -1510,8 +1510,8 @@ function StudioWebsiteContent() {
                           />
                         </div>
 
-                        <div className="p-6 flex-1 flex flex-col">
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-zinc-500 mb-2.5">
+                        <div className="p-5 flex-1 flex flex-col">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-zinc-500 mb-2">
                             <span className="font-semibold text-[#01875F]">{post.tags[0]}</span>
                             <span aria-hidden="true">·</span>
                             <time dateTime={post.publishedIso}>{post.publishedAt}</time>
@@ -1519,24 +1519,24 @@ function StudioWebsiteContent() {
                             <span>{post.readingMinutes} mnt baca</span>
                           </div>
 
-                          <h3 className="font-display text-lg font-bold text-zinc-950 group-hover:text-[#01875F] transition-colors leading-snug mb-2">
+                          <h3 className="font-display text-[17px] font-bold text-zinc-950 group-hover:text-[#01875F] transition-colors leading-[1.35] mb-2">
                             {post.title}
                           </h3>
 
-                          <p className="text-sm text-zinc-600 leading-relaxed flex-1 line-clamp-3">
+                          <p className="text-sm text-zinc-600 leading-[1.6] flex-1 line-clamp-3">
                             {post.excerpt}
                           </p>
                         </div>
                       </a>
 
-                      <div className="px-6 py-3.5 bg-[#FAFAFA] border-t border-zinc-100 flex items-center justify-between gap-3">
-                        <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="px-5 py-3.5 bg-[#FAFAFA] border-t border-zinc-100 flex items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2.5">
                           {post.tags.slice(0, 2).map((tag) => (
                             <button
                               key={tag}
                               type="button"
                               onClick={() => openBlogPage(undefined, tag)}
-                              className="text-[11px] font-medium text-zinc-600 bg-white border border-zinc-200 px-2 py-0.5 rounded hover:border-[#01875F]/40 hover:text-[#01875F] transition-colors cursor-pointer"
+                              className="text-xs font-medium text-zinc-500 hover:text-[#01875F] transition-colors cursor-pointer"
                             >
                               #{tag}
                             </button>
@@ -1584,11 +1584,11 @@ function StudioWebsiteContent() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#34D399]/35 to-transparent"
               />
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-18 lg:py-24">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-                  <div className="lg:col-span-5 space-y-6">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+                  <div className="lg:col-span-5 space-y-5">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full overflow-hidden border border-white/15 shrink-0">
+                      <div className="w-9 h-9 rounded-full overflow-hidden border border-white/15 shrink-0">
                         <AppImage
                           src={DEV_LOGO_PATH}
                           alt="Logo Siuplug Dev"
@@ -1600,14 +1600,14 @@ function StudioWebsiteContent() {
                         Tentang Saya · Siuplug Dev
                       </p>
                     </div>
-                    <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-balance">
+                    <h2 className="font-display text-2xl sm:text-[2rem] font-bold tracking-[-0.02em] leading-[1.2] text-balance">
                       Developer independen yang membangun produk sendiri sekaligus solusi digital untuk klien.
                     </h2>
                     <p className="text-[15px] text-gray-300 leading-relaxed tracking-[0.01em]">
                       Di balik Siuplug Dev, saya mengerjakan perancangan, pengembangan, hingga perilisan berbagai produk digital—mulai dari aplikasi komunitas Kelola, kocokan arisan di Arisan, inventaris keluarga Tory, pemindai nutrisi IniApa, hingga Fullscreen Browser. Pengalaman membangun produk nyata itulah yang kini saya tawarkan untuk membantu Anda membuat website, sistem web, dan aplikasi Android yang andal.
                     </p>
 
-                    <div className="pt-4 flex flex-wrap items-center gap-6">
+                    <div className="pt-3 flex flex-wrap items-center gap-6">
                       <a
                         href="#kontak"
                         onClick={(e) => {
@@ -1633,14 +1633,14 @@ function StudioWebsiteContent() {
 
                   <div id="prinsip" className="lg:col-span-7 divide-y divide-white/10">
                     {ENGINEERING_PRINCIPLES.map((item) => (
-                      <div key={item.index} className="py-6 first:pt-0 last:pb-0">
-                        <h3 className="font-display text-lg font-semibold text-white tracking-tight">
+                      <div key={item.index} className="py-5 first:pt-0 last:pb-0">
+                        <h3 className="font-display text-[17px] sm:text-lg font-semibold text-white tracking-tight">
                           <span className="font-mono text-[#34D399] mr-3 tabular-nums">
                             {item.index}
                           </span>
                           {item.title}
                         </h3>
-                        <p className="mt-2.5 text-sm text-gray-400 leading-relaxed pl-0 sm:pl-10">
+                        <p className="mt-2 text-sm text-gray-400 leading-[1.6] pl-0 sm:pl-10">
                           {item.detail}
                         </p>
                       </div>
@@ -1652,14 +1652,14 @@ function StudioWebsiteContent() {
 
             {/* Section 5: Static Project Inquiry & Support Section */}
             <section id="kontak" className="bg-white border-t border-gray-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
                   <div className="lg:col-span-5 space-y-6">
                     <div>
-                      <p className="text-xs font-medium text-[#01875F] mb-2">
+                      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
                         Mulai Proyek & Kontak
                       </p>
-                      <h2 className="font-display text-3xl font-bold text-gray-950 tracking-tight text-balance">
+                      <h2 className="font-display text-2xl sm:text-[2rem] font-bold text-gray-950 tracking-[-0.02em] leading-[1.2] text-balance">
                         Ingin membuat website, aplikasi Android, atau kirim masukan produk?
                       </h2>
                       <p className="mt-4 text-[15px] text-gray-600 leading-relaxed">

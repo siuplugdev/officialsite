@@ -1,11 +1,14 @@
 export type BlogTag =
   | 'Teknologi'
   | 'Aplikasi'
-  | 'Komunitas'
+  | 'UMKM'
   | 'Keuangan'
+  | 'Komunitas'
+  | 'Desain Web'
+  | 'Pendidikan'
+  | 'Lingkungan'
   | 'Kesehatan'
   | 'Rumah Tangga'
-  | 'Desain Web'
   | 'Produktivitas'
   | 'Tips Harian';
 

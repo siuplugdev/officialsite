@@ -303,8 +303,8 @@ export const BLOG_POSTS_BATCH_1: BlogPost[] = [
     publishedIso: '2026-11-18',
     readingMinutes: 4,
     tags: ['Rumah Tangga', 'Aplikasi', 'Tips Harian'],
-    coverImage: '/src/assets/images/ps_tory_shot_1.png',
-    coverAlt: 'Pencatatan inventaris barang rumah tangga dan garansi elektronik di ponsel',
+    coverImage: '/src/assets/images/blog_rumah_inventaris_1796082104683.jpg',
+    coverAlt: 'Rak penyimpanan rumah yang tertata rapi beserta folder kartu garansi dan barang elektronik',
     intro: [
       'Di dalam satu rumah, jumlah barang elektronik dan perlengkapan kerja sebenarnya lumayan banyak: kulkas, mesin cuci, AC di beberapa kamar, router Wi-Fi, penanak nasi, sampai perkakas bor listrik.',
       'Masalahnya, kita biasanya baru ingat riwayat pembelian barang tersebut saat barangnya mendadak rusak. Kertas nota toko yang pakai tinta thermal sering sudah memudar sebelum masa garansi satu tahun habis.',
@@ -354,8 +354,8 @@ export const BLOG_POSTS_BATCH_1: BlogPost[] = [
     publishedIso: '2026-11-16',
     readingMinutes: 5,
     tags: ['Desain Web', 'Teknologi'],
-    coverImage: '/assets/aistudio/652767259_17990315267775903_4025258627114057112_n_1872dedf.webp',
-    coverAlt: 'Contoh antarmuka desain website bersih dan terstruktur untuk perusahaan modern',
+    coverImage: '/src/assets/images/blog_web_seo_1796082103110.jpg',
+    coverAlt: 'Laptop di meja kerja pengembang menampilkan struktur desain website modern yang ringan dan cepat',
     intro: [
       'Pernah membuka sebuah website di ponsel lewat jaringan seluler, lalu layarnya putih saja beberapa detik sementara kita sudah buru-buru? Besar kemungkinan kita langsung tekan tombol kembali dan pindah ke link lain.',
       'Di balik layar pengembangan web, performa cepat itu bukan sekadar bonus teknis. Kecepatan halaman memengaruhi kenyamanan pembaca sekaligus penilaian mesin pencari seperti Google.',
