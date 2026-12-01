@@ -908,7 +908,7 @@ function StudioWebsiteContent() {
                           e.preventDefault();
                           navigateSection('layanan');
                         }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-zinc-900 bg-white border border-zinc-300 rounded-lg hover:bg-zinc-50 hover:border-zinc-400 transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-zinc-900 bg-white/75 backdrop-blur-md border border-zinc-300/80 rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] hover:bg-white hover:border-zinc-400 transition-colors whitespace-nowrap"
                       >
                         <span>Lihat Layanan & Karya</span>
                       </a>
@@ -926,8 +926,8 @@ function StudioWebsiteContent() {
 
                   {/* Minimalist Browser-Framed Studio Showcase */}
                   <div className="lg:col-span-6">
-                    <div className="max-w-[540px] lg:ml-auto w-full rounded-2xl border border-zinc-200/90 bg-zinc-50 shadow-[0_24px_60px_-24px_rgba(9,9,11,0.16)] overflow-hidden">
-                      <div className="h-9 px-4 bg-white border-b border-zinc-200/80 flex items-center justify-between gap-4">
+                    <div className="max-w-[540px] lg:ml-auto w-full rounded-2xl border border-zinc-200/80 ring-1 ring-inset ring-white/80 bg-white/70 backdrop-blur-xl shadow-[0_24px_60px_-24px_rgba(9,9,11,0.18)] overflow-hidden">
+                      <div className="h-9 px-4 bg-white/80 backdrop-blur-md border-b border-zinc-200/70 flex items-center justify-between gap-4">
                         <div className="flex items-center gap-1.5" aria-hidden="true">
                           <span className="w-2.5 h-2.5 rounded-full bg-zinc-200" />
                           <span className="w-2.5 h-2.5 rounded-full bg-zinc-200" />
@@ -1102,7 +1102,7 @@ function StudioWebsiteContent() {
 
               {/* Category Filter Segmented Control */}
               <div
-                className="inline-flex flex-wrap items-center gap-1 p-1 bg-gray-200/65 rounded-lg mb-10"
+                className="inline-flex flex-wrap items-center gap-1 p-1 bg-zinc-100/80 backdrop-blur-md border border-zinc-200/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] rounded-xl mb-10"
                 role="tablist"
                 aria-label="Filter kategori karya"
               >
@@ -1113,9 +1113,9 @@ function StudioWebsiteContent() {
                     role="tab"
                     aria-selected={selectedCategory === cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                       selectedCategory === cat
-                        ? 'bg-white text-gray-950 shadow-sm'
+                        ? 'bg-white/95 text-gray-950 shadow-xs ring-1 ring-black/5'
                         : 'text-gray-600 hover:text-gray-950'
                     }`}
                   >
@@ -1584,8 +1584,12 @@ function StudioWebsiteContent() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#34D399]/35 to-transparent"
               />
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 right-0 w-[440px] h-[440px] rounded-full bg-[#01875F]/14 blur-3xl"
+              />
+              <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                   <div className="lg:col-span-5 space-y-5">
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-full overflow-hidden border border-white/15 shrink-0">
@@ -1631,7 +1635,10 @@ function StudioWebsiteContent() {
                     </div>
                   </div>
 
-                  <div id="prinsip" className="lg:col-span-7 divide-y divide-white/10">
+                  <div
+                    id="prinsip"
+                    className="lg:col-span-7 rounded-2xl bg-white/[0.04] backdrop-blur-xl backdrop-saturate-150 border border-white/12 p-6 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_20px_50px_-24px_rgba(0,0,0,0.6)] divide-y divide-white/10"
+                  >
                     {ENGINEERING_PRINCIPLES.map((item) => (
                       <div key={item.index} className="py-5 first:pt-0 last:pb-0">
                         <h3 className="font-display text-[17px] sm:text-lg font-semibold text-white tracking-tight">
@@ -1640,7 +1647,7 @@ function StudioWebsiteContent() {
                           </span>
                           {item.title}
                         </h3>
-                        <p className="mt-2 text-sm text-gray-400 leading-[1.6] pl-0 sm:pl-10">
+                        <p className="mt-2 text-sm text-gray-300/90 leading-[1.6] pl-0 sm:pl-10">
                           {item.detail}
                         </p>
                       </div>
@@ -1731,7 +1738,7 @@ function StudioWebsiteContent() {
                   <div className="lg:col-span-7">
                     <form
                       onSubmit={handleInquirySubmit}
-                      className="bg-[#FAFAFA] border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-5"
+                      className="bg-zinc-50/80 backdrop-blur-md border border-zinc-200/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_32px_-20px_rgba(9,9,11,0.08)] rounded-2xl p-6 sm:p-8 space-y-5"
                     >
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
