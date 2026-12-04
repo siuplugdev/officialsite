@@ -6,12 +6,8 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
-  Globe,
-  LayoutDashboard,
   Mail,
   Search,
-  Smartphone,
-  Wrench,
 } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { TopBar, type NavSectionId } from './components/TopBar';
@@ -22,6 +18,7 @@ import { PrivacyIndexPage, PrivacyPolicyPage } from './components/PrivacyPolicyP
 import { DataDeletionIndexPage, DataDeletionPage } from './components/DataDeletionPage';
 import { BlogIndexPage, BlogPostDetailPage } from './components/BlogPages';
 import { WebProjectDetailPage } from './components/WebProjectDetailPage';
+import { GlassSelect } from './components/GlassSelect';
 import {
   DEVELOPER_SERVICES,
   DEV_LOGO_PATH,
@@ -32,7 +29,6 @@ import {
   OFFICIAL_SITE_URL,
   PLAY_STORE_DEVELOPER_URL,
   STUDIO_CONTACT_EMAIL,
-  TECH_STACK_ITEMS,
   WEB_PORTFOLIO_PROJECTS,
   validateInquiryForm,
   type AppCategory,
@@ -50,7 +46,6 @@ import {
 } from './data/blogPosts';
 import {
   APP_PRIVACY_POLICIES,
-  getPrivacyPolicyByPackageId,
   getPrivacyPolicyBySlug,
 } from './data/privacyPolicies';
 import {
@@ -58,32 +53,30 @@ import {
   getDataDeletionGuideBySlug,
 } from './data/dataDeletion';
 
-const SERVICE_ICONS = [Globe, LayoutDashboard, Smartphone, Wrench] as const;
-
 const ENGINEERING_PRINCIPLES = [
   {
     index: '01.',
-    title: 'Berangkat dari Masalah Nyata',
+    title: 'Mulai dari Kebutuhan Aslinya',
     detail:
-      'Baik saat merancang produk sendiri maupun mengerjakan proyek website dan aplikasi klien, setiap fitur dibuat untuk langsung menjawab kebutuhan pengguna tanpa kerumitan yang tidak perlu.',
+      'Daripada menumpuk banyak menu yang jarang disentuh, lebih baik fokus ke fitur yang memang langsung kepakai sehari-hari.',
   },
   {
     index: '02.',
-    title: 'Antarmuka Bersih & Responsif',
+    title: 'Enak Dilihat & Gampang Dipahami',
     detail:
-      'Setiap website dan aplikasi Android dibangun dengan perhatian penuh pada keterbacaan, navigasi yang mudah dipahami, serta tampilan yang rapi dari layar ponsel hingga desktop.',
+      'Tulisannya jelas dibaca, tombolnya nggak bikin bingung, dan tampilannya tetap rapi baik dibuka di HP maupun laptop.',
   },
   {
     index: '03.',
-    title: 'Kode Terstruktur & Mudah Dirawat',
+    title: 'Dibuat Rapi Biar Awet Dipakai',
     detail:
-      'Mengandalkan stack modern seperti React, TypeScript, Vite, Android/Kotlin, dan Firebase dengan arsitektur yang stabil, ringan, serta mudah dikembangkan di masa depan.',
+      'Memakai alat pengembangan web dan Android yang umum dan stabil, jadi gampang dirapikan lagi kalau suatu saat perlu penyesuaian.',
   },
   {
     index: '04.',
-    title: 'Komunikasi Langsung dengan Developer',
+    title: 'Ngobrol Langsung Tanpa Perantara',
     detail:
-      'Anda berdiskusi langsung dengan pengembang yang membangun produknya—mulai dari pemetaan kebutuhan, pembuatan desain, pengujian, hingga peluncuran dan pemeliharaan.',
+      'Dari awal cerita kebutuhan sampai dicoba dan dirilis, Anda langsung tukar pikiran dengan orang yang ngerjainnya.',
   },
 ] as const;
 
@@ -310,6 +303,11 @@ function StudioWebsiteContent() {
 
     document.title = pageTitle;
     const canonicalUrl = `${OFFICIAL_SITE_URL}${canonicalPath}`;
+
+    const robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (robotsMeta) {
+      robotsMeta.content = 'index, follow';
+    }
 
     const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.href = canonicalUrl;
@@ -878,16 +876,16 @@ function StudioWebsiteContent() {
                         />
                       </div>
                       <p className="text-xs font-medium text-zinc-600">
-                        Siuplug Dev · Developer Website & Aplikasi Android
+                        Siuplug Dev · Web & Aplikasi Android
                       </p>
                     </div>
 
                     <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-[-0.025em] text-zinc-950 leading-[1.12] text-balance">
-                      Merancang website modern dan aplikasi Android yang bekerja nyata.
+                      Bikin website rapi dan aplikasi Android yang enak dipakai sehari-hari.
                     </h1>
 
                     <p className="mt-4 text-[15px] sm:text-base text-zinc-600 leading-[1.65] max-w-lg">
-                      Halo, saya pengembang independen di balik Siuplug Dev. Saya membangun website perusahaan, sistem web kustom, dan aplikasi Android di Google Play—sekaligus membuka layanan pembuatan produk digital untuk bisnis maupun komunitas Anda.
+                      Halo, selamat datang di Siuplug Dev. Tempat saya menyimpan kumpulan aplikasi Android di Google Play, arsip desain web, serta tulisan ringan soal teknologi dan keseharian. Kalau sedang butuh bantuan bikin web atau aplikasi, boleh banget ngobrol santai dulu.
                     </p>
 
                     <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -899,18 +897,8 @@ function StudioWebsiteContent() {
                         }}
                         className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#01875F] rounded-lg shadow-[0_6px_18px_-4px_rgba(1,135,95,0.4)] hover:bg-[#016E4D] transition-all whitespace-nowrap"
                       >
-                        <span>Diskusikan Proyek Anda</span>
+                        <span>Kirim Pesan</span>
                         <ArrowRight className="w-4 h-4" />
-                      </a>
-                      <a
-                        href="#layanan"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateSection('layanan');
-                        }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-zinc-900 bg-white/75 backdrop-blur-md border border-zinc-300/80 rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] hover:bg-white hover:border-zinc-400 transition-colors whitespace-nowrap"
-                      >
-                        <span>Lihat Layanan & Karya</span>
                       </a>
                       <a
                         href={PLAY_STORE_DEVELOPER_URL}
@@ -958,25 +946,25 @@ function StudioWebsiteContent() {
                     <div className="font-display text-lg sm:text-xl font-bold text-zinc-950 tracking-tight">
                       Web & Android
                     </div>
-                    <div className="text-xs text-zinc-500 mt-1">Layanan Pengembangan Penuh</div>
+                    <div className="text-xs text-zinc-500 mt-1">Fokus Pengerjaan</div>
                   </div>
                   <div className="lg:px-6">
                     <div className="font-display text-lg sm:text-xl font-bold text-zinc-950 tracking-tight tabular-nums">
                       {OFFICIAL_APPS.length} Aplikasi
                     </div>
-                    <div className="text-xs text-zinc-500 mt-1">Rilis Aktif di Google Play</div>
+                    <div className="text-xs text-zinc-500 mt-1">Tersedia di Google Play</div>
                   </div>
                   <div className="lg:px-6">
                     <div className="font-display text-lg sm:text-xl font-bold text-zinc-950 tracking-tight tabular-nums">
-                      {WEB_PORTFOLIO_PROJECTS.length} Karya Web
+                      {WEB_PORTFOLIO_PROJECTS.length} Arsip Web
                     </div>
-                    <div className="text-xs text-zinc-500 mt-1">Arsip Desain & Studi Kasus</div>
+                    <div className="text-xs text-zinc-500 mt-1">Contoh Rancangan Situs</div>
                   </div>
                   <div className="lg:pl-6">
                     <div className="font-display text-lg sm:text-xl font-bold text-zinc-950 tracking-tight">
-                      Siap Kolaborasi
+                      Buka Obrolan
                     </div>
-                    <div className="text-xs text-zinc-500 mt-1">Untuk UMKM, Bisnis & Komunitas</div>
+                    <div className="text-xs text-zinc-500 mt-1">Buat Usaha, Tim & Komunitas</div>
                   </div>
                 </div>
               </div>
@@ -984,90 +972,47 @@ function StudioWebsiteContent() {
 
             {/* Section 2: Developer Services & Capabilities Bento Grid (#layanan) */}
             <section id="layanan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div className="mb-10">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
-                    Layanan & Keahlian
+                    Yang Bisa Dibantu
                   </p>
                   <h2 className="font-display text-2xl sm:text-[2rem] font-bold text-zinc-950 tracking-[-0.02em] leading-[1.2] text-balance">
-                    Jasa pembuatan website, sistem web, dan aplikasi Android.
+                    Bisa bantu bikin website, web catatan, sampai aplikasi Android.
                   </h2>
                   <p className="mt-3 text-[15px] text-zinc-600 leading-relaxed">
-                    Pilih layanan yang paling sesuai dengan kebutuhan usaha, instansi, atau ide produk Anda—dikerjakan langsung dari perencanaan hingga siap rilis.
+                    Kalau usaha atau kegiatan Anda butuh tampilan web yang lebih rapi atau aplikasi ringan buat dipakai tim, kita bisa mulai dari obrolan santai dulu.
                   </p>
                 </div>
-
-                <a
-                  href="#kontak"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateSection('kontak');
-                  }}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors whitespace-nowrap"
-                >
-                  <span>Konsultasi Kebutuhan Proyek</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {DEVELOPER_SERVICES.map((service, idx) => {
-                  const ServiceIcon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
-                  return (
-                    <article
-                      key={service.index}
-                      className="group bg-white border border-zinc-200/90 rounded-2xl p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:border-zinc-300 hover:shadow-[0_14px_30px_-14px_rgba(9,9,11,0.12)]"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-4 mb-4">
-                          <div className="w-10 h-10 rounded-xl bg-[#E6F4EF] border border-[#01875F]/15 flex items-center justify-center text-[#01875F]">
-                            <ServiceIcon className="w-5 h-5" />
-                          </div>
-                          <span className="text-xs font-mono font-semibold text-zinc-400 tabular-nums">
-                            {service.index}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-[17px] sm:text-lg font-bold text-zinc-950 tracking-tight leading-[1.35]">
-                          {service.title}
-                        </h3>
-                        <p className="mt-2.5 text-sm text-zinc-600 leading-[1.6]">
-                          {service.summary}
-                        </p>
-                      </div>
+                {DEVELOPER_SERVICES.map((service) => (
+                  <article
+                    key={service.index}
+                    className="group bg-white border border-zinc-200/90 rounded-2xl p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:border-zinc-300 hover:shadow-[0_14px_30px_-14px_rgba(9,9,11,0.12)]"
+                  >
+                    <div>
+                      <h3 className="font-display text-[17px] sm:text-lg font-bold text-zinc-950 tracking-tight leading-[1.35]">
+                        {service.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-zinc-600 leading-[1.6]">
+                        {service.summary}
+                      </p>
+                    </div>
 
-                      <div className="pt-4 border-t border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <p className="text-xs text-zinc-500">{service.deliverables}</p>
-                        <button
-                          type="button"
-                          onClick={() => handleRequestService(service)}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors whitespace-nowrap cursor-pointer shrink-0"
-                        >
-                          <span>Pesan Layanan</span>
-                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-
-              {/* Clean Architectural Tech Stack Line */}
-              <div className="mt-10 pt-7 border-t border-zinc-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
-                <span className="font-mono font-semibold text-zinc-500 uppercase tracking-wider">
-                  Teknologi yang Digunakan
-                </span>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-zinc-700 font-medium">
-                  {TECH_STACK_ITEMS.map((tech, idx) => (
-                    <span key={tech} className="inline-flex items-center gap-2.5">
-                      <span>{tech}</span>
-                      {idx < TECH_STACK_ITEMS.length - 1 && (
-                        <span className="text-zinc-300" aria-hidden="true">
-                          ·
-                        </span>
-                      )}
-                    </span>
-                  ))}
-                </div>
+                    <div className="pt-4 border-t border-zinc-100 flex items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => handleRequestService(service)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors whitespace-nowrap cursor-pointer shrink-0"
+                      >
+                        <span>Tanya Layanan Ini</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </button>
+                    </div>
+                  </article>
+                ))}
               </div>
             </section>
 
@@ -1077,13 +1022,13 @@ function StudioWebsiteContent() {
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
-                    Bukti Karya & Portofolio Google Play
+                    Aplikasi di Google Play
                   </p>
                   <h2 className="font-display text-2xl sm:text-[2rem] font-bold text-zinc-950 tracking-[-0.02em] leading-[1.2] text-balance">
-                    {OFFICIAL_APPS.length} aplikasi aktif yang saya bangun dari nol.
+                    {OFFICIAL_APPS.length} aplikasi sederhana yang lahir dari kebutuhan sehari-hari.
                   </h2>
                   <p className="mt-3 text-[15px] text-zinc-600 leading-relaxed">
-                    Setiap aplikasi berikut dirancang, dikembangkan, dan dirilis ke Google Play Store—menjadi standar kualitas kode serta antarmuka untuk proyek website maupun aplikasi Anda.
+                    Mulai dari urusan kas RT, kocokan arisan, catatan barang rumah, cek komposisi jajanan kemasan, sampai layar browser penuh—semuanya bisa dicoba gratis di Google Play.
                   </p>
                 </div>
 
@@ -1164,7 +1109,7 @@ function StudioWebsiteContent() {
                       <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
                         <div>
                           <div className="flex items-center gap-2 text-xs text-gray-500 mb-3.5">
-                            <span className="font-semibold text-[#01875F]">Aplikasi Unggulan</span>
+                            <span className="font-semibold text-[#01875F]">Fokus Komunitas</span>
                             <span aria-hidden="true">·</span>
                             <span>{flagshipApp.category}</span>
                             <span aria-hidden="true">·</span>
@@ -1224,22 +1169,6 @@ function StudioWebsiteContent() {
                             >
                               Lihat Halaman
                             </a>
-                            <a
-                              href={`/privacy/${
-                                getPrivacyPolicyByPackageId(flagshipApp.packageId)?.slug ||
-                                flagshipApp.slug
-                              }`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                openPrivacyPolicy(
-                                  getPrivacyPolicyByPackageId(flagshipApp.packageId)?.slug ||
-                                    flagshipApp.slug
-                                );
-                              }}
-                              className="text-xs font-semibold text-gray-500 hover:text-[#01875F] transition-colors whitespace-nowrap"
-                            >
-                              Kebijakan Privasi
-                            </a>
                           </div>
                         </div>
                       </div>
@@ -1294,33 +1223,7 @@ function StudioWebsiteContent() {
                           </div>
                         </a>
 
-                        <div className="px-5 sm:px-6 py-3.5 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-between gap-4">
-                          <div className="flex items-center gap-4">
-                            <a
-                              href={`/apps/${item.slug}`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                openAppPage(item.slug);
-                              }}
-                              className="text-xs font-semibold text-gray-700 hover:text-gray-950 transition-colors"
-                            >
-                              Lihat Halaman
-                            </a>
-                            <a
-                              href={`/privacy/${
-                                getPrivacyPolicyByPackageId(item.packageId)?.slug || item.slug
-                              }`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                openPrivacyPolicy(
-                                  getPrivacyPolicyByPackageId(item.packageId)?.slug || item.slug
-                                );
-                              }}
-                              className="text-xs font-medium text-gray-500 hover:text-[#01875F] transition-colors"
-                            >
-                              Privasi
-                            </a>
-                          </div>
+                        <div className="px-5 sm:px-6 py-3.5 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-end gap-4">
                           <a
                             href={item.playStoreUrl}
                             target="_blank"
@@ -1339,28 +1242,18 @@ function StudioWebsiteContent() {
 
               {/* Subsection 3B: Web Design Portfolio Showcase (Archived Works) */}
               <div id="portofolio-web" className="mt-14 pt-12 border-t border-gray-200">
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div className="mb-8">
                   <div className="max-w-2xl">
                     <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
-                      Portofolio Desain Website
+                      Arsip Rancangan Web
                     </p>
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-gray-950 tracking-[-0.015em] leading-[1.25] text-balance">
-                      {WEB_PORTFOLIO_PROJECTS.length} rancangan website untuk sektor konsultan, kecantikan, dan lingkungan.
+                      {WEB_PORTFOLIO_PROJECTS.length} contoh tampilan website dari proyek sebelumnya.
                     </h3>
                     <p className="mt-2.5 text-sm text-gray-600 leading-relaxed">
-                      Domain lama proyek-proyek ini sudah tidak aktif; seluruh desain didokumentasikan sebagai studi kasus arsip yang bisa Anda buka detailnya.
+                      Domain aslinya memang sudah tidak aktif lagi, tapi tampilannya masih disimpan di sini siapa tahu bisa jadi gambaran gaya desain buat Anda.
                     </p>
                   </div>
-
-                  <a
-                    href={INSTAGRAM_PORTFOLIO_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-700 hover:text-[#01875F] transition-colors whitespace-nowrap"
-                  >
-                    <span>Arsip di Instagram (@plugtheair)</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -1403,23 +1296,13 @@ function StudioWebsiteContent() {
                         </div>
                       </a>
 
-                      <div className="px-5 sm:px-6 py-3.5 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-between gap-4">
-                        <a
-                          href={`/web/${project.slug}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            openWebPage(project.slug);
-                          }}
-                          className="text-xs font-semibold text-gray-700 hover:text-gray-950 transition-colors"
-                        >
-                          Lihat Studi Kasus
-                        </a>
+                      <div className="px-5 sm:px-6 py-3.5 bg-[#FAFAFA] border-t border-gray-200 flex items-center justify-end">
                         <button
                           type="button"
                           onClick={() => handleRequestSimilarWeb(project)}
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors cursor-pointer"
                         >
-                          <span>Pesan Serupa</span>
+                          <span>Tanya Model Ini</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -1433,7 +1316,7 @@ function StudioWebsiteContent() {
             {/* Section 3B: Blog & Artikel Santai (SEO Editorial Showcase) */}
             <section id="blog" className="bg-[#FAFAFA] border-t border-zinc-200">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div className="mb-8">
                   <div className="max-w-2xl">
                     <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
                       Blog & Cerita
@@ -1445,18 +1328,6 @@ function StudioWebsiteContent() {
                       Dari cerita di balik aplikasi, ekonomi warga, dan desain website hingga obrolan soal kas lingkungan, pendidikan digital, dan kebiasaan sehat keluarga.
                     </p>
                   </div>
-
-                  <a
-                    href="/blog"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openBlogPage();
-                    }}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#01875F] hover:text-[#016E4D] transition-colors whitespace-nowrap"
-                  >
-                    <span>Lihat Semua {BLOG_POSTS.length} Artikel</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
                 </div>
 
                 {/* Tag Filter Bar */}
@@ -1601,14 +1472,14 @@ function StudioWebsiteContent() {
                         />
                       </div>
                       <p className="text-xs font-medium text-[#34D399] tracking-wide">
-                        Tentang Saya · Siuplug Dev
+                        Sedikit Tentang Pembuatnya
                       </p>
                     </div>
                     <h2 className="font-display text-2xl sm:text-[2rem] font-bold tracking-[-0.02em] leading-[1.2] text-balance">
-                      Developer independen yang membangun produk sendiri sekaligus solusi digital untuk klien.
+                      Lebih suka bikin alat sederhana yang benar-benar kepakai daripada fitur yang terlalu ramai.
                     </h2>
                     <p className="text-[15px] text-gray-300 leading-relaxed tracking-[0.01em]">
-                      Di balik Siuplug Dev, saya mengerjakan perancangan, pengembangan, hingga perilisan berbagai produk digital—mulai dari aplikasi komunitas Kelola, kocokan arisan di Arisan, inventaris keluarga Tory, pemindai nutrisi IniApa, hingga Fullscreen Browser. Pengalaman membangun produk nyata itulah yang kini saya tawarkan untuk membantu Anda membuat website, sistem web, dan aplikasi Android yang andal.
+                      Kebanyakan aplikasi di sini awalnya berangkat dari kebutuhan sekitar kita—seperti mencatat iuran warga di Kelola, kocokan di Arisan, daftar barang rumah di Tory, ngecek kemasan makanan di IniApa, sampai layar penuh di Fullscreen Browser. Kebiasaan yang sama saya bawa saat bantu ngerjain web atau aplikasi untuk orang lain: ringkas, jelas, dan nggak bikin pusing pemakainya.
                     </p>
 
                     <div className="pt-3 flex flex-wrap items-center gap-6">
@@ -1620,7 +1491,7 @@ function StudioWebsiteContent() {
                         }}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-[#34D399] hover:text-white transition-colors"
                       >
-                        <span>Ajukan Diskusi Proyek</span>
+                        <span>Kirim Pesan</span>
                         <ArrowRight className="w-4 h-4" />
                       </a>
                       <a
@@ -1629,7 +1500,7 @@ function StudioWebsiteContent() {
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 hover:text-white transition-colors"
                       >
-                        <span>Portofolio Google Play</span>
+                        <span>Lihat di Google Play</span>
                         <ArrowUpRight className="w-4 h-4" />
                       </a>
                     </div>
@@ -1658,25 +1529,42 @@ function StudioWebsiteContent() {
             </section>
 
             {/* Section 5: Static Project Inquiry & Support Section */}
-            <section id="kontak" className="bg-white border-t border-gray-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <section
+              id="kontak"
+              className="relative overflow-hidden bg-gradient-to-b from-zinc-50/80 via-white to-zinc-100/75 border-t border-zinc-200/80"
+            >
+              {/* Subtle ambient refraction backdrop for frosted liquid glass */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-arch-grid opacity-55 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-16 right-[12%] w-96 h-96 rounded-full bg-emerald-500/[0.09] blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 right-[32%] w-80 h-80 rounded-full bg-teal-400/[0.08] blur-3xl"
+              />
+
+              <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
                   <div className="lg:col-span-5 space-y-6">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#01875F] mb-2">
-                        Mulai Proyek & Kontak
+                        Kontak
                       </p>
                       <h2 className="font-display text-2xl sm:text-[2rem] font-bold text-gray-950 tracking-[-0.02em] leading-[1.2] text-balance">
-                        Ingin membuat website, aplikasi Android, atau kirim masukan produk?
+                        Mau tanya-tanya soal web, aplikasi, atau kasih masukan?
                       </h2>
                       <p className="mt-4 text-[15px] text-gray-600 leading-relaxed">
-                        Ceritakan kebutuhan website, dasbor kustom, aplikasi Android Anda, maupun saran terkait produk Siuplug Dev. Pesan akan langsung disiapkan ke email developer resmi di bawah ini.
+                        Nggak harus sudah punya konsep matang. Cerita saja dulu keperluannya apa, atau kirim saran soal aplikasi yang pernah Anda coba. Pesannya bakal langsung disiapkan ke email di bawah ini.
                       </p>
                     </div>
 
-                    <dl className="pt-6 border-t border-gray-200 space-y-4 text-sm">
+                    <dl className="pt-6 border-t border-zinc-200/80 space-y-4 text-sm">
                       <div>
-                        <dt className="text-xs text-gray-500">Email Resmi Pengembang</dt>
+                        <dt className="text-xs text-gray-500">Email</dt>
                         <dd className="mt-1 flex flex-wrap items-center gap-3">
                           <a
                             href={`mailto:${STUDIO_CONTACT_EMAIL}`}
@@ -1688,7 +1576,7 @@ function StudioWebsiteContent() {
                           <button
                             type="button"
                             onClick={handleCopyEmail}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-gray-950 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/60 backdrop-blur-md border border-zinc-200/80 text-xs font-medium text-gray-600 hover:text-gray-950 hover:bg-white/90 transition-all cursor-pointer"
                           >
                             {emailCopied ? (
                               <>
@@ -1738,13 +1626,18 @@ function StudioWebsiteContent() {
                   <div className="lg:col-span-7">
                     <form
                       onSubmit={handleInquirySubmit}
-                      className="bg-zinc-50/80 backdrop-blur-md border border-zinc-200/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_32px_-20px_rgba(9,9,11,0.08)] rounded-2xl p-6 sm:p-8 space-y-5"
+                      className="relative rounded-2xl bg-white/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/85 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_24px_60px_-24px_rgba(9,9,11,0.15)] p-6 sm:p-8 space-y-5"
                     >
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
+                      />
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label
                             htmlFor="senderName"
-                            className="block text-xs font-semibold text-gray-700 mb-1.5"
+                            className="block text-xs font-semibold text-zinc-700 mb-1.5"
                           >
                             Nama Anda
                           </label>
@@ -1757,7 +1650,7 @@ function StudioWebsiteContent() {
                             }
                             maxLength={80}
                             placeholder="Nama lengkap"
-                            className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-950 focus:border-[#01875F] focus:outline-none focus:ring-2 focus:ring-[#01875F]/20"
+                            className="w-full rounded-xl border border-zinc-900/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 focus:bg-white/85 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
                             required
                           />
                         </div>
@@ -1765,7 +1658,7 @@ function StudioWebsiteContent() {
                         <div>
                           <label
                             htmlFor="senderEmail"
-                            className="block text-xs font-semibold text-gray-700 mb-1.5"
+                            className="block text-xs font-semibold text-zinc-700 mb-1.5"
                           >
                             Alamat Email
                           </label>
@@ -1778,7 +1671,7 @@ function StudioWebsiteContent() {
                             }
                             maxLength={254}
                             placeholder="nama@email.com"
-                            className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-950 focus:border-[#01875F] focus:outline-none focus:ring-2 focus:ring-[#01875F]/20"
+                            className="w-full rounded-xl border border-zinc-900/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 focus:bg-white/85 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
                             required
                           />
                         </div>
@@ -1786,60 +1679,58 @@ function StudioWebsiteContent() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label
-                            htmlFor="inquiryTopic"
-                            className="block text-xs font-semibold text-gray-700 mb-1.5"
+                          <span
+                            id="inquiryTopicLabel"
+                            className="block text-xs font-semibold text-zinc-700 mb-1.5"
                           >
                             Topik
-                          </label>
-                          <select
+                          </span>
+                          <GlassSelect
                             id="inquiryTopic"
+                            labelId="inquiryTopicLabel"
                             value={inquiryForm.topic}
-                            onChange={(e) =>
+                            options={INQUIRY_TOPICS.map((topic) => ({
+                              value: topic,
+                              label: topic,
+                            }))}
+                            onChange={(nextValue) =>
                               setInquiryForm((p) => ({
                                 ...p,
-                                topic: e.target.value as InquiryTopic,
+                                topic: nextValue as InquiryTopic,
                               }))
                             }
-                            className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-950 focus:border-[#01875F] focus:outline-none focus:ring-2 focus:ring-[#01875F]/20"
-                          >
-                            {INQUIRY_TOPICS.map((topic) => (
-                              <option key={topic} value={topic}>
-                                {topic}
-                              </option>
-                            ))}
-                          </select>
+                          />
                         </div>
 
                         <div>
-                          <label
-                            htmlFor="inquiryApp"
-                            className="block text-xs font-semibold text-gray-700 mb-1.5"
+                          <span
+                            id="inquiryAppLabel"
+                            className="block text-xs font-semibold text-zinc-700 mb-1.5"
                           >
                             Produk / Referensi Terkait (Opsional)
-                          </label>
-                          <select
+                          </span>
+                          <GlassSelect
                             id="inquiryApp"
+                            labelId="inquiryAppLabel"
                             value={inquiryForm.appName}
-                            onChange={(e) =>
-                              setInquiryForm((p) => ({ ...p, appName: e.target.value }))
+                            options={[
+                              { value: '', label: 'Proyek Baru / Umum' },
+                              ...OFFICIAL_APPS.map((app) => ({
+                                value: app.title,
+                                label: app.title,
+                              })),
+                            ]}
+                            onChange={(nextValue) =>
+                              setInquiryForm((p) => ({ ...p, appName: nextValue }))
                             }
-                            className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-950 focus:border-[#01875F] focus:outline-none focus:ring-2 focus:ring-[#01875F]/20"
-                          >
-                            <option value="">Proyek Baru / Umum</option>
-                            {OFFICIAL_APPS.map((app) => (
-                              <option key={app.id} value={app.title}>
-                                {app.title}
-                              </option>
-                            ))}
-                          </select>
+                          />
                         </div>
                       </div>
 
                       <div>
                         <label
                           htmlFor="inquiryMessage"
-                          className="block text-xs font-semibold text-gray-700 mb-1.5"
+                          className="block text-xs font-semibold text-zinc-700 mb-1.5"
                         >
                           Detail Kebutuhan atau Pesan
                         </label>
@@ -1852,19 +1743,19 @@ function StudioWebsiteContent() {
                           maxLength={1500}
                           rows={4}
                           placeholder="Ceritakan website atau aplikasi yang ingin dibuat, target kebutuhan Anda, atau masukan terkait aplikasi Siuplug Dev..."
-                          className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-950 focus:border-[#01875F] focus:outline-none focus:ring-2 focus:ring-[#01875F]/20"
+                          className="w-full rounded-xl border border-zinc-900/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 focus:bg-white/85 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
                           required
                         />
                       </div>
 
                       {inquiryError && (
-                        <div className="rounded-lg px-4 py-3 text-sm border bg-red-50 border-red-200 text-red-800">
+                        <div className="rounded-xl px-4 py-3 text-sm border bg-red-50/85 backdrop-blur-md border-red-200/80 text-red-800">
                           {inquiryError}
                         </div>
                       )}
 
                       {composedMail && (
-                        <div className="rounded-xl px-4 py-3.5 text-sm border bg-[#E6F4EF] border-[#01875F]/25 text-[#016E4D] space-y-2.5">
+                        <div className="rounded-xl px-4 py-3.5 text-sm border bg-[#E6F4EF]/80 backdrop-blur-md border-[#01875F]/25 text-[#016E4D] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
                           <div className="flex items-start gap-2.5">
                             <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                             <span>
@@ -1876,7 +1767,7 @@ function StudioWebsiteContent() {
                           <div className="flex flex-wrap items-center gap-2.5 pl-6">
                             <a
                               href={composedMail.mailtoHref}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#01875F] rounded-md hover:bg-[#016E4D] transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#01875F] rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] hover:bg-[#016E4D] transition-colors"
                             >
                               <Mail className="w-3.5 h-3.5" />
                               <span>Buka Aplikasi Email</span>
@@ -1884,7 +1775,7 @@ function StudioWebsiteContent() {
                             <button
                               type="button"
                               onClick={handleCopyDraft}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 bg-white/75 backdrop-blur-md border border-zinc-200/90 rounded-lg hover:bg-white transition-colors cursor-pointer"
                             >
                               {draftCopied ? (
                                 <>
@@ -1903,12 +1794,12 @@ function StudioWebsiteContent() {
                       )}
 
                       <div className="flex items-center justify-between gap-4 pt-1">
-                        <span className="text-xs text-gray-500 tabular-nums">
+                        <span className="text-xs text-zinc-500 tabular-nums">
                           {inquiryForm.message.length}/1500 karakter
                         </span>
                         <button
                           type="submit"
-                          className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-[#01875F] rounded-lg hover:bg-[#016E4D] transition-colors cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-[#01875F] rounded-xl shadow-[0_10px_24px_-6px_rgba(1,135,95,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-[#016E4D] transition-all cursor-pointer whitespace-nowrap"
                         >
                           <Mail className="w-4 h-4" />
                           <span>Kirim via Email</span>

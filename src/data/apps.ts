@@ -247,34 +247,34 @@ export type InquiryTopic = (typeof INQUIRY_TOPICS)[number];
 export const DEVELOPER_SERVICES: DeveloperService[] = [
   {
     index: '01.',
-    title: 'Pembuatan Website & Landing Page',
+    title: 'Website Usaha & Halaman Profil',
     summary:
-      'Website profil usaha, portofolio profesional, halaman produk, dan situs resmi yang cepat, responsif di semua ukuran layar, serta siap diindeks mesin pencari.',
-    deliverables: 'Desain UI/UX · Frontend React/Vite · SEO & Performa · Hosting & Domain',
+      'Situs profil usaha, halaman produk, atau blog sederhana yang nyaman dibuka dari layar HP dan mudah dicari lewat Google.',
+    deliverables: 'Tampilan Rapi · Ramah HP · Siap Dicari di Google',
     inquiryTopic: 'Pembuatan Website',
   },
   {
     index: '02.',
-    title: 'Aplikasi Web & Dasbor Manajemen',
+    title: 'Web Catatan & Dasbor Sederhana',
     summary:
-      'Sistem berbasis web seperti dasbor admin, pencatatan kas & iuran, inventaris barang, formulir digital, hingga integrasi database real-time sesuai alur kerja tim Anda.',
-    deliverables: 'Arsitektur Frontend · Database & Auth · Kontrol Akses · Deploy Otomatis',
+      'Alat bantu berbasis browser untuk mencatat kas, stok barang, formulir masuk, atau rekap kegiatan harian biar nggak tercecer.',
+    deliverables: 'Alur Sesuai Kebiasaan · Database Cloud · Praktis Dipakai Tim',
     inquiryTopic: 'Sistem Web & Dasbor Kustom',
   },
   {
     index: '03.',
-    title: 'Pengembangan Aplikasi Android',
+    title: 'Aplikasi Android',
     summary:
-      'Membangun aplikasi Android dari nol hingga siap rilis di Google Play Store—mulai dari aplikasi utilitas harian, komunitas, hingga produk yang terhubung ke cloud.',
-    deliverables: 'Antarmuka Mobile · Offline-First / Cloud Sync · Integrasi AdMob · Rilis Play Store',
+      'Membuat aplikasi Android yang ringan dan langsung terpakai—dari utilitas harian, catatan komunitas, sampai yang siap rilis di Google Play.',
+    deliverables: 'Ringan di HP · Jalan Offline / Online · Siap Google Play',
     inquiryTopic: 'Pembuatan Aplikasi Android',
   },
   {
     index: '04.',
-    title: 'Perbaikan, Optimasi & Pemeliharaan',
+    title: 'Rapikan Situs atau Aplikasi Lama',
     summary:
-      'Merapikan situs atau aplikasi yang sudah berjalan: perbaikan bug, peningkatan tampilan mobile, audit keamanan aturan database, hingga setup CI/CD GitHub ke Firebase.',
-    deliverables: 'Audit Kode · Perbaikan UI/UX · Optimasi Kecepatan · Dukungan Berkelanjutan',
+      'Sudah punya website atau aplikasi tapi terasa berat, berantakan di HP, atau ada bagian yang macet? Bisa dibantu cek dan rapikan pelan-pelan.',
+    deliverables: 'Cek Masalah · Rapikan Tampilan · Tambah Fitur Baru',
     inquiryTopic: 'Sistem Web & Dasbor Kustom',
   },
 ];

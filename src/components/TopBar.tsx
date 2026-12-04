@@ -90,7 +90,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
             }}
             className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#01875F] rounded-lg shadow-xs hover:bg-[#016E4D] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] focus-visible:ring-offset-2"
           >
-            <span>Mulai Proyek</span>
+            <span>Kirim Pesan</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
 
