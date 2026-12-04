@@ -43,3 +43,12 @@
   background-image: radial-gradient(rgba(9, 9, 11, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

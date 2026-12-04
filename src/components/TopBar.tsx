@@ -88,7 +88,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
               e.preventDefault();
               handleNavClick('kontak');
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#01875F] rounded-lg shadow-xs hover:bg-[#016E4D] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#01875F] rounded-xl shadow-[0_8px_18px_-6px_rgba(1,135,95,0.42),inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-[#016E4D] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F] focus-visible:ring-offset-2"
           >
             <span>Kirim Pesan</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -100,7 +100,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className="md:hidden w-11 h-11 rounded-lg inline-flex items-center justify-center text-gray-700 hover:text-gray-950 hover:bg-gray-100 transition-colors cursor-pointer"
+            className="md:hidden w-11 h-11 rounded-xl inline-flex items-center justify-center text-zinc-700 hover:text-zinc-950 hover:bg-white/70 transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

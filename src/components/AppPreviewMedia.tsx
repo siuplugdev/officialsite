@@ -56,7 +56,7 @@ export function AppPreviewMedia({ app, className = '' }: AppPreviewMediaProps) {
 
 interface AppIconBadgeProps {
   app: AppListing;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
 export function AppIconBadge({ app, size = 'md' }: AppIconBadgeProps) {
@@ -64,9 +64,11 @@ export function AppIconBadge({ app, size = 'md' }: AppIconBadgeProps) {
   const sizeClass =
     size === 'sm'
       ? 'w-9 h-9 rounded-lg'
-      : size === 'lg'
-        ? 'w-12 h-12 rounded-xl'
-        : 'w-10 h-10 rounded-xl';
+      : size === 'xl'
+        ? 'w-14 h-14 rounded-2xl'
+        : size === 'lg'
+          ? 'w-12 h-12 rounded-xl'
+          : 'w-10 h-10 rounded-xl';
 
   if (media.iconUrl) {
     return (
