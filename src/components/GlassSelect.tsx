@@ -55,9 +55,9 @@ export function GlassSelect({ id, labelId, value, options, onChange }: GlassSele
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-zinc-950 bg-white/60 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 transition-all flex items-center justify-between gap-2 text-left cursor-pointer focus:outline-none ${
+        className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-zinc-950 bg-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/90 transition-all flex items-center justify-between gap-2 text-left cursor-pointer focus:outline-none ${
           open
-            ? 'bg-white/85 border-[#01875F]/50 ring-4 ring-[#01875F]/12'
+            ? 'bg-white/95 border-[#01875F]/50 ring-4 ring-[#01875F]/12'
             : 'border-zinc-900/10'
         }`}
       >
@@ -73,7 +73,7 @@ export function GlassSelect({ id, labelId, value, options, onChange }: GlassSele
         <div
           role="listbox"
           aria-labelledby={labelId}
-          className="absolute left-0 right-0 z-30 mt-2 rounded-xl bg-white/75 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.08] shadow-[0_20px_50px_-12px_rgba(9,9,11,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] p-1.5 max-h-64 overflow-auto"
+          className="absolute left-0 right-0 z-30 mt-2 rounded-xl bg-white/90 backdrop-blur-md border border-white/95 ring-1 ring-zinc-900/[0.08] shadow-[0_20px_50px_-12px_rgba(9,9,11,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] p-1.5 max-h-64 overflow-auto"
         >
           {options.map((opt) => {
             const isSelected = opt.value === value;

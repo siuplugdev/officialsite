@@ -857,28 +857,16 @@ function StudioWebsiteContent() {
             {/* Section 1: Architectural Developer Portfolio & Storefront Hero */}
             <section
               id="beranda"
-              className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EEF7F4] border-b border-zinc-200/80"
+              className="relative overflow-hidden bg-glass-ambient border-b border-zinc-200/80"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-arch-grid opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -left-16 w-[420px] h-[420px] rounded-full bg-teal-400/[0.16] blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-12 right-[12%] w-80 h-80 rounded-full bg-sky-300/[0.14] blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-20 -right-10 w-[440px] h-[440px] rounded-full bg-emerald-500/[0.16] blur-3xl"
+                className="pointer-events-none absolute inset-0 bg-arch-grid opacity-65 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
               />
               <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-11 lg:py-16">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center">
                   <div className="md:col-span-6 flex flex-col justify-center">
-                    <div className="inline-flex self-start items-center gap-2.5 mb-3.5 md:mb-4 lg:mb-5 px-2.5 py-1 rounded-full bg-white/60 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_-6px_rgba(9,9,11,0.1)]">
+                    <div className="inline-flex self-start items-center gap-2.5 mb-3.5 md:mb-4 lg:mb-5 px-2.5 py-1 rounded-full bg-white/75 border border-white/95 ring-1 ring-zinc-900/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_-6px_rgba(9,9,11,0.1)]">
                       <div className="w-6 h-6 rounded-full overflow-hidden border border-white bg-white shrink-0 shadow-xs">
                         <AppImage
                           src={DEV_LOGO_PATH}
@@ -916,7 +904,7 @@ function StudioWebsiteContent() {
                         href={PLAY_STORE_DEVELOPER_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-zinc-700 bg-white/55 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_-6px_rgba(9,9,11,0.1)] hover:bg-white/80 hover:text-zinc-950 transition-all whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-zinc-700 bg-white/75 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_-6px_rgba(9,9,11,0.1)] hover:bg-white hover:text-zinc-950 transition-all whitespace-nowrap"
                       >
                         <span>Google Play</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -926,9 +914,9 @@ function StudioWebsiteContent() {
 
                   {/* Minimalist Browser-Framed Liquid Glass Studio Showcase */}
                   <div className="md:col-span-6">
-                    <div className="relative max-w-[540px] md:ml-auto w-full rounded-2xl border border-white/90 ring-1 ring-zinc-900/[0.06] bg-white/52 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_26px_64px_-24px_rgba(9,9,11,0.2)] overflow-hidden p-1.5">
-                      <div className="rounded-[14px] overflow-hidden border border-white/80 bg-white/50">
-                        <div className="h-9 px-4 bg-white/65 backdrop-blur-xl border-b border-white/70 flex items-center justify-between gap-4">
+                    <div className="relative max-w-[540px] md:ml-auto w-full rounded-2xl border border-white/95 ring-1 ring-zinc-900/[0.06] bg-white/65 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_26px_64px_-24px_rgba(9,9,11,0.2)] overflow-hidden p-1.5">
+                      <div className="rounded-[14px] overflow-hidden border border-white/85 bg-white/70">
+                        <div className="h-9 px-4 bg-white/80 border-b border-white/75 flex items-center justify-between gap-4">
                           <div className="flex items-center gap-1.5" aria-hidden="true">
                             <span className="w-2.5 h-2.5 rounded-full bg-zinc-300/80" />
                             <span className="w-2.5 h-2.5 rounded-full bg-zinc-300/80" />
@@ -956,28 +944,28 @@ function StudioWebsiteContent() {
 
                 {/* Full-Width 4-Column Liquid Glass Facts Strip */}
                 <div className="mt-7 md:mt-9 lg:mt-10 grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 lg:gap-4">
-                  <div className="relative rounded-2xl bg-white/52 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(9,9,11,0.16)] p-3.5 md:p-4 lg:p-5">
+                  <div className="relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(9,9,11,0.14)] p-3.5 md:p-4 lg:p-5">
                     <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
                     <div className="font-display text-base md:text-lg lg:text-xl font-bold text-zinc-950 tracking-tight">
                       Web & Android
                     </div>
                     <div className="text-[11px] sm:text-xs text-zinc-600 mt-0.5 sm:mt-1">Fokus Pengerjaan</div>
                   </div>
-                  <div className="relative rounded-2xl bg-white/52 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(9,9,11,0.16)] p-3.5 md:p-4 lg:p-5">
+                  <div className="relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(9,9,11,0.14)] p-3.5 md:p-4 lg:p-5">
                     <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
                     <div className="font-display text-base md:text-lg lg:text-xl font-bold text-zinc-950 tracking-tight tabular-nums">
                       {OFFICIAL_APPS.length} Aplikasi
                     </div>
                     <div className="text-[11px] sm:text-xs text-zinc-600 mt-0.5 sm:mt-1">Tersedia di Google Play</div>
                   </div>
-                  <div className="relative rounded-2xl bg-white/52 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(9,9,11,0.16)] p-3.5 md:p-4 lg:p-5">
+                  <div className="relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(9,9,11,0.14)] p-3.5 md:p-4 lg:p-5">
                     <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
                     <div className="font-display text-base md:text-lg lg:text-xl font-bold text-zinc-950 tracking-tight tabular-nums">
                       {WEB_PORTFOLIO_PROJECTS.length} Arsip Web
                     </div>
                     <div className="text-[11px] sm:text-xs text-zinc-600 mt-0.5 sm:mt-1">Contoh Rancangan Situs</div>
                   </div>
-                  <div className="relative rounded-2xl bg-white/52 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(9,9,11,0.16)] p-3.5 md:p-4 lg:p-5">
+                  <div className="relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(9,9,11,0.14)] p-3.5 md:p-4 lg:p-5">
                     <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
                     <div className="font-display text-base md:text-lg lg:text-xl font-bold text-zinc-950 tracking-tight">
                       Buka Obrolan
@@ -991,20 +979,8 @@ function StudioWebsiteContent() {
             {/* Section 2: Developer Services & Capabilities Bento Grid (#layanan) */}
             <section
               id="layanan"
-              className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8]"
+              className="relative overflow-hidden bg-glass-ambient"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-12 -left-16 w-[400px] h-[400px] rounded-full bg-emerald-500/[0.15] blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-72 rounded-full bg-sky-300/[0.12] blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-16 -right-12 w-[400px] h-[400px] rounded-full bg-teal-400/[0.15] blur-3xl"
-              />
 
               <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-11 md:py-14 lg:py-20">
                 <div className="mb-7 md:mb-9 lg:mb-10">
@@ -1028,7 +1004,7 @@ function StudioWebsiteContent() {
                       key={service.index}
                       type="button"
                       onClick={() => handleRequestService(service)}
-                      className="group relative text-left rounded-2xl bg-white/54 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_14px_32px_-16px_rgba(9,9,11,0.16)] p-4 sm:p-5 flex flex-col justify-between gap-3 active:scale-[0.98] transition-all cursor-pointer"
+                      className="group relative text-left rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_14px_32px_-16px_rgba(9,9,11,0.14)] p-4 sm:p-5 flex flex-col justify-between gap-3 active:scale-[0.98] transition-all cursor-pointer"
                     >
                       <div
                         aria-hidden="true"
@@ -1050,7 +1026,7 @@ function StudioWebsiteContent() {
                   {DEVELOPER_SERVICES.map((service) => (
                     <article
                       key={service.index}
-                      className="group relative rounded-2xl bg-white/54 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-18px_rgba(9,9,11,0.15)] overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/72 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.18)]"
+                      className="group relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-18px_rgba(9,9,11,0.13)] overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.16)]"
                     >
                       <div
                         aria-hidden="true"
@@ -1065,7 +1041,7 @@ function StudioWebsiteContent() {
                         </p>
                       </div>
 
-                      <div className="px-6 py-4 bg-white/35 backdrop-blur-md border-t border-white/70 flex items-center justify-between gap-3">
+                      <div className="px-6 py-4 bg-white/50 border-t border-white/80 flex items-center justify-between gap-3">
                         <button
                           type="button"
                           onClick={() => handleRequestService(service)}
@@ -1084,20 +1060,8 @@ function StudioWebsiteContent() {
             {/* Section 3: App Portfolio Showcase (#karya) */}
             <section
               id="karya"
-              className="relative overflow-hidden bg-gradient-to-b from-[#F5FAF8] via-[#FAFAFA] to-[#EFF7F4] border-t border-zinc-200/80"
+              className="relative overflow-hidden bg-glass-ambient border-t border-zinc-200/80"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-16 -right-12 w-[420px] h-[420px] rounded-full bg-emerald-500/[0.15] blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-[45%] left-[25%] w-[460px] h-80 rounded-full bg-sky-300/[0.12] blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-24 -left-16 w-[420px] h-[420px] rounded-full bg-teal-400/[0.15] blur-3xl"
-              />
 
               <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-11 md:py-14 lg:py-20">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-6 mb-6 md:mb-8 lg:mb-9">
@@ -1121,14 +1085,14 @@ function StudioWebsiteContent() {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Cari aplikasi..."
                     aria-label="Cari aplikasi Siuplug Dev"
-                    className="w-full rounded-xl border border-zinc-900/10 bg-white/65 backdrop-blur-xl backdrop-saturate-150 pl-10 pr-4 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] focus:bg-white/90 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
+                    className="w-full rounded-xl border border-zinc-900/10 bg-white/75 pl-10 pr-4 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] focus:bg-white focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
                   />
                 </div>
               </div>
 
               {/* Category Filter Segmented Control */}
               <div
-                className="flex lg:inline-flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full p-1 bg-white/60 backdrop-blur-xl border border-zinc-200/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-xl mb-7 lg:mb-10"
+                className="flex lg:inline-flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full p-1 bg-white/72 border border-zinc-200/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] rounded-xl mb-7 lg:mb-10"
                 role="tablist"
                 aria-label="Filter kategori karya"
               >
@@ -1151,7 +1115,7 @@ function StudioWebsiteContent() {
               </div>
 
               {filteredApps.length === 0 ? (
-                <div className="bg-white/75 backdrop-blur-xl border border-gray-200 rounded-xl p-10 text-center space-y-3">
+                <div className="bg-white/80 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-2xl p-10 text-center space-y-3">
                   <p className="text-sm font-semibold text-gray-950">
                     Tidak ada aplikasi yang sesuai dengan pencarian Anda.
                   </p>
@@ -1178,7 +1142,7 @@ function StudioWebsiteContent() {
                           e.preventDefault();
                           openAppPage(item.slug);
                         }}
-                        className="group relative rounded-2xl bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.16)] p-3 sm:p-4 flex flex-col items-center justify-start gap-2 sm:gap-2.5 text-center active:scale-[0.97] hover:bg-white/80 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F]"
+                        className="group relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.14)] p-3 sm:p-4 flex flex-col items-center justify-start gap-2 sm:gap-2.5 text-center active:scale-[0.97] hover:bg-white/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F]"
                       >
                         <AppIconBadge app={item} size="xl" />
                         <span className="font-display text-[11px] sm:text-xs font-semibold text-zinc-900 leading-tight line-clamp-2">
@@ -1191,7 +1155,7 @@ function StudioWebsiteContent() {
               <div className="hidden lg:block space-y-8">
                   {/* Asymmetric Flagship Liquid Glass Feature Card */}
                   {flagshipApp && (
-                    <article className="relative bg-white/54 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.16)] rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+                    <article className="relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.14)] rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent z-10"
@@ -1202,7 +1166,7 @@ function StudioWebsiteContent() {
                           e.preventDefault();
                           openAppPage(flagshipApp.slug);
                         }}
-                        className="lg:col-span-6 h-full bg-white/40 text-left cursor-pointer group overflow-hidden block border-r border-white/60"
+                        className="lg:col-span-6 h-full bg-white/50 text-left cursor-pointer group overflow-hidden block border-r border-white/70"
                       >
                         <div className="aspect-[16/10] w-full h-full overflow-hidden">
                           <AppPreviewMedia
@@ -1246,7 +1210,7 @@ function StudioWebsiteContent() {
                           </p>
                         </div>
 
-                        <div className="pt-5 border-t border-white/70 space-y-4">
+                        <div className="pt-5 border-t border-white/80 space-y-4">
                           <div className="flex items-center gap-3 text-xs text-zinc-500 font-mono tabular-nums">
                             <span>v{flagshipApp.version}</span>
                             <span aria-hidden="true">·</span>
@@ -1271,7 +1235,7 @@ function StudioWebsiteContent() {
                                 e.preventDefault();
                                 openAppPage(flagshipApp.slug);
                               }}
-                              className="px-4 py-2.5 text-sm font-semibold text-zinc-700 bg-white/60 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white/85 transition-all whitespace-nowrap"
+                              className="px-4 py-2.5 text-sm font-semibold text-zinc-700 bg-white/75 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white transition-all whitespace-nowrap"
                             >
                               Lihat Halaman
                             </a>
@@ -1290,7 +1254,7 @@ function StudioWebsiteContent() {
                     {gridApps.map((item) => (
                       <article
                         key={item.id}
-                        className="group relative bg-white/54 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_40px_-18px_rgba(9,9,11,0.14)] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/74 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.16)]"
+                        className="group relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_40px_-18px_rgba(9,9,11,0.13)] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.16)]"
                       >
                         <div
                           aria-hidden="true"
@@ -1304,7 +1268,7 @@ function StudioWebsiteContent() {
                           }}
                           className="text-left flex-1 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01875F]"
                         >
-                          <div className="aspect-[16/9] max-h-[250px] w-full overflow-hidden bg-white/40 border-b border-white/70">
+                          <div className="aspect-[16/9] max-h-[250px] w-full overflow-hidden bg-white/50 border-b border-white/80">
                             <AppPreviewMedia
                               app={item}
                               className="transition-transform duration-300 group-hover:scale-[1.02]"
@@ -1333,7 +1297,7 @@ function StudioWebsiteContent() {
                           </div>
                         </a>
 
-                        <div className="px-5 sm:px-6 py-3.5 bg-white/35 backdrop-blur-md border-t border-white/70 flex items-center justify-end gap-4">
+                        <div className="px-5 sm:px-6 py-3.5 bg-white/50 border-t border-white/80 flex items-center justify-end gap-4">
                           <a
                             href={item.playStoreUrl}
                             target="_blank"
@@ -1377,7 +1341,7 @@ function StudioWebsiteContent() {
                         e.preventDefault();
                         openWebPage(project.slug);
                       }}
-                      className="group rounded-2xl bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.16)] p-2 sm:p-3 flex flex-col gap-2 active:scale-[0.97] hover:bg-white/80 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F]"
+                      className="group rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.14)] p-2 sm:p-3 flex flex-col gap-2 active:scale-[0.97] hover:bg-white/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F]"
                     >
                       <div className="aspect-square w-full overflow-hidden rounded-xl bg-zinc-100 border border-zinc-200/60">
                         <AppImage
@@ -1399,7 +1363,7 @@ function StudioWebsiteContent() {
                   {WEB_PORTFOLIO_PROJECTS.map((project) => (
                     <article
                       key={project.id}
-                      className="group relative bg-white/54 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_40px_-18px_rgba(9,9,11,0.14)] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/74 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.16)]"
+                      className="group relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_40px_-18px_rgba(9,9,11,0.13)] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.16)]"
                     >
                       <div
                         aria-hidden="true"
@@ -1413,7 +1377,7 @@ function StudioWebsiteContent() {
                         }}
                         className="flex-1 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01875F]"
                       >
-                        <div className="aspect-[4/3] w-full overflow-hidden bg-white/40 border-b border-white/70">
+                        <div className="aspect-[4/3] w-full overflow-hidden bg-white/50 border-b border-white/80">
                           <AppImage
                             src={project.screenshots[0]}
                             alt={`Pratinjau desain website ${project.title}`}
@@ -1439,7 +1403,7 @@ function StudioWebsiteContent() {
                         </div>
                       </a>
 
-                      <div className="px-5 sm:px-6 py-3.5 bg-white/35 backdrop-blur-md border-t border-white/70 flex items-center justify-end">
+                      <div className="px-5 sm:px-6 py-3.5 bg-white/50 border-t border-white/80 flex items-center justify-end">
                         <button
                           type="button"
                           onClick={() => handleRequestSimilarWeb(project)}
@@ -1459,21 +1423,8 @@ function StudioWebsiteContent() {
             {/* Section 3B: Blog & Artikel Santai (SEO Editorial Showcase) */}
             <section
               id="blog"
-              className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8] border-t border-zinc-200/80"
+              className="relative overflow-hidden bg-glass-ambient border-t border-zinc-200/80"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-20 left-[8%] w-[420px] h-[420px] rounded-full bg-emerald-500/[0.14] blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-72 rounded-full bg-sky-300/[0.11] blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-16 right-[6%] w-[420px] h-[420px] rounded-full bg-teal-400/[0.14] blur-3xl"
-              />
-
               <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-11 md:py-14 lg:py-20">
                 <div className="mb-6 md:mb-8">
                   <div className="max-w-2xl">
@@ -1507,7 +1458,7 @@ function StudioWebsiteContent() {
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                           isSelected
                             ? 'bg-[#01875F] text-white shadow-[0_6px_16px_-6px_rgba(1,135,95,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]'
-                            : 'bg-white/60 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] text-zinc-700 hover:bg-white/85 hover:text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
+                            : 'bg-white/75 border border-white/95 ring-1 ring-zinc-900/[0.06] text-zinc-700 hover:bg-white hover:text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
                         }`}
                       >
                         {tag === 'Semua' ? `Semua (${BLOG_POSTS.length})` : `#${tag}`}
@@ -1526,7 +1477,7 @@ function StudioWebsiteContent() {
                         e.preventDefault();
                         openBlogPage(post.slug);
                       }}
-                      className="group rounded-2xl bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.16)] p-2 sm:p-2.5 flex flex-col gap-2 active:scale-[0.98] hover:bg-white/80 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F]"
+                      className="group rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.14)] p-2 sm:p-2.5 flex flex-col gap-2 active:scale-[0.98] hover:bg-white/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F]"
                     >
                       <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-100 border border-white/80">
                         <AppImage
@@ -1548,7 +1499,7 @@ function StudioWebsiteContent() {
                   {homeBlogPosts.map((post) => (
                     <article
                       key={post.id}
-                      className="group relative bg-white/54 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_40px_-18px_rgba(9,9,11,0.14)] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/74 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.16)]"
+                      className="group relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_40px_-18px_rgba(9,9,11,0.13)] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.16)]"
                     >
                       <div
                         aria-hidden="true"
@@ -1562,7 +1513,7 @@ function StudioWebsiteContent() {
                         }}
                         className="flex-1 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01875F]"
                       >
-                        <div className="aspect-[16/10] w-full overflow-hidden bg-white/40 border-b border-white/70">
+                        <div className="aspect-[16/10] w-full overflow-hidden bg-white/50 border-b border-white/80">
                           <AppImage
                             src={post.coverImage}
                             alt={post.coverAlt}
@@ -1590,7 +1541,7 @@ function StudioWebsiteContent() {
                         </div>
                       </a>
 
-                      <div className="px-5 py-3.5 bg-white/35 backdrop-blur-md border-t border-white/70 flex items-center justify-between gap-3">
+                      <div className="px-5 py-3.5 bg-white/50 border-t border-white/80 flex items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2.5">
                           {post.tags.slice(0, 2).map((tag) => (
                             <button
@@ -1626,7 +1577,7 @@ function StudioWebsiteContent() {
                       e.preventDefault();
                       openBlogPage(undefined, homeBlogTag === 'Semua' ? undefined : homeBlogTag);
                     }}
-                    className="inline-flex items-center gap-2 px-5 md:px-6 py-2.5 md:py-3 text-sm font-semibold text-zinc-900 bg-white/60 backdrop-blur-2xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_10px_24px_-12px_rgba(9,9,11,0.16)] hover:bg-white/85 transition-all"
+                    className="inline-flex items-center gap-2 px-5 md:px-6 py-2.5 md:py-3 text-sm font-semibold text-zinc-900 bg-white/78 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_10px_24px_-12px_rgba(9,9,11,0.14)] hover:bg-white transition-all"
                   >
                     <span>
                       {homeBlogTag === 'Semua'
@@ -1640,18 +1591,10 @@ function StudioWebsiteContent() {
             </section>
 
             {/* Section 4: Developer Profile & Engineering Principles */}
-            <section id="tentang" className="relative overflow-hidden bg-[#0B0E11] text-white">
+            <section id="tentang" className="relative overflow-hidden bg-glass-ambient-dark text-white">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#34D399]/35 to-transparent"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 right-0 w-[440px] h-[440px] rounded-full bg-[#01875F]/18 blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-20 -left-16 w-80 h-80 rounded-full bg-teal-500/14 blur-3xl"
               />
               <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-13 lg:py-20">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 lg:gap-12 items-center">
@@ -1708,7 +1651,7 @@ function StudioWebsiteContent() {
                     {ENGINEERING_PRINCIPLES.map((item) => (
                       <div
                         key={item.index}
-                        className="relative rounded-2xl bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 ring-1 ring-inset ring-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_36px_-18px_rgba(0,0,0,0.65)] p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between gap-2"
+                        className="relative rounded-2xl bg-white/[0.07] border border-white/15 ring-1 ring-inset ring-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_36px_-18px_rgba(0,0,0,0.65)] p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between gap-2"
                       >
                         <div
                           aria-hidden="true"
@@ -1735,20 +1678,12 @@ function StudioWebsiteContent() {
             {/* Section 5: Static Project Inquiry & Support Section */}
             <section
               id="kontak"
-              className="relative overflow-hidden bg-gradient-to-br from-[#F2F9F6] via-[#FAFAFA] to-[#EEF5F7] border-t border-zinc-200/80"
+              className="relative overflow-hidden bg-glass-ambient border-t border-zinc-200/80"
             >
               {/* Subtle ambient refraction backdrop for frosted liquid glass */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-arch-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-16 right-[12%] w-[420px] h-[420px] rounded-full bg-emerald-500/[0.15] blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-24 left-[8%] lg:left-auto lg:right-[32%] w-[400px] h-[400px] rounded-full bg-teal-400/[0.14] blur-3xl"
+                className="pointer-events-none absolute inset-0 bg-arch-grid opacity-55 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
               />
 
               <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 lg:py-20">
@@ -1780,7 +1715,7 @@ function StudioWebsiteContent() {
                           <button
                             type="button"
                             onClick={handleCopyEmail}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/60 backdrop-blur-md border border-zinc-200/80 text-xs font-medium text-gray-600 hover:text-gray-950 hover:bg-white/90 transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/75 border border-zinc-200/80 text-xs font-medium text-gray-600 hover:text-gray-950 hover:bg-white transition-all cursor-pointer"
                           >
                             {emailCopied ? (
                               <>
@@ -1830,7 +1765,7 @@ function StudioWebsiteContent() {
                   <div className="md:col-span-7">
                     <form
                       onSubmit={handleInquirySubmit}
-                      className="relative rounded-2xl bg-white/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/85 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_24px_60px_-24px_rgba(9,9,11,0.15)] p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-5"
+                      className="relative rounded-2xl bg-white/68 backdrop-blur-md border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_24px_60px_-24px_rgba(9,9,11,0.15)] p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-5"
                     >
                       <div
                         aria-hidden="true"
@@ -1854,7 +1789,7 @@ function StudioWebsiteContent() {
                             }
                             maxLength={80}
                             placeholder="Nama lengkap"
-                            className="w-full rounded-xl border border-zinc-900/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 focus:bg-white/85 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
+                            className="w-full rounded-xl border border-zinc-900/10 bg-white/75 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/90 focus:bg-white focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
                             required
                           />
                         </div>
@@ -1875,7 +1810,7 @@ function StudioWebsiteContent() {
                             }
                             maxLength={254}
                             placeholder="nama@email.com"
-                            className="w-full rounded-xl border border-zinc-900/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 focus:bg-white/85 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
+                            className="w-full rounded-xl border border-zinc-900/10 bg-white/75 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/90 focus:bg-white focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
                             required
                           />
                         </div>
@@ -1947,19 +1882,19 @@ function StudioWebsiteContent() {
                           maxLength={1500}
                           rows={4}
                           placeholder="Ceritakan website atau aplikasi yang ingin dibuat, target kebutuhan Anda, atau masukan terkait aplikasi Siuplug Dev..."
-                          className="w-full rounded-xl border border-zinc-900/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 focus:bg-white/85 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
+                          className="w-full rounded-xl border border-zinc-900/10 bg-white/75 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/90 focus:bg-white focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
                           required
                         />
                       </div>
 
                       {inquiryError && (
-                        <div className="rounded-xl px-4 py-3 text-sm border bg-red-50/85 backdrop-blur-md border-red-200/80 text-red-800">
+                        <div className="rounded-xl px-4 py-3 text-sm border bg-red-50/90 border-red-200/80 text-red-800">
                           {inquiryError}
                         </div>
                       )}
 
                       {composedMail && (
-                        <div className="rounded-xl px-4 py-3.5 text-sm border bg-[#E6F4EF]/80 backdrop-blur-md border-[#01875F]/25 text-[#016E4D] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+                        <div className="rounded-xl px-4 py-3.5 text-sm border bg-[#E6F4EF]/90 border-[#01875F]/25 text-[#016E4D] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
                           <div className="flex items-start gap-2.5">
                             <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                             <span>
@@ -1979,7 +1914,7 @@ function StudioWebsiteContent() {
                             <button
                               type="button"
                               onClick={handleCopyDraft}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 bg-white/75 backdrop-blur-md border border-zinc-200/90 rounded-lg hover:bg-white transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 bg-white/85 border border-zinc-200/90 rounded-lg hover:bg-white transition-colors cursor-pointer"
                             >
                               {draftCopied ? (
                                 <>
@@ -2019,7 +1954,7 @@ function StudioWebsiteContent() {
       </main>
 
       {/* Quiet Editorial Liquid Glass Footer */}
-      <footer className="bg-white/75 backdrop-blur-xl backdrop-saturate-150 border-t border-zinc-200/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] print:hidden">
+      <footer className="bg-white/85 border-t border-zinc-200/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 text-center sm:text-left">
           <div>
             © {new Date().getFullYear()} Siuplug Dev — Developer Aplikasi Android & Website.

@@ -59,23 +59,9 @@ export function WebProjectDetailPage({
   };
 
   return (
-    <article className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8] min-h-[calc(100vh-4rem)]">
-      {/* Ambient Liquid Glass Refraction Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-[10%] w-[420px] h-[420px] rounded-full bg-emerald-500/[0.14] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[40%] -left-16 w-[380px] h-[380px] rounded-full bg-teal-400/[0.13] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-16 right-[14%] w-[360px] h-[360px] rounded-full bg-sky-300/[0.12] blur-3xl"
-      />
-
+    <article className="relative bg-glass-ambient min-h-[calc(100vh-4rem)]">
       {/* Page Header Band */}
-      <div className="relative bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/85 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
+      <div className="relative bg-white/78 border-b border-white/90 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-10">
           <button
             type="button"
@@ -112,7 +98,7 @@ export function WebProjectDetailPage({
               <button
                 type="button"
                 onClick={handleCopyUrl}
-                className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/65 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white/90 transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/80 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white transition-all cursor-pointer whitespace-nowrap"
               >
                 {linkCopied ? (
                   <>
@@ -136,7 +122,7 @@ export function WebProjectDetailPage({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 lg:gap-10 items-start">
           {/* Left Column: Full Design Preview Gallery + Project Overview */}
           <div className="md:col-span-7 space-y-5 md:space-y-6 lg:space-y-8">
-            <div className="relative rounded-2xl bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.16)] p-3 sm:p-4 lg:p-5 space-y-3">
+            <div className="relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.14)] p-3 sm:p-4 lg:p-5 space-y-3">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -176,7 +162,7 @@ export function WebProjectDetailPage({
               )}
             </div>
 
-            <div className="relative rounded-2xl bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.14)] p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
+            <div className="relative rounded-2xl bg-white/76 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.12)] p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -211,7 +197,7 @@ export function WebProjectDetailPage({
 
           {/* Right Column: Sticky Archive Summary & Order CTA */}
           <aside className="md:col-span-5 md:sticky md:top-20 lg:top-24">
-            <div className="relative rounded-2xl bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.16)] p-4 sm:p-6 lg:p-7 space-y-5 sm:space-y-6">
+            <div className="relative rounded-2xl bg-white/76 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.14)] p-4 sm:p-6 lg:p-7 space-y-5 sm:space-y-6">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -221,7 +207,7 @@ export function WebProjectDetailPage({
                 <p className="text-sm sm:text-[15px] text-zinc-800 leading-relaxed">{project.tagline}</p>
               </div>
 
-              <div className="rounded-xl bg-white/45 backdrop-blur-md border border-white/80 ring-1 ring-zinc-900/[0.04] p-3.5 sm:p-4 text-xs text-zinc-600 leading-relaxed flex items-start gap-3">
+              <div className="rounded-xl bg-white/65 border border-white/90 ring-1 ring-zinc-900/[0.04] p-3.5 sm:p-4 text-xs text-zinc-600 leading-relaxed flex items-start gap-3">
                 <Globe className="w-4 h-4 text-zinc-500 mt-0.5 shrink-0" />
                 <span>
                   Domain asli proyek ini sudah tidak aktif. Seluruh tangkapan layar disimpan sebagai arsip desain Siuplug Dev (<span className="font-medium text-zinc-900">@plugtheair</span>).
@@ -241,7 +227,7 @@ export function WebProjectDetailPage({
                   href={INSTAGRAM_PORTFOLIO_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/60 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white/90 transition-all"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/75 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white transition-all"
                 >
                   <span>Lihat Arsip di Instagram</span>
                   <ExternalLink className="w-4 h-4" />
@@ -298,7 +284,7 @@ export function WebProjectDetailPage({
                   e.preventDefault();
                   onSelectProject(item.slug);
                 }}
-                className="group rounded-2xl bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.16)] p-2.5 sm:p-3 flex flex-col gap-2 active:scale-[0.98] hover:bg-white/80 transition-all"
+                className="group rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_24px_-14px_rgba(9,9,11,0.14)] p-2.5 sm:p-3 flex flex-col gap-2 active:scale-[0.98] hover:bg-white/92 transition-all"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-zinc-100 border border-white/80">
                   <AppImage
@@ -325,7 +311,7 @@ export function WebProjectDetailPage({
                   e.preventDefault();
                   onSelectProject(item.slug);
                 }}
-                className="group relative bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.14)] rounded-2xl overflow-hidden flex flex-row hover:-translate-y-0.5 hover:bg-white/78 transition-all"
+                className="group relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.12)] rounded-2xl overflow-hidden flex flex-row hover:-translate-y-0.5 hover:bg-white/92 transition-all"
               >
                 <div className="w-44 aspect-square bg-white/40 shrink-0 overflow-hidden border-r border-white/70">
                   <AppImage

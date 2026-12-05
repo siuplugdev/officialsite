@@ -37,7 +37,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/72 backdrop-blur-xl backdrop-saturate-150 border-b border-zinc-200/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_20px_-14px_rgba(9,9,11,0.12)] print:hidden">
+    <header className="sticky top-0 z-40 bg-white/82 backdrop-blur-md border-b border-zinc-200/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_20px_-14px_rgba(9,9,11,0.1)] print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-element developer wordmark */}
         <a
@@ -112,7 +112,7 @@ export function TopBar({ activeView = 'public', onNavigateSection }: TopBarProps
         <nav
           id="mobile-nav-menu"
           aria-label="Navigasi seluler"
-          className="md:hidden bg-white/90 backdrop-blur-xl backdrop-saturate-150 border-t border-zinc-200/80 px-4 py-3 space-y-1 shadow-lg"
+          className="md:hidden bg-white/92 backdrop-blur-md border-t border-zinc-200/80 px-4 py-3 space-y-1 shadow-lg"
         >
           {NAV_ITEMS.map((item) => {
             const isItemActive =

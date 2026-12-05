@@ -52,3 +52,19 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.bg-glass-ambient {
+  background-color: #fafafa;
+  background-image:
+    radial-gradient(620px circle at 12% 14%, rgba(16, 185, 129, 0.13), transparent 70%),
+    radial-gradient(560px circle at 88% 22%, rgba(45, 212, 191, 0.12), transparent 70%),
+    radial-gradient(540px circle at 52% 85%, rgba(125, 211, 252, 0.10), transparent 70%);
+}
+
+.bg-glass-ambient-dark {
+  background-color: #0b0e11;
+  background-image:
+    radial-gradient(520px circle at 88% 12%, rgba(1, 135, 95, 0.22), transparent 70%),
+    radial-gradient(460px circle at 10% 88%, rgba(20, 184, 166, 0.16), transparent 70%);
+}
+

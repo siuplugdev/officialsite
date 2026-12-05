@@ -28,18 +28,8 @@ export function DataDeletionIndexPage({
   onBackHome,
 }: DataDeletionIndexPageProps) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8] min-h-[calc(100vh-4rem)]">
-      {/* Ambient Liquid Glass Refraction Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-[10%] w-[400px] h-[400px] rounded-full bg-emerald-500/[0.14] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-16 -left-16 w-[380px] h-[380px] rounded-full bg-teal-400/[0.13] blur-3xl"
-      />
-
-      <div className="relative bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/85 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
+    <section className="relative bg-glass-ambient min-h-[calc(100vh-4rem)]">
+      <div className="relative bg-white/78 border-b border-white/90 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
           <a
             href="/"
@@ -79,7 +69,7 @@ export function DataDeletionIndexPage({
                   e.preventDefault();
                   onSelectAppDeletion(guide.slug);
                 }}
-                className="group relative rounded-2xl bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.16)] p-4 flex flex-col items-center justify-between text-center gap-2.5 active:scale-[0.98] hover:bg-white/80 transition-all"
+                className="group relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_24px_-14px_rgba(9,9,11,0.14)] p-4 flex flex-col items-center justify-between text-center gap-2.5 active:scale-[0.98] hover:bg-white/92 transition-all"
               >
                 <div className="w-12 h-12 rounded-2xl overflow-hidden border border-white bg-white shadow-xs shrink-0">
                   <AppImage
@@ -111,7 +101,7 @@ export function DataDeletionIndexPage({
             return (
               <article
                 key={guide.slug}
-                className="relative bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.14)] rounded-2xl p-6 flex items-center justify-between gap-6 hover:bg-white/75 transition-all"
+                className="relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.12)] rounded-2xl p-6 flex items-center justify-between gap-6 hover:bg-white/90 transition-all"
               >
                 <div
                   aria-hidden="true"
@@ -263,19 +253,9 @@ export function DataDeletionPage({
   };
 
   return (
-    <article className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8] min-h-[calc(100vh-4rem)]">
-      {/* Ambient Liquid Glass Refraction Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-[10%] w-[400px] h-[400px] rounded-full bg-emerald-500/[0.13] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[50%] -left-20 w-[380px] h-[380px] rounded-full bg-teal-400/[0.12] blur-3xl"
-      />
-
+    <article className="relative bg-glass-ambient min-h-[calc(100vh-4rem)]">
       {/* Standalone Per-App Data Deletion Header */}
-      <div className="relative bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/85 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
+      <div className="relative bg-white/78 border-b border-white/90 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-11">
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-zinc-600 mb-4 sm:mb-5">
             <a
@@ -362,7 +342,7 @@ export function DataDeletionPage({
       {/* Main Content */}
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 lg:py-12 space-y-5 sm:space-y-7 lg:space-y-8">
         {/* Overview + English Summary Liquid Glass Card */}
-        <div className="relative rounded-2xl bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.14)] p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
+        <div className="relative rounded-2xl bg-white/78 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.12)] p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -393,7 +373,7 @@ export function DataDeletionPage({
         </div>
 
         {/* Self-Service Steps */}
-        <section className="relative rounded-2xl bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.14)] p-4 sm:p-6 lg:p-8">
+        <section className="relative rounded-2xl bg-white/78 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.12)] p-4 sm:p-6 lg:p-8">
           <h2 className="font-display text-lg sm:text-xl font-bold text-zinc-950 mb-3.5 sm:mb-4">
             Langkah Penghapusan Data Mandiri
           </h2>
@@ -414,7 +394,7 @@ export function DataDeletionPage({
 
         {/* Deleted vs Retained Data Breakdown */}
         <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-          <div className="relative rounded-2xl bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.14)] p-4 sm:p-6 lg:p-7 space-y-3">
+          <div className="relative rounded-2xl bg-white/76 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.12)] p-4 sm:p-6 lg:p-7 space-y-3">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#01875F]">
               <Trash2 className="w-4 h-4" />
               <span>Data yang Dihapus</span>
@@ -431,7 +411,7 @@ export function DataDeletionPage({
             </ul>
           </div>
 
-          <div className="relative rounded-2xl bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.14)] p-4 sm:p-6 lg:p-7 space-y-3">
+          <div className="relative rounded-2xl bg-white/76 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.12)] p-4 sm:p-6 lg:p-7 space-y-3">
             <div className="flex items-center gap-2 text-xs font-semibold text-zinc-700">
               <ShieldAlert className="w-4 h-4 text-zinc-500" />
               <span>Catatan Retensi / Penyimpanan Lokal</span>
@@ -450,7 +430,7 @@ export function DataDeletionPage({
         </section>
 
         {/* Dedicated Per-App Liquid Glass Deletion Request Form */}
-        <section className="relative rounded-2xl bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_24px_60px_-24px_rgba(9,9,11,0.16)] p-4 sm:p-6 lg:p-8">
+        <section className="relative rounded-2xl bg-white/68 backdrop-blur-md border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_24px_60px_-24px_rgba(9,9,11,0.14)] p-4 sm:p-6 lg:p-8">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -484,7 +464,7 @@ export function DataDeletionPage({
                   onChange={(e) => setRequesterName(e.target.value)}
                   maxLength={80}
                   placeholder="Nama lengkap Anda"
-                  className="w-full rounded-xl border border-zinc-900/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 focus:bg-white/90 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
+                  className="w-full rounded-xl border border-zinc-900/10 bg-white/75 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/90 focus:bg-white focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
                   required
                 />
               </div>
@@ -503,7 +483,7 @@ export function DataDeletionPage({
                   onChange={(e) => setAccountIdentifier(e.target.value)}
                   maxLength={160}
                   placeholder="contoh@email.com atau ID pengguna"
-                  className="w-full rounded-xl border border-zinc-900/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 focus:bg-white/90 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
+                  className="w-full rounded-xl border border-zinc-900/10 bg-white/75 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/90 focus:bg-white focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
                   required
                 />
               </div>
@@ -523,18 +503,18 @@ export function DataDeletionPage({
                 maxLength={1200}
                 rows={3}
                 placeholder={`Contoh: Mohon hapus akun serta data terkait di aplikasi ${guide.appTitle}.`}
-                className="w-full rounded-xl border border-zinc-900/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/75 focus:bg-white/90 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
+                className="w-full rounded-xl border border-zinc-900/10 bg-white/75 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] hover:bg-white/90 focus:bg-white focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
               />
             </div>
 
             {formError && (
-              <div className="rounded-xl px-4 py-3 text-sm border bg-red-50/85 backdrop-blur-md border-red-200/80 text-red-800">
+              <div className="rounded-xl px-4 py-3 text-sm border bg-red-50/90 border-red-200/80 text-red-800">
                 {formError}
               </div>
             )}
 
             {composedRequest && (
-              <div className="rounded-xl px-4 py-3.5 text-sm border bg-[#E6F4EF]/80 backdrop-blur-md border-[#01875F]/25 text-[#016E4D] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+              <div className="rounded-xl px-4 py-3.5 text-sm border bg-[#E6F4EF]/90 border-[#01875F]/25 text-[#016E4D] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                   <span>
@@ -552,7 +532,7 @@ export function DataDeletionPage({
                   <button
                     type="button"
                     onClick={handleCopyDraft}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-zinc-700 bg-white/75 backdrop-blur-md border border-zinc-200/90 rounded-lg hover:bg-white transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-zinc-700 bg-white/85 border border-zinc-200/90 rounded-lg hover:bg-white transition-colors cursor-pointer"
                   >
                     {draftCopied ? (
                       <>

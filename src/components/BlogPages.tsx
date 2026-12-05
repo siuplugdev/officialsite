@@ -53,23 +53,9 @@ export function BlogIndexPage({
   }, [selectedTag, searchQuery]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8] min-h-[calc(100vh-4rem)]">
-      {/* Ambient Liquid Glass Refraction Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 left-[8%] w-[420px] h-[420px] rounded-full bg-emerald-500/[0.14] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[35%] right-[6%] w-[400px] h-[400px] rounded-full bg-teal-400/[0.14] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-12 left-[20%] w-[360px] h-[360px] rounded-full bg-sky-300/[0.12] blur-3xl"
-      />
-
+    <section className="relative bg-glass-ambient min-h-[calc(100vh-4rem)]">
       {/* Editorial Blog Header */}
-      <div className="relative bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/85 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
+      <div className="relative bg-white/78 border-b border-white/90 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
           <a
             href="/"
@@ -104,7 +90,7 @@ export function BlogIndexPage({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari artikel atau topik..."
                 aria-label="Cari artikel blog Siuplug Dev"
-                className="w-full rounded-xl border border-zinc-900/10 bg-white/65 backdrop-blur-xl backdrop-saturate-150 pl-10 pr-4 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] focus:bg-white/90 focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
+                className="w-full rounded-xl border border-zinc-900/10 bg-white/80 pl-10 pr-4 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-2px_rgba(9,9,11,0.05)] focus:bg-white focus:border-[#01875F]/50 focus:outline-none focus:ring-4 focus:ring-[#01875F]/12 transition-all"
               />
             </div>
           </div>
@@ -127,7 +113,7 @@ export function BlogIndexPage({
                   className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     isSelected
                       ? 'bg-[#01875F] text-white shadow-[0_6px_16px_-6px_rgba(1,135,95,0.5),inset_0_1px_0_rgba(255,255,255,0.25)]'
-                      : 'bg-white/60 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] text-zinc-700 hover:bg-white/85 hover:text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
+                      : 'bg-white/75 border border-white/95 ring-1 ring-zinc-900/[0.06] text-zinc-700 hover:bg-white hover:text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
                   }`}
                 >
                   <span>{tag}</span>
@@ -148,7 +134,7 @@ export function BlogIndexPage({
       {/* Article Grid */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 lg:py-12">
         {filteredPosts.length === 0 ? (
-          <div className="rounded-2xl bg-white/60 backdrop-blur-2xl border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95)] p-8 sm:p-12 text-center space-y-3">
+          <div className="rounded-2xl bg-white/76 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95)] p-8 sm:p-12 text-center space-y-3">
             <p className="text-sm font-semibold text-zinc-950">
               Belum ada artikel yang cocok dengan kata kunci atau tag tersebut.
             </p>
@@ -175,7 +161,7 @@ export function BlogIndexPage({
                     e.preventDefault();
                     onSelectPost(post.slug);
                   }}
-                  className="group rounded-2xl bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.16)] p-2 sm:p-2.5 flex flex-col gap-2 active:scale-[0.98] hover:bg-white/80 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F]"
+                  className="group rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_24px_-14px_rgba(9,9,11,0.14)] p-2 sm:p-2.5 flex flex-col gap-2 active:scale-[0.98] hover:bg-white/92 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01875F]"
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-100 border border-white/80">
                     <AppImage
@@ -197,7 +183,7 @@ export function BlogIndexPage({
               {filteredPosts.map((post) => (
                 <article
                   key={post.id}
-                  className="group relative bg-white/54 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_40px_-18px_rgba(9,9,11,0.14)] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/74 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.16)]"
+                  className="group relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_40px_-18px_rgba(9,9,11,0.12)] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_22px_48px_-18px_rgba(1,135,95,0.15)]"
                 >
                   <div
                     aria-hidden="true"
@@ -239,7 +225,7 @@ export function BlogIndexPage({
                     </div>
                   </a>
 
-                  <div className="px-5 py-3.5 bg-white/35 backdrop-blur-md border-t border-white/70 flex items-center justify-between gap-3">
+                  <div className="px-5 py-3.5 bg-white/50 border-t border-white/75 flex items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2.5">
                       {post.tags.slice(0, 2).map((tag) => (
                         <button
@@ -297,19 +283,9 @@ export function BlogPostDetailPage({
   const relatedPosts = useMemo(() => getRelatedBlogPosts(post, 3), [post]);
 
   return (
-    <article className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8] min-h-[calc(100vh-4rem)]">
-      {/* Ambient Liquid Glass Refraction Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-[10%] w-[400px] h-[400px] rounded-full bg-emerald-500/[0.13] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[45%] -left-20 w-[380px] h-[380px] rounded-full bg-teal-400/[0.12] blur-3xl"
-      />
-
+    <article className="relative bg-glass-ambient min-h-[calc(100vh-4rem)]">
       {/* Article Header */}
-      <header className="relative bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/85 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
+      <header className="relative bg-white/78 border-b border-white/90 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-11">
           <nav
             aria-label="Breadcrumb artikel"
@@ -382,7 +358,7 @@ export function BlogPostDetailPage({
 
       {/* Main Content Column */}
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
-        <figure className="relative rounded-2xl overflow-hidden bg-white/58 backdrop-blur-2xl border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_18px_42px_-20px_rgba(9,9,11,0.16)] mb-5 sm:mb-7 lg:mb-9 p-1.5 sm:p-2">
+        <figure className="relative rounded-2xl overflow-hidden bg-white/76 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_18px_42px_-20px_rgba(9,9,11,0.14)] mb-5 sm:mb-7 lg:mb-9 p-1.5 sm:p-2">
           <div className="rounded-xl overflow-hidden bg-zinc-100">
             <div className="aspect-[16/9] max-h-[420px] w-full overflow-hidden">
               <AppImage
@@ -392,13 +368,13 @@ export function BlogPostDetailPage({
                 className="w-full h-full object-cover"
               />
             </div>
-            <figcaption className="px-4 sm:px-5 py-2.5 sm:py-3 text-[11px] sm:text-xs text-zinc-500 bg-white/75 backdrop-blur-md border-t border-white/70">
+            <figcaption className="px-4 sm:px-5 py-2.5 sm:py-3 text-[11px] sm:text-xs text-zinc-500 bg-white/80 border-t border-white/80">
               {post.coverAlt}
             </figcaption>
           </div>
         </figure>
 
-        <div className="relative rounded-2xl bg-white/68 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.14)] p-4 sm:p-7 lg:p-10 space-y-6 sm:space-y-8">
+        <div className="relative rounded-2xl bg-white/80 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.12)] p-4 sm:p-7 lg:p-10 space-y-6 sm:space-y-8">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -433,7 +409,7 @@ export function BlogPostDetailPage({
                   </ul>
                 )}
                 {section.highlight && (
-                  <blockquote className="rounded-xl bg-[#E6F4EF]/75 backdrop-blur-md border border-[#01875F]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-[15px] font-medium text-[#016E4D] leading-relaxed">
+                  <blockquote className="rounded-xl bg-[#E6F4EF]/85 border border-[#01875F]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-[15px] font-medium text-[#016E4D] leading-relaxed">
                     “{section.highlight}”
                   </blockquote>
                 )}
@@ -454,7 +430,7 @@ export function BlogPostDetailPage({
           </div>
 
           {/* Contextual Related App / Service Callout */}
-          <div className="rounded-xl bg-white/55 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-xl bg-white/65 border border-white/95 ring-1 ring-zinc-900/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <p className="text-xs font-semibold text-[#01875F]">
                 {post.relatedAppSlug ? 'Aplikasi Terkait Topik Ini' : 'Butuh Website atau Aplikasi?'}
@@ -522,7 +498,7 @@ export function BlogPostDetailPage({
                   e.preventDefault();
                   onSelectPost(item.slug);
                 }}
-                className="group rounded-2xl bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.16)] p-2 sm:p-2.5 flex flex-col gap-2 active:scale-[0.98] hover:bg-white/80 transition-all"
+                className="group rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_24px_-14px_rgba(9,9,11,0.14)] p-2 sm:p-2.5 flex flex-col gap-2 active:scale-[0.98] hover:bg-white/92 transition-all"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-100 border border-white/80">
                   <AppImage
@@ -549,7 +525,7 @@ export function BlogPostDetailPage({
                   e.preventDefault();
                   onSelectPost(item.slug);
                 }}
-                className="group relative bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_16px_36px_-18px_rgba(9,9,11,0.14)] rounded-2xl overflow-hidden flex flex-col hover:-translate-y-0.5 hover:bg-white/78 transition-all"
+                className="group relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_16px_36px_-18px_rgba(9,9,11,0.12)] rounded-2xl overflow-hidden flex flex-col hover:-translate-y-0.5 hover:bg-white/92 transition-all"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-white/40 border-b border-white/70">
                   <AppImage

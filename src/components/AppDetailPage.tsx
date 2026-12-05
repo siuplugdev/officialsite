@@ -69,23 +69,9 @@ export function AppDetailPage({
   };
 
   return (
-    <article className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8] min-h-[calc(100vh-4rem)]">
-      {/* Ambient Liquid Glass Refraction Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-[8%] w-[420px] h-[420px] rounded-full bg-emerald-500/[0.14] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[35%] -left-20 w-[380px] h-[380px] rounded-full bg-teal-400/[0.13] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-16 right-[15%] w-[360px] h-[360px] rounded-full bg-sky-300/[0.12] blur-3xl"
-      />
-
+    <article className="relative bg-glass-ambient min-h-[calc(100vh-4rem)]">
       {/* Page Header Band */}
-      <div className="relative bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/85 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
+      <div className="relative bg-white/78 border-b border-white/90 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-10">
           <button
             type="button"
@@ -128,7 +114,7 @@ export function AppDetailPage({
               <button
                 type="button"
                 onClick={handleCopyUrl}
-                className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/65 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white/90 transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/80 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white transition-all cursor-pointer whitespace-nowrap"
               >
                 {linkCopied ? (
                   <>
@@ -152,7 +138,7 @@ export function AppDetailPage({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 lg:gap-10 items-start">
           {/* Left Column: Interactive Screenshot Gallery + Description + Release Notes */}
           <div className="md:col-span-7 space-y-5 md:space-y-6 lg:space-y-8">
-            <div className="relative rounded-2xl bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.16)] p-3 sm:p-4 lg:p-5 space-y-3">
+            <div className="relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.14)] p-3 sm:p-4 lg:p-5 space-y-3">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -205,7 +191,7 @@ export function AppDetailPage({
               )}
             </div>
 
-            <div className="relative rounded-2xl bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.14)] p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
+            <div className="relative rounded-2xl bg-white/76 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_18px_42px_-20px_rgba(9,9,11,0.12)] p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -239,7 +225,7 @@ export function AppDetailPage({
 
           {/* Right Column: Sticky App Summary Liquid Glass Card */}
           <aside className="md:col-span-5 md:sticky md:top-20 lg:top-24">
-            <div className="relative rounded-2xl bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.16)] p-4 sm:p-6 lg:p-7 space-y-5 sm:space-y-6">
+            <div className="relative rounded-2xl bg-white/76 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.14)] p-4 sm:p-6 lg:p-7 space-y-5 sm:space-y-6">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -249,7 +235,7 @@ export function AppDetailPage({
                 <p className="text-sm sm:text-[15px] text-zinc-800 leading-relaxed">{app.tagline}</p>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 py-3.5 px-2 rounded-xl bg-white/45 backdrop-blur-md border border-white/80 ring-1 ring-zinc-900/[0.04] text-center">
+              <div className="grid grid-cols-3 gap-2 py-3.5 px-2 rounded-xl bg-white/65 border border-white/90 ring-1 ring-zinc-900/[0.04] text-center">
                 <div className="px-1">
                   <div className="font-display text-sm sm:text-base lg:text-lg font-bold text-zinc-950 tabular-nums">
                     {app.downloadsLabel}
@@ -287,7 +273,7 @@ export function AppDetailPage({
                       e.preventDefault();
                       onOpenPrivacyPolicy(matchedPolicy?.slug || app.slug);
                     }}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/60 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white/90 transition-all"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/75 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white transition-all"
                   >
                     <ShieldCheck className="w-4 h-4 text-[#01875F]" />
                     <span>Kebijakan Privasi</span>
@@ -298,7 +284,7 @@ export function AppDetailPage({
                       e.preventDefault();
                       onOpenDataDeletion(matchedPolicy?.slug || app.slug);
                     }}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/60 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white/90 transition-all"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/75 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white transition-all"
                   >
                     <Trash2 className="w-4 h-4 text-zinc-500" />
                     <span>Penghapusan Data</span>
@@ -307,7 +293,7 @@ export function AppDetailPage({
                 <button
                   type="button"
                   onClick={() => onSendFeedbackForApp(app.title)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/60 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white/90 transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 bg-white/75 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white transition-all cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Kirim Masukan atau Saran</span>
@@ -362,7 +348,7 @@ export function AppDetailPage({
                   e.preventDefault();
                   onSelectApp(item.slug);
                 }}
-                className="group rounded-2xl bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.16)] p-3 sm:p-4 flex flex-col items-center text-center gap-2 active:scale-[0.97] hover:bg-white/80 transition-all"
+                className="group rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_24px_-14px_rgba(9,9,11,0.14)] p-3 sm:p-4 flex flex-col items-center text-center gap-2 active:scale-[0.97] hover:bg-white/92 transition-all"
               >
                 <AppIconBadge app={item} size="xl" />
                 <span className="font-display text-xs font-semibold text-zinc-900 leading-tight line-clamp-2">
@@ -382,7 +368,7 @@ export function AppDetailPage({
                   e.preventDefault();
                   onSelectApp(item.slug);
                 }}
-                className="group relative bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_14px_34px_-18px_rgba(9,9,11,0.14)] rounded-2xl p-4 flex items-start gap-3.5 hover:-translate-y-0.5 hover:bg-white/78 transition-all"
+                className="group relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_14px_34px_-18px_rgba(9,9,11,0.12)] rounded-2xl p-4 flex items-start gap-3.5 hover:-translate-y-0.5 hover:bg-white/92 transition-all"
               >
                 <AppIconBadge app={item} size="md" />
                 <div className="min-w-0 flex-1">

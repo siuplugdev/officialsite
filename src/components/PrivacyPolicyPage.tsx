@@ -26,18 +26,8 @@ export function PrivacyIndexPage({
   onBackHome,
 }: PrivacyIndexPageProps) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8] min-h-[calc(100vh-4rem)]">
-      {/* Ambient Liquid Glass Refraction Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-[10%] w-[400px] h-[400px] rounded-full bg-emerald-500/[0.14] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-16 -left-16 w-[380px] h-[380px] rounded-full bg-teal-400/[0.13] blur-3xl"
-      />
-
-      <div className="relative bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/85 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
+    <section className="relative bg-glass-ambient min-h-[calc(100vh-4rem)]">
+      <div className="relative bg-white/78 border-b border-white/90 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
           <a
             href="/"
@@ -67,7 +57,7 @@ export function PrivacyIndexPage({
                 e.preventDefault();
                 onOpenDataDeletionIndex();
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/60 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] text-xs font-semibold text-[#01875F] hover:bg-white/90 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 border border-white/95 ring-1 ring-zinc-900/[0.06] text-xs font-semibold text-[#01875F] hover:bg-white transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]"
             >
               <span>Pusat Halaman Penghapusan Data</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -90,7 +80,7 @@ export function PrivacyIndexPage({
                   e.preventDefault();
                   onSelectPolicy(policy.slug);
                 }}
-                className="group relative rounded-2xl bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_12px_28px_-14px_rgba(9,9,11,0.16)] p-4 flex flex-col items-center justify-between text-center gap-2.5 active:scale-[0.98] hover:bg-white/80 transition-all"
+                className="group relative rounded-2xl bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_24px_-14px_rgba(9,9,11,0.14)] p-4 flex flex-col items-center justify-between text-center gap-2.5 active:scale-[0.98] hover:bg-white/92 transition-all"
               >
                 <div className="w-12 h-12 rounded-2xl overflow-hidden border border-white bg-white shadow-xs shrink-0">
                   <AppImage
@@ -122,7 +112,7 @@ export function PrivacyIndexPage({
             return (
               <article
                 key={policy.slug}
-                className="relative bg-white/56 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.14)] rounded-2xl p-6 flex items-center justify-between gap-6 hover:bg-white/75 transition-all"
+                className="relative bg-white/74 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_16px_38px_-18px_rgba(9,9,11,0.12)] rounded-2xl p-6 flex items-center justify-between gap-6 hover:bg-white/90 transition-all"
               >
                 <div
                   aria-hidden="true"
@@ -197,19 +187,9 @@ export function PrivacyPolicyPage({
   const media = PLAYSTORE_MEDIA_BY_PACKAGE[policy.packageId];
 
   return (
-    <article className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7] via-[#FAFAFA] to-[#EFF6F8] min-h-[calc(100vh-4rem)]">
-      {/* Ambient Liquid Glass Refraction Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-[10%] w-[400px] h-[400px] rounded-full bg-emerald-500/[0.13] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[45%] -left-20 w-[380px] h-[380px] rounded-full bg-teal-400/[0.12] blur-3xl"
-      />
-
+    <article className="relative bg-glass-ambient min-h-[calc(100vh-4rem)]">
       {/* Standalone Single-App Legal Header */}
-      <div className="relative bg-white/62 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/85 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
+      <div className="relative bg-white/78 border-b border-white/90 shadow-[inset_0_-1px_0_rgba(9,9,11,0.05)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-11">
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-zinc-600 mb-4 sm:mb-5">
             <a
@@ -284,7 +264,7 @@ export function PrivacyPolicyPage({
 
       {/* Standalone Single-Column Liquid Glass Legal Document */}
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 lg:py-12">
-        <div className="relative rounded-2xl bg-white/64 backdrop-blur-2xl backdrop-saturate-150 border border-white/90 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.14)] overflow-hidden">
+        <div className="relative rounded-2xl bg-white/80 border border-white/95 ring-1 ring-zinc-900/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_20px_48px_-20px_rgba(9,9,11,0.12)] overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
@@ -318,11 +298,11 @@ export function PrivacyPolicyPage({
           </div>
 
           {/* Device Permissions Summary */}
-          <div className="p-4 sm:p-7 lg:px-10 border-b border-white/75 bg-white/30 backdrop-blur-md">
+          <div className="p-4 sm:p-7 lg:px-10 border-b border-white/75 bg-white/50">
             <h2 className="font-display text-sm sm:text-base font-bold text-zinc-950 mb-3 sm:mb-4">
               Ringkasan Izin Perangkat (App Permissions)
             </h2>
-            <div className="divide-y divide-white/75 border border-white/85 rounded-xl bg-white/55 backdrop-blur-md">
+            <div className="divide-y divide-white/80 border border-white/95 rounded-xl bg-white/75">
               {policy.permissions.map((perm) => (
                 <div
                   key={perm.name}
@@ -380,7 +360,7 @@ export function PrivacyPolicyPage({
                   e.preventDefault();
                   onOpenDataDeletion(policy.slug);
                 }}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-zinc-700 bg-white/65 backdrop-blur-xl border border-white/90 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white/90 transition-all whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-zinc-700 bg-white/80 border border-white/95 ring-1 ring-zinc-900/[0.06] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white transition-all whitespace-nowrap"
               >
                 <span>Halaman Penghapusan Data</span>
                 <ArrowRight className="w-3.5 h-3.5" />
